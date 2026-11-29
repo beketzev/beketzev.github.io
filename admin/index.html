@@ -100,11 +100,11 @@
         <div class="row"><div><label for="nn">שם המשפחה</label><input id="nn" maxlength="40" placeholder="למשל: משפחת כהן" required></div>
           <div><label for="nph">טלפון</label><input id="nph" inputmode="tel" maxlength="20" dir="ltr"></div></div>
         <div class="row"><div><label for="nem">מייל</label><input id="nem" type="email" maxlength="80" dir="ltr"></div>
-          <div><label for="npl">מסלול</label><select id="npl"><option value="m">חודשי (39 ₪)</option><option value="y">שנתי (379 ₪)</option><option value="g">מתנה</option><option value="t">בדיקה (שבוע)</option></select></div></div>
+          <div><label for="npl">מסלול</label><select id="npl"><option value="m">חודשי (39 ₪)</option><option value="y">שנתי (379 ₪)</option><option value="g">מתנה</option><option value="t">בדיקה (שבוע)</option><option value="b">לוח התארגנות בלבד (150 ₪)</option></select></div></div>
         <div class="row"><div><label for="nun">בתוקף עד</label><input id="nun" type="date" required></div>
           <div><label for="nki">ילדים במנוי</label><select id="nki"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>1</option></select></div>
           <div><label for="nmx">מכשירים</label><select id="nmx"><option>4</option><option>3</option><option>2</option><option>1</option></select></div></div>
-        <label class="check"><input type="checkbox" id="nbo">כולל לוח התארגנות (50 ₪, נשאר שלהם גם בלי מנוי)</label>
+        <label class="check"><input type="checkbox" id="nbo">כולל לוח התארגנות (75 ₪ עם מנוי שנתי; לא נמכר עם חודשי)</label>
         <label for="nno">הערה (לא חובה)</label><input id="nno" maxlength="80" placeholder="למשל: קופון KETZEV10, הגיעו דרך חברה">
         <div class="tools"><button class="go" type="submit" id="nbtn">יצירת הקוד</button></div>
         <p class="msg" id="nmsg2" role="status"></p>
@@ -223,29 +223,32 @@ $('#ksave').addEventListener('click', async function(){ var v = $('#kin').value.
     $('#kin').value = ''; msg(m, 'נשמר ✓', 'ok'); keyState(); }catch(e){ msg(m, 'לא נשמר: ' + (e.msg || ''), 'err'); } });
 
 // ---------- a new code ----------
-var PLAN = {y:'שנתי', m:'חודשי', g:'מתנה', t:'בדיקה'};
+var PLAN = {y:'שנתי', m:'חודשי', g:'מתנה', t:'בדיקה', b:'לוח התארגנות בלבד'};
 function defUntil(p){ var d = new Date(); if(p === 'm' || p === 'g') d.setMonth(d.getMonth() + 1); else if(p === 't') d.setDate(d.getDate() + 7); else d.setFullYear(d.getFullYear() + 1); return d.toISOString().slice(0, 10); }
-$('#npl').addEventListener('change', function(){ $('#nun').value = defUntil(this.value); });
-$('#nun').value = defUntil('m');
+function planUI(){ var p = $('#npl').value, bo = $('#nbo');                       // the board: with the yearly plan (or a gift/test), never with the monthly; alone it is plan b
+  if(p === 'b'){ bo.checked = true; bo.disabled = true; $('#nun').value = new Date().toISOString().slice(0, 10); $('#nun').disabled = true; }
+  else { $('#nun').disabled = false; bo.disabled = p === 'm'; if(p === 'm') bo.checked = false; } }
+$('#npl').addEventListener('change', function(){ $('#nun').value = defUntil(this.value); planUI(); });
+$('#nun').value = defUntil('m'); planUI();
 $('#nf').addEventListener('submit', async function(e){ e.preventDefault(); var m = $('#nmsg2'), b = $('#nbtn');
-  var name = $('#nn').value.trim(), un = $('#nun').value; if(!name || !un){ msg(m, 'צריך שם ותאריך סיום.', 'err'); return; }
-  var until = new Date(un + 'T23:59:00').getTime(); if(!(until > Date.now())){ msg(m, 'תאריך הסיום צריך להיות בעתיד.', 'err'); return; }
+  var name = $('#nn').value.trim(), un = $('#nun').value, solo = $('#npl').value === 'b'; if(!name || (!un && !solo)){ msg(m, 'צריך שם ותאריך סיום.', 'err'); return; }
+  var until = solo ? Date.now() - 60000 : new Date(un + 'T23:59:00').getTime(); if(!solo && !(until > Date.now())){ msg(m, 'תאריך הסיום צריך להיות בעתיד.', 'err'); return; }
   b.disabled = true; msg(m, 'יוצרים קוד…');
   try{
     var code = '', uid = '';
     for(var i = 0; i < 4 && !uid; i++){ code = newCode(); var r = await authPost('signUp', emailOf(code), passOf(code)); if(r.ok && r.j && r.j.localId) uid = r.j.localId; else if(!/EMAIL_EXISTS/.test(errOf(r))) throw {msg:errOf(r)}; }
     if(!uid) throw {msg:'לא הצלחנו ליצור קוד. נסו שוב.'};
     var doc = {code:code, name:name, phone:$('#nph').value.trim(), email:$('#nem').value.trim(), plan:$('#npl').value, note:$('#nno').value.trim(),
-      until:until, kids:+$('#nki').value || 2, max:+$('#nmx').value || 4, b:$('#nbo').checked ? 1 : 0, on:1, d1:'', d2:'', d3:'', d4:'', created:Date.now(), seen:0};
+      until:until, kids:+$('#nki').value || 2, max:+$('#nmx').value || 4, b:solo || $('#nbo').checked ? 1 : 0, on:1, d1:'', d2:'', d3:'', d4:'', created:Date.now(), seen:0};
     await put('codes/' + uid, doc, true);
-    msg(m, 'הקוד נוצר: ' + showCode(code), 'ok'); $('#nf').reset(); $('#nun').value = defUntil('m');
+    msg(m, 'הקוד נוצר: ' + showCode(code), 'ok'); $('#nf').reset(); $('#nun').value = defUntil('m'); planUI();
     await load(); welcome(Object.assign({id:uid}, doc));
   }catch(x){ msg(m, 'לא עבד: ' + (x.msg || ''), 'err'); }
   b.disabled = false; });
 
 // ---------- the families ----------
 var ALL = [], USE = {}, FILTER = 'all';
-function state(c){ return +c.on !== 1 ? 'off' : +c.until < Date.now() ? 'over' : +c.until - Date.now() < 14 * DAY ? 'soon' : 'ok'; }
+function state(c){ return +c.on !== 1 ? 'off' : c.plan === 'b' && +c.until < Date.now() ? 'board' : +c.until < Date.now() ? 'over' : +c.until - Date.now() < 14 * DAY ? 'soon' : 'ok'; }
 function month(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
 async function load(){
   try{ ALL = (await list('codes')).sort(function(a, b){ return (+b.created || 0) - (+a.created || 0); }); }catch(e){ $('#sum').textContent = 'לא הצלחנו לטעון: ' + (e.msg || ''); return; }
@@ -255,14 +258,14 @@ async function load(){
 function draw(){
   var q = ($('#q').value || '').trim().toLowerCase().replace(/-/g, ''), rows = ALL.filter(function(c){ var s = state(c);
     if(FILTER !== 'all' && s !== FILTER) return false; if(!q) return true; return [c.name, c.phone, c.email, c.code].join(' ').toLowerCase().replace(/-/g, '').indexOf(q) >= 0; });
-  var act = ALL.filter(function(c){ var s = state(c); return s === 'ok' || s === 'soon'; }).length, soon = ALL.filter(function(c){ return state(c) === 'soon'; }).length;
+  var act = ALL.filter(function(c){ var s = state(c); return s === 'ok' || s === 'soon' || s === 'board'; }).length, soon = ALL.filter(function(c){ return state(c) === 'soon'; }).length;
   $('#sum').textContent = 'פעילות: ' + act + (soon ? ' · מסתיימות בשבועיים הקרובים: ' + soon : '') + ' · סך הכול: ' + ALL.length;
-  var TAG = {ok:['פעיל', ''], soon:['מסתיים בקרוב', 'soon'], over:['הסתיים', 'over'], off:['מושבת', 'off']}, mo = month();
+  var TAG = {ok:['פעיל', ''], soon:['מסתיים בקרוב', 'soon'], over:['הסתיים', 'over'], off:['מושבת', 'off'], board:['לוח בלבד', 'brd']}, mo = month();
   $('#list').innerHTML = rows.map(function(c){ var s = state(c), t = TAG[s], u = (USE[c.id] && USE[c.id].m && USE[c.id].m[mo]) || null;
     var dv = SLOTS.filter(function(k){ return c[k]; }).map(function(k){ var p = String(c[k]).split('|'); return (p[1] || 'מכשיר') + ' (' + (p[2] || '') + ')'; });
-    return '<div class="fam ' + (s === 'ok' ? '' : s) + '" data-id="' + esc(c.id) + '"><div class="t"><b>' + esc(c.name) + '</b><code>' + esc(showCode(c.code)) + '</code><span class="tag ' + t[1] + '">' + t[0] + '</span>'
+    return '<div class="fam ' + (s === 'ok' || s === 'board' ? '' : s) + '" data-id="' + esc(c.id) + '"><div class="t"><b>' + esc(c.name) + '</b><code>' + esc(showCode(c.code)) + '</code><span class="tag ' + t[1] + '">' + t[0] + '</span>'
       + (+c.b === 1 ? '<span class="tag brd">לוח התארגנות</span>' : '') + '</div>'
-      + '<div class="meta">' + esc(PLAN[c.plan] || '') + ' · עד ' + fmt(+c.until) + ' · ' + (+c.kids || 2) + ' ילדים' + (c.phone ? ' · ' + esc(c.phone) : '') + (c.email ? ' · ' + esc(c.email) : '') + (c.note ? ' · ' + esc(c.note) : '')
+      + '<div class="meta">' + esc(PLAN[c.plan] || '') + (s === 'board' ? '' : ' · עד ' + fmt(+c.until) + ' · ' + (+c.kids || 2) + ' ילדים') + (c.phone ? ' · ' + esc(c.phone) : '') + (c.email ? ' · ' + esc(c.email) : '') + (c.note ? ' · ' + esc(c.note) : '')
       + '<br>מכשירים: ' + dv.length + ' מתוך ' + (+c.max || 4) + (dv.length ? ': ' + esc(dv.join(', ')) : '') + (+c.seen ? ' · נכנסו לאחרונה: ' + fmt(+c.seen) : '')
       + (u ? '<br>החודש: ' + ((u.d || []).length) + ' ימי שימוש · ' + (+u.mins || 0) + ' דקות' : '') + '</div>'
       + '<div class="tools"><button data-a="welcome">הודעת ברוכים הבאים</button><button data-a="m1">+ חודש</button><button data-a="y1">+ שנה</button>'
@@ -286,6 +289,7 @@ $('#list').addEventListener('click', async function(e){ var b = e.target.closest
 
 // ---------- the welcome message ----------
 function welcome(c){
+  if(c.plan === 'b' && +c.until < Date.now()) return welcomeBoard(c);
   var t = 'שלום ' + c.name + '! ברוכים הבאים ל"בקצב שלי" 🎉\n\n'
     + 'הקישור לאפליקציה:\n' + APP + '\n\n'
     + 'קוד ההפעלה שלכם: ' + showCode(c.code) + '\n'
@@ -296,11 +300,26 @@ function welcome(c){
     + 'אחרי הכניסה הראשונה האפליקציה עובדת גם בלי אינטרנט.\n'
     + (+c.b === 1 ? '\nלוח ההתארגנות (אפליקציה נפרדת, עם אותו קוד):\n' + BOARD + '\n' : '')
     + '\nהמנוי בתוקף עד ' + fmt(+c.until) + '.' + (CONTACT ? '\nלשאלות: ' + CONTACT : '') + '\nבהצלחה! 💜';
+  show(c, t, 'ברוכים הבאים ל"בקצב שלי": הקישור וקוד ההפעלה');
+}
+function show(c, t, subject){
   $('#wtxt').value = t; msg($('#wmsg'), '');
   var ph = String(c.phone || '').replace(/\D/g, ''); if(ph.charAt(0) === '0') ph = '972' + ph.slice(1);
   $('#wwa').href = 'https://wa.me/' + ph + '?text=' + encodeURIComponent(t);
-  $('#wml').href = 'mailto:' + encodeURIComponent(c.email || '') + '?subject=' + encodeURIComponent('ברוכים הבאים ל"בקצב שלי": הקישור וקוד ההפעלה') + '&body=' + encodeURIComponent(t); $('#wml').hidden = !c.email;
+  $('#wml').href = 'mailto:' + encodeURIComponent(c.email || '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(t); $('#wml').hidden = !c.email;
   try{ $('#welcome').showModal(); }catch(e){ $('#welcome').setAttribute('open', ''); }
+}
+function welcomeBoard(c){
+  var t = 'שלום ' + c.name + '! ברוכים הבאים ללוח ההתארגנות של "בקצב שלי" 🎉\n\n'
+    + 'הקישור ללוח:\n' + BOARD + '\n\n'
+    + 'קוד ההפעלה שלכם: ' + showCode(c.code) + '\n'
+    + 'אפשר להיכנס עם הקוד בעד ' + (+c.max || 4) + ' מכשירים. הלוח שלכם, בלי הגבלת זמן.\n\n'
+    + 'איך מתקינים:\n'
+    + '• באנדרואיד: פותחים את הקישור בכרום, לוחצים "התקנה" (או בתפריט ⋮ ואז "הוספה למסך הבית"), ונכנסים עם הקוד.\n'
+    + '• באייפון ובאייפד: פותחים את הקישור בספארי, לוחצים על כפתור השיתוף ואז "הוספה למסך הבית", ורק אחר כך פותחים מהאייקון ומקלידים את הקוד.\n'
+    + 'אחרי הכניסה הראשונה הלוח עובד גם בלי אינטרנט.\n'
+    + (CONTACT ? '\nלשאלות: ' + CONTACT : '') + '\nבהצלחה! 💜';
+  show(c, t, 'ברוכים הבאים ללוח ההתארגנות של "בקצב שלי"');
 }
 $('#wclose').addEventListener('click', function(){ try{ $('#welcome').close(); }catch(e){ $('#welcome').removeAttribute('open'); } });
 $('#wcopy').addEventListener('click', function(){ copy($('#wtxt').value, $('#wmsg'), $('#wtxt')); });

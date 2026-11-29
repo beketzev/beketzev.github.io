@@ -165,7 +165,7 @@ function iosFirst(){
     + '<button class="ghost" id="saf">להיכנס כאן, בלי להתקין</button>' + contactLine())) return;
   on('saf', 'click', function(){ lsSet(K.saf, 1); askCode(''); });
 }
-function blocked(title, text){ if(!show('<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + contactLine() + '<button class="ghost" id="other">כניסה עם קוד אחר</button>')) return;
+function blocked(title, text, link){ if(!show('<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (link ? '<a class="go" style="text-decoration:none" href="' + link[0] + '">' + esc(link[1]) + '</a>' : '') + contactLine() + '<button class="ghost" id="other">כניסה עם קוד אחר</button>')) return;
   on('other', 'click', function(){ [K.acct, 'bk.k', 'bk.kb', K.until, K.board, K.ok].forEach(lsDel); askCode(''); }); }
 function full(c){
   if(!show('<h2>כל המכשירים בשימוש</h2><p>הקוד הזה כבר פתוח ב־' + used(c) + ' מכשירים. כדי להיכנס מכאן, משחררים מכשיר שלא משתמשים בו יותר:</p>'
@@ -201,6 +201,7 @@ async function check(fresh){
   if(+c.on !== 1){ lsDel(K.ok); if(fresh) blocked('הקוד הושבת', 'הקוד הזה כבר לא פעיל.'); return 'off'; }
   if(P.need === 'board'){
     if(+c.b !== 1){ if(fresh) blocked('לוח ההתארגנות לא כלול', 'לוח ההתארגנות לא נרכש עם הקוד הזה. אפשר להוסיף אותו בכל עת בהודעה אלינו.'); return 'noboard'; }
+  } else if(!(+c.until > Date.now()) && c.plan === 'b'){ lsDel(K.ok); if(fresh) blocked('הקוד הזה ללוח ההתארגנות', 'הקוד פותח את לוח ההתארגנות. לאפליקציית הלימוד צריך מנוי.', ['board.html', 'ללוח ההתארגנות']); return 'boardonly';
   } else if(!(+c.until > Date.now())){ lsDel(K.ok); if(fresh) blocked('המנוי הסתיים', 'המנוי הסתיים ב־' + fmtDate(+c.until) + '. אחרי החידוש נכנסים עם אותו הקוד, וכל ההתקדמות מחכה.'); return 'over'; }
   if(!mine(c)){
     var free = SLOTS.filter(function(k){ return !c[k]; }).slice(0, Math.max(0, (+c.max || 4) - used(c)))[0];

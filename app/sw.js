@@ -1,7 +1,7 @@
 // בקצב שלי – the app's offline cache. Everything is stored on install. A page (the small entry page of the app, a game or the board)
 // is taken from the network when there is one, so a new version arrives, and from the cache when there is none or it is slow.
 // The encrypted app files are named by their content, so a cached copy is always the right one.
-var VERSION = 'a560307bf8';
+var VERSION = 'b83dd838b3';
 var CACHE = 'bk-' + VERSION;
 var FILES = ["./", "index.html", "board.html", "forest.html", "jungle.html", "miaomi.html", "reader.html", "tower.html", "board-c0544d83ce.bin", "board.webmanifest", "forest-ab648fe358.bin", "icons/apple-touch-icon.png", "icons/board-192.png", "icons/board-512.png", "icons/board-apple-touch-icon.png", "icons/board-maskable-512.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/sc-forest.png", "icons/sc-jungle.png", "icons/sc-miaomi.png", "icons/sc-reader.png", "icons/sc-tower.png", "index-64b53dad67.bin", "inflate.js", "jungle-35f2005e65.bin", "manifest.webmanifest", "miaomi-83eff7d185.bin", "reader-c80e7cfc1c.bin", "tower-d4e65a2dbe.bin"];
 var PAGES = ["index.html", "tower.html", "reader.html", "jungle.html", "miaomi.html", "forest.html", "board.html"];
