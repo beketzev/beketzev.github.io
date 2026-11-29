@@ -158,8 +158,10 @@ p.refer{margin:16px 0 0}
 .letter .sign{display:flex;flex-direction:column;align-items:flex-start;margin-top:4px}
 .letter .sig{font-family:'Amatic SC','Secular One',system-ui,sans-serif;font-weight:700;font-size:2.7rem;line-height:1;color:var(--grape-ink)}
 .letter .sig-role{color:var(--muted);font-size:.95rem}
+.letter .closing{font-weight:700;color:var(--grape-ink);font-size:1.15rem;line-height:1.7}
+.letter .warm{font-size:1rem}
 @media (max-width:760px){.letter{grid-template-columns:1fr;gap:18px}}
-.launch{display:inline-block;margin:6px 0 2px;padding:5px 16px;border-radius:999px;background:#B84D33;color:#fff;font-weight:800;font-size:1.05rem;transform:rotate(-2deg)}
+.launch{display:inline-block;align-self:flex-start;margin:6px 0 2px;padding:5px 16px;border-radius:999px;background:#B84D33;color:#fff;font-weight:800;font-size:1.05rem;transform:rotate(-2deg)}
 .sent-ok{font-weight:700;font-size:1.05rem;color:#1f7a4c}
 .essence{background:var(--lav);border:2px solid var(--grape);border-inline-start-width:8px;border-radius:var(--r);padding:14px 18px;box-shadow:var(--shadow);max-width:46ch}
 .ess-1{font-family:var(--f-display);font-size:clamp(1.4rem,3.8vw,1.8rem);line-height:1.25;color:var(--grape-ink);margin-bottom:6px;text-wrap:balance}
@@ -312,7 +314,6 @@ p.refer{margin:16px 0 0}
 .how-lv ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}
 .src-box{background:var(--hint);border:2px solid var(--hint-line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 @media (max-width:860px){.how-lv{grid-template-columns:1fr}}
-.kidtbl{min-width:0;max-width:520px;margin-top:22px}
 .deal{margin-top:26px;max-width:780px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;align-items:center;background:var(--card);border:2.5px solid var(--grape);border-radius:22px;padding:22px;position:relative}
 .deal .phone{max-width:170px;margin:0}
 .deal .tag{position:absolute;top:-14px;right:20px;background:var(--sun);color:var(--ink);font-weight:800;border-radius:999px;padding:2px 14px;font-size:.9rem;border:2px solid var(--ink)}
@@ -509,8 +510,8 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
     <div class="wrap">
       <div class="vision-head">
         <p class="eyebrow">החזון</p>
-        <h2>כל אחד מבשיל ולומד בשלב שלו</h2>
-        <p>אנחנו רגילים להכניס ילדים לתבנית אחת, ומי שלא נכנס בה מרגיש שהוא "לא עומד בקצב". ב"בקצב שלי" זה הפוך: הלמידה מתאימה את עצמה לילד, ולא הילד ללמידה.</p>
+        <h2>כל ילד מבשיל, לומד ומתקדם בקצב שלו</h2>
+        <p>אנחנו רגילים לחשוב שכל הילדים צריכים ללמוד באותה הדרך ובאותו הקצב. אבל כל ילד הוא עולם בפני עצמו. ב"בקצב שלי" הלמידה מתאימה את עצמה לילד, ולא הילד נדרש להתאים את עצמו ללמידה.</p>
       </div>
       <p class="story-link"><a href="#story">הסיפור שמאחורי "בקצב שלי" ←</a></p>
     </div>
@@ -587,13 +588,10 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
           <p class="amt" data-reg="&lt;b&gt;379&lt;/b&gt; ₪ לשנה"><b>299</b> ₪ לשנה</p>
           <p class="per" data-reg="עד 2 ילדים. בערך שקל ליום, וחוסכים 89 ₪ בשנה">עד 2 ילדים: פחות מ־25 ₪ לחודש, וחוסכים 169 ₪ בשנה</p>
           <p class="after launch-only">מחיר השקה לשנה הראשונה, למצטרפים עד 31.12. אחר כך: 379 ₪ לשנה.</p>
-          <ul><li>תשלום אחד לכל השנה</li><li>כל ילד נוסף: 50 ₪ לשנה</li><li>מבטלים אחרי 14 יום? מקבלים החזר יחסי</li></ul>
+          <ul><li>תשלום אחד לכל השנה</li><li>כל ילד נוסף: 50 ₪ לשנה</li><li>ביטול עד 14 יום: החזר כספי מלא</li></ul>
           <a class="btn primary" href="#register" data-plan="y">לבחור שנתי</a>
         </article>
       </div>
-      <div class="tbl-wrap"><table class="tbl kidtbl"><caption>כמה זה יוצא, לפי מספר הילדים</caption>
-        <thead><tr><th scope="col">ילדים</th><th scope="col">חודשי</th><th scope="col" data-reg="שנתי">שנתי (מחיר השקה)</th></tr></thead>
-        <tbody><tr><th scope="row">1 או 2</th><td>39 ₪</td><td data-reg="379 ₪">299 ₪</td></tr><tr><th scope="row">3</th><td>44 ₪</td><td data-reg="429 ₪">349 ₪</td></tr><tr><th scope="row">4</th><td>49 ₪</td><td data-reg="479 ₪">399 ₪</td></tr></tbody></table></div>
       <article class="deal" id="board-deal">
         <span class="tag">למנוי השנתי</span>
         <figure class="phone"><img src="img/board.webp" width="500" height="1082" loading="lazy" alt="לוח ההתארגנות: בוקר, צהריים וערב, ולכל ילד עמודה עם המשימות שלו, כמו לסדר את המיטה ולהתלבש"></figure>
@@ -618,7 +616,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
       <div class="more-grid">
         <a class="more" href="#subjects"><span class="ic" aria-hidden="true">📚</span><b>המקצועות לפי כיתה</b><span>מה לומדים בכל כיתה, וכמה שאלות יש</span></a>
         <a class="more" href="#tests"><span class="ic" aria-hidden="true">📝</span><b>מבחנים לבית הספר</b><span>מההודעה של המורה, בחמישה מקצועות</span></a>
-        <a class="more" href="#heart"><span class="ic" aria-hidden="true">💛</span><b>פינת הלב</b><span>קלפי שיחה, נשימות וסיפורי גיבור</span></a>
+        <a class="more" href="#heart"><span class="ic" aria-hidden="true">💛</span><b>פינת הלב</b><span>קלפי שיחה, העצמה וכישורי חיים</span></a>
         <a class="more" href="#board"><span class="ic" aria-hidden="true">🗓️</span><b>לוח התארגנות</b><span>בוקר, צהריים וערב, בלי להזכיר כל שנייה</span></a>
         <a class="more" href="#parents"><span class="ic" aria-hidden="true">👀</span><b>מה רואים ההורים</b><span>סיכום שבועי ותוכנית הלימודים</span></a>
         <a class="more" href="#adv"><span class="ic" aria-hidden="true">✨</span><b>כל היתרונות</b><span>ולמה זה עובד לילדים שקשה להם להתרכז</span></a>
@@ -672,22 +670,29 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
     <div class="wrap">
       <div class="vision-head">
         <p class="eyebrow">החזון</p>
-        <h2>כל אחד מבשיל ולומד בשלב שלו</h2>
-        <p>אנחנו רגילים להכניס ילדים לתבנית אחת, ומי שלא נכנס בה מרגיש שהוא "לא עומד בקצב". ב"בקצב שלי" זה הפוך: הלמידה מתאימה את עצמה לילד, ולא הילד ללמידה.</p>
+        <h2>כל ילד מבשיל, לומד ומתקדם בקצב שלו</h2>
+        <p>אנחנו רגילים לחשוב שכל הילדים צריכים ללמוד באותה הדרך ובאותו הקצב. אבל האמת היא שכל ילד הוא עולם בפני עצמו. לכל אחד יש את הזמן שלו להבין, להתנסות, לטעות, להצליח ולהתקדם.</p>
+        <p>בדיוק מתוך התפיסה הזו נולדה "בקצב שלי" – אפליקציה שבה הלמידה מתאימה את עצמה לילד, ולא הילד נדרש להתאים את עצמו ללמידה.</p>
       </div>
       <article class="letter" id="story">
         <div class="who">
           <div class="avatar" aria-hidden="true">א</div>
           <p class="eyebrow">הסיפור שמאחורי "בקצב שלי"</p>
           <h3>נעים להכיר, אני אסנת</h3>
-          <p class="cred">דוקטורנטית לכימיה בהתמחות במיקרוביולוגיה, מלמדת כימיה, ואמא לשני בנים מקסימים.</p>
+          <p class="cred">דוקטורנטית לכימיה, המתמחה במיקרוביולוגיה, מורה לכימיה ואמא לשני בנים מקסימים.</p>
         </div>
         <div class="letter-body">
-          <p>יש משפט שאני תמיד אומרת לבנים שלי:</p>
-          <blockquote>"כל דבר בקצב שלכם, כשאתם מרגישים מוכנים."<cite>מהמשפט הזה נולדה "בקצב שלי".</cite></blockquote>
-          <p>מההוראה למדתי שלא כולם מבינים בפעם הראשונה, ושלפעמים מספיקים עוד ניסיון והסבר קצר וברור. כך בניתי את האפליקציה, והילדים שלי היו הראשונים ליהנות ממנה. עכשיו היא כאן גם בשביל הילדים שלכם.</p>
-          <p>וזו רק ההתחלה: האפליקציה תמשיך לגדול ולהתחדש עם כל רעיון והערה שתשלחו לנו.</p>
-          <p class="sign"><span class="sig">אסנת</span><span class="sig-role">מייסדת "בקצב שלי"</span></p>
+          <p>יש משפט שאני נוהגת לומר לבנים שלי:</p>
+          <blockquote>"כל דבר בקצב שלכם, בזמן שלכם, כשתרגישו מוכנים."</blockquote>
+          <p>בשבילי, המשפט הזה הוא הרבה יותר ממילים. הוא מבטא את האמונה שלי שלכל ילד יש דרך משלו ללמוד, להבין ולהצליח.</p>
+          <p>במהלך שנותיי בהוראה למדתי שלא כולם מבינים הכול בפעם הראשונה. לפעמים כל מה שצריך הוא עוד ניסיון, הסבר קצת אחר, או פשוט מישהו שייתן את הזמן והמרחב שצריך כדי להצליח.</p>
+          <p>מתוך הניסיון הזה, ומתוך הרצון ליצור חוויית למידה נעימה, נגישה ומותאמת אישית, פיתחתי את "בקצב שלי".</p>
+          <p>יש ילדים שהמחשבות שלהם קופצות מרעיון לרעיון, שקשה להם לשבת הרבה זמן מול דף, ושמרגישים כל דבר בעוצמה. יש מי שקורא לזה "קשיי קשב" או "רגישות יתר". בעיניי זו מתנה: סקרנות, דמיון ולב גדול. הם רק צריכים למידה שמדברת בשפה שלהם: צעדים קצרים, תנועה, הפסקות ועידוד, בלי לחץ ובלי השוואות. ככה הם מגלים כמה הם מסוגלים.</p>
+          <p>הילדים שלי היו הראשונים להתנסות באפליקציה, ועכשיו אני שמחה לחלוק אותה גם עם הילדים שלכם.</p>
+          <p>וזו רק ההתחלה! "בקצב שלי" תמשיך להתפתח, להשתפר ולהתחדש, גם בזכות הרעיונות, ההצעות והמשוב שלכם.</p>
+          <p>אני מזמינה אתכם להיות חלק מהדרך, ולזכור תמיד:</p>
+          <p class="closing">לא צריך למהר, לא צריך להשוות – כל ילד יכול ללמוד, להתקדם ולהצליח, בקצב שלו.</p>
+          <p class="sign"><span class="warm">בחום,</span><span class="sig">אסנת</span><span class="sig-role">מייסדת "בקצב שלי"</span></p>
         </div>
       </article>
     </div>
@@ -754,7 +759,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
         <article><span class="ic" aria-hidden="true">✖️</span><h3>לוח הכפל</h3><p>משפחות, קפיצות ו"אתגר דקה", מכיתה ב׳.</p></article>
         <article><span class="ic" aria-hidden="true">🗺️</span><h3>אנגלית</h3><p>מסע באיים לפי כיתה. בא׳–ב׳ בעל פה, ומכיתה ג׳: האותיות לפי הסדר, קריאה, כתיבה, הגייה ומשפטים.</p></article>
         <article><span class="ic" aria-hidden="true">🔬</span><h3>מדעים</h3><p>לכל כיתה, מא׳ עד ד׳: חושים ועונות השנה, חומרים, צמחים, חשמל, מים ואוויר, גוף האדם ועוד. סרטון הסבר, תרגול ומבחן דמה.</p></article>
-        <article><span class="ic" aria-hidden="true">💛</span><h3>פינת הלב</h3><p>רגשות, שיחה והרגעה. <a href="#heart">מה יש בה</a></p></article>
+        <article><span class="ic" aria-hidden="true">💛</span><h3>פינת הלב</h3><p>רגשות, שיחה, העצמה וכישורי חיים. <a href="#heart">מה יש בה</a></p></article>
         <article><span class="ic" aria-hidden="true">📝</span><h3>מבחנים</h3><p>מבחן מותאם מההודעה של המורה, ומבחן לפי נושאים בחמישה מקצועות. <a href="#tests">איך זה עובד</a></p></article>
         <article><span class="ic" aria-hidden="true">🚦</span><h3>זהירות</h3><p>בדרכים, בבית ובמים, ומספרי חירום.</p></article>
         <article><span class="ic" aria-hidden="true">💰</span><h3>הכסף שלי</h3><p>חיסכון ותקציב, ולמה כסף הוא אמצעי ולא מטרה.</p></article>
@@ -877,19 +882,17 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
       <div>
         <div class="sec-head">
           <p class="eyebrow">פינת הלב</p>
-          <h2>גם הרגש לומד</h2>
-          <p class="sub">ילד שמרגיש "אני לא מצליח" מפסיק לנסות. לכן הלמידה עצמה בנויה להצלחה: עידוד אחרי כל תשובה, רמז במקום ביקורת, ושלב שיורד בשקט כשקשה. ולצד הלמידה יש פינה שכולה רגש.</p>
+          <h2>ילד שמשתף, מאמין בעצמו ויודע מה לעשות</h2>
+          <p class="sub">ילד שמרגיש טוב עם עצמו, לומד טוב יותר. לכן לצד הלמידה יש פינה שכולה רגש, העצמה וכישורי חיים.</p>
         </div>
         <div class="heart-list">
-          <article><h3>איך אני מרגיש עכשיו?</h3><p>שמח, רגוע, עייף, עצוב או כועס. בוחרים פרצוף, ומקבלים מה שעוזר ברגע הזה.</p></article>
-          <article><h3>קלפי שיחה</h3><p>שאלות קטנות שפותחות שיחה גדולה בין הורה לילד.</p><div class="cards-q"><span>מה משמח אותי?</span><span>מה קשה לי?</span><span>מה מפחיד אותי?</span><span>על מה אני גאה בעצמי?</span><span>מה עוזר לי להירגע?</span></div></article>
-          <article><h3>המשפט שלי</h3><p>משפט כוח שהילד בוחר, אומר בקול ושומע, כמו "אני יכול לנסות שוב". יש משפטים לרגעי כעס, עצב ופחד, ולפני מבחן.</p></article>
-          <article><h3>אני הגיבור</h3><p>סיפור קצר שבו הילד הוא הגיבור: הוא מתמודד, מישהו קרוב עוזר לו, והוא מנצח.</p></article>
-          <article><h3>נשימת בלון</h3><p>דקה אחת של נשימה רגועה, בקצב של בלון שמתנפח.</p></article>
-          <article><h3>"איך היה היום?"</h3><p>בסוף כל עבודה הילד מסמן איך היה לו, וההורים רואים את זה בסיכום.</p></article>
+          <article><h3><span aria-hidden="true">💬</span> קלפי שיחה: ככה הילדים משתפים יותר</h3><p>שאלה קטנה פותחת שיחה גדולה בין הורה לילד.</p><div class="cards-q"><span>מה משמח אותי?</span><span>מה קשה לי?</span><span>מה מפחיד אותי?</span><span>על מה אני גאה בעצמי?</span><span>מה עוזר לי להירגע?</span></div></article>
+          <article><h3><span aria-hidden="true">💛</span> רגשות: מזהים ונרגעים</h3><p>הילד בוחר איך הוא מרגיש עכשיו, ומקבל מה שעוזר לו ברגע הזה.</p><div class="cards-q"><span>איך אני מרגיש עכשיו?</span><span>נשימת בלון</span><span>כשמשהו מדאיג אותי</span><span>איך היה היום?</span></div></article>
+          <article><h3><span aria-hidden="true">🦸</span> העצמה: הילד הוא הגיבור</h3><p>סיפור שבו הילד מתמודד ומנצח, ומשפט כוח שהוא אומר בקול, כמו "אני יכול לנסות שוב".</p><div class="cards-q"><span>אני הגיבור</span><span>המשפט שלי</span></div></article>
+          <article><h3><span aria-hidden="true">🚦</span> כישורי חיים: יודעים מה עושים</h3><p>מקרים מהחיים, לפי הגיל. הילד בוחר מה עושים, ומקבל הסבר עדין, בלי נזיפות.</p><div class="cards-q"><span>חוצים כביש</span><span>חגורה וקסדה</span><span>בבית ובמים</span><span>מישהו זר</span><span>הלכתי לאיבוד</span><span>אש ומספרי חירום</span><span>לעזור לחבר</span><span>כסף וחיסכון</span></div></article>
         </div>
-        <p class="private"><span><b>מה שהילד משתף, נשאר אצלו.</b> התשובות בפינת הלב נשמרות רק במכשיר הזה, ולא נשלחות אלינו או לשום מקום אחר. באזור ההורים, באותו מכשיר, רואים את הקלפים שהילד בחר לשתף. חוץ מזה מופיעה שם רק תשובה שמעידה על קושי, כמו פחד או פגיעה, כדי שתוכלו לעזור.</span></p>
-        <p class="sub also">בגן: עולם הרגשות ביער, עם 14 רגשות (גם מתוסכל, חזק, מאמין בעצמו ומבין חבר), נשימות ומילים טובות.</p>
+        <p class="private"><span><b>מה שהילד משתף, נשאר אצלו.</b> התשובות נשמרות רק במכשיר, ולא נשלחות לשום מקום. באזור ההורים רואים מה שהילד בחר לשתף, ותשובה שמעידה על קושי, כדי שתוכלו לעזור.</span></p>
+        <p class="sub also">בגן: עולם הרגשות ביער עם 14 רגשות, ו"בטוח או מסוכן?" בתמונות.</p>
       </div>
       <figure class="phone"><img src="img/heart.webp" width="500" height="1082" loading="lazy" alt="פינת הלב: איך אתה מרגיש עכשיו, עם חמישה פרצופים, וכפתורים לקלפי שיחה, המשפט שלי, אני הגיבור ונשימת בלון"></figure>
     </div>
@@ -1596,14 +1599,29 @@ $('#pay-copy').addEventListener('click', () => copyOut((SITE.bit || '').replace(
 let mKind = 'רעיון';
 chips($('#m-kind'), ['שאלה', 'רעיון', 'תקלה', 'מחמאה', 'אחר'], t => { mKind = t; });
 $$('#m-kind .chip')[1].setAttribute('aria-checked', 'true');
-$('#msg').addEventListener('submit', e => { e.preventDefault();
+// the message goes straight to the manager's page (Firebase); the mail she gets says only that a message came, without names
+async function msgSave(o){
+  const F = window.BK_FB; if(!(F && F.apiKey && F.projectId)) return false;
+  const str = (v, n) => ({stringValue:String(v || '').slice(0, n)});
+  const fields = {name:str(o.name, 60), back:str(o.back, 80), kind:str(o.kind, 20), text:str(o.text, 2500), created:{integerValue:String(Date.now())}, src:str(o.src, 10), ver:str(o.ver, 20), dev:str(o.dev, 20)};
+  try{ const r = await fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(F.projectId) + '/databases/(default)/documents/msgs?key=' + encodeURIComponent(F.apiKey),
+      {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({fields})}); if(!r.ok) return false; }catch(x){ return false; }
+  if(SITE.notify) try{ fetch(SITE.notify, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+    body:JSON.stringify({_subject:'בקצב שלי: הודעה חדשה (' + o.kind + ')', _template:'table', _captcha:'false', 'סוג':o.kind, 'מאיפה':'מהאתר', 'מה עכשיו':'לקרוא ולענות בדף הניהול: ' + location.origin + '/admin/'})}).catch(() => {}); }catch(x){}
+  return true;
+}
+$('#msg').addEventListener('submit', async e => { e.preventDefault();
   const name = $('#m-name').value.trim(), back = $('#m-back').value.trim(), text = $('#m-text').value.trim(), err = $('#m-err');
   if(name.length < 2 || text.length < 3){ err.textContent = name.length < 2 ? 'כותבים שם.' : 'כותבים את ההודעה.'; err.hidden = false; (name.length < 2 ? $('#m-name') : $('#m-text')).focus(); return; }
   err.hidden = true; const F = SITE.form, full = 'מאת: ' + name + (back ? ', ' + back : '') + '\nנושא: ' + mKind + '\n\n' + text;
+  const sb = $('#msg button[type="submit"]'); sb.disabled = true; sb.textContent = 'שולחים…';
+  const sent = await msgSave({name, back, kind:mKind, text, src:'site'});
+  sb.disabled = false; sb.textContent = 'שליחה';
   $('#msg').hidden = true; const d = $('#m-done'); d.hidden = false;
-  if(F.url && F.name && F.text){ const q = new URLSearchParams(); q.set('usp', 'pp_url'); q.set(F.name, name); if(F.back) q.set(F.back, back); if(F.kind) q.set(F.kind, mKind); q.set(F.text, F.kind ? text : mKind + ': ' + text);
+  if(sent){ $('#m-done-h').textContent = '✓ ההודעה נשלחה'; $('#m-done-t').textContent = 'תודה! ההודעה הגיעה ישירות אליי.' + (back ? ' אחזור אליכם בהקדם.' : ''); }
+  else if(F.url && F.name && F.text){ const q = new URLSearchParams(); q.set('usp', 'pp_url'); q.set(F.name, name); if(F.back) q.set(F.back, back); if(F.kind) q.set(F.kind, mKind); q.set(F.text, F.kind ? text : mKind + ': ' + text);
     $('#m-link').href = F.url + '?' + q.toString(); $('#m-link').hidden = false; $('#m-done-t').textContent = 'לחיצה על "לשלוח" פותחת טופס שכבר מלא. שם לוחצים "שליחה" פעם אחת.'; }
-  else { $('#m-done-h').textContent = 'ההודעה מוכנה'; $('#m-done-t').textContent = 'שולחים אותה בלחיצה, בוואטסאפ או במייל' + (SITE.mail ? ' (' + SITE.mail + ')' : '') + '. אפשר גם להעתיק אותה.';
+  else { $('#m-done-h').textContent = 'ההודעה מוכנה'; $('#m-done-t').textContent = 'לא הצלחנו לשלוח אותה מכאן. שולחים אותה בלחיצה, בוואטסאפ או במייל' + (SITE.mail ? ' (' + SITE.mail + ')' : '') + '. אפשר גם להעתיק אותה.';
     if(SITE.wa){ $('#m-wa').href = 'https://wa.me/' + SITE.wa + '?text=' + encodeURIComponent(full); $('#m-wa').hidden = false; }
     if(SITE.mail){ $('#m-mail').href = 'mailto:' + SITE.mail + '?subject=' + encodeURIComponent(mKind + ': ' + name) + '&body=' + encodeURIComponent(full); $('#m-mail').hidden = false; }
     const c = $('#m-copy'); c.value = full; c.hidden = false; $('#m-copy-btn').hidden = false; }
