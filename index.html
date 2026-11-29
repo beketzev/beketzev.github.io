@@ -1048,7 +1048,6 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
           </div>
           <p class="code-msg" id="code-msg" role="status" aria-live="polite"></p>
         </details>
-        <p class="note" id="trial-note">משלמים בביט בסוף ההרשמה. קוד ההפעלה והקישור לאפליקציה נשלחים במייל אחרי שהתשלום מאושר.</p>
       </fieldset>
       <fieldset data-step="2" hidden>
         <legend>פרטי ההורה</legend>
@@ -1456,7 +1455,7 @@ async function codeTry(){ const v = $('#r-code').value, msg = $('#code-msg'); ms
     else { msg.classList.add('bad'); msg.textContent = over ? 'תוקף הקופון הסתיים ב־' + dateTxt(c.u) + '.' : h ? 'הקופון לא נמצא. כדאי לבדוק שהוא הועתק נכון.' : 'בדפדפן הזה אי אפשר לבדוק קופונים. אפשר להמשיך בלי קופון.'; } }
   codeShow(); }
 function codeShow(){ const c = REG.code, gift = !!(c && c.t === 'g'), gn = $('#gift-note'); if(c) $('#code-msg').textContent = '✓ ' + codeTxt(c);   // the plan may have changed what the coupon does
-  $('#plan-choice').hidden = gift; $('#trial-note').hidden = gift; gn.hidden = !gift;
+  $('#plan-choice').hidden = gift; gn.hidden = !gift;
   gn.textContent = gift ? 'עם הקופון הזה לא בוחרים מסלול ולא משלמים על המנוי. ' + (c.m ? 'בסוף התקופה המנוי פשוט נגמר, ואפשר להמשיך במנוי רגיל.' : 'הוא בלי הגבלת זמן.') : '';
   boardAvail(); kidPrice(); }
 function kidPrice(){ const el = $('#kid-price'); if(!el) return; const n = KIDS.length, ex = Math.max(0, n - 2);
