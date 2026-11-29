@@ -41,6 +41,12 @@
   @media (prefers-reduced-motion:reduce){.spin{animation:none}}
   footer{margin-top:18px;font-size:.78rem;color:var(--ink2)}
   a{color:var(--acc)}
+  .code{margin:12px 0;padding:12px 12px 10px;border-radius:16px;background:#f6f3ff}
+  .code small{display:block;color:var(--ink2);font-weight:700}
+  .code b{display:block;font-size:1.7rem;letter-spacing:.12em;margin:2px 0 0}
+  .code .ghost{margin-top:8px}
+  .k{display:inline-block;min-width:1.7em;padding:0 .35em;border-radius:8px;background:#ece6f5;font-weight:800;text-align:center;line-height:1.5}
+  ol svg{width:1.25em;height:1.25em;vertical-align:-.28em}
 </style>
 </head>
 <body>
@@ -153,17 +159,34 @@ function askCode(err){
   if(IOS && !STANDALONE && !lsGet(K.saf, 0) && !err){ iosFirst(); return; }
   if(!show('<form id="f" novalidate><h2>כניסה עם קוד ההפעלה</h2><p class="note">את קוד ההפעלה קיבלתם אחרי ההרשמה. אפשר להיכנס איתו בעד 4 מכשירים.</p>'
     + '<label for="c">קוד ההפעלה</label><input id="c" name="c" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" required>'
+    + (CANPASTE ? '<button class="ghost" type="button" id="paste">📋 הדבקת הקוד</button>' : '')
     + '<p class="err" role="alert">' + esc(err || '') + '</p><button class="go" type="submit">כניסה</button></form>' + contactLine())) return;
   var c = document.getElementById('c');
   c.addEventListener('input', function(){ var v = normCode(c.value).slice(0, 8); c.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v; });
   on('f', 'submit', function(e){ e.preventDefault(); enter(c.value); });
+  on('paste', 'click', function(){ try{ navigator.clipboard.readText().then(function(t){ var v = codeIn(t);
+    if(v){ c.value = showCode(v); enter(v); } else { var er = $g.querySelector('.err'); if(er) er.textContent = 'לא מצאנו קוד בהעתקה. מעתיקים את הקוד מההודעה, או כותבים אותו כאן.'; } }, function(){}); }catch(e){} });
 }
+// the code inside a copied text: "K7Q4-M9TX" anywhere in it, or the text itself when it is just the code
+function codeIn(t){ t = String(t || ''); var m = /([A-Za-z0-9]{4})-([A-Za-z0-9]{4})(?![A-Za-z0-9])/.exec(t); if(m) return normCode(m[1] + m[2]); var v = normCode(t); return v.length === 8 ? v : ''; }
+function copyText(t){
+  try{ if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t); }catch(e){}
+  return new Promise(function(ok, no){ try{ var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.appendChild(a); a.select(); var r = document.execCommand('copy'); a.remove(); if(r) ok(); else no(); }catch(e){ no(e); } }); }
 // on an iPhone or iPad, the app on the home screen keeps its own storage: install first, then enter the code there (one device, one slot)
+var SHARE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 7l4-4 4 4" fill="none" stroke="#2f7bf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10H7a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17 10h-2" fill="none" stroke="#2f7bf6" stroke-width="2" stroke-linecap="round"/></svg>';
+var ADD_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="#2b2540" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" stroke="#2b2540" stroke-width="2" stroke-linecap="round"/></svg>';
 function iosFirst(){
   if(!show('<h2>קודם מתקינים, אחר כך נכנסים</h2><p>באייפון ובאייפד נכנסים עם הקוד מתוך האייקון, כדי שהמכשיר ייספר פעם אחת בלבד:</p>'
-    + '<ol><li>אם הקישור נפתח בתוך וואטסאפ, פותחים אותו קודם בספארי.</li><li>לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה).</li><li>בוחרים "הוספה למסך הבית" ולוחצים "הוספה".</li><li>פותחים את <b>' + esc(P.sub === 'לומדים' ? 'בקצב שלי' : P.sub) + '</b> מהאייקון החדש, ושם מקלידים את קוד ההפעלה.</li></ol>'
+    + (LINK ? '<div class="code"><small>קוד ההפעלה שלכם</small><b dir="ltr">' + esc(showCode(LINK)) + '</b><button class="ghost" type="button" id="cp">העתקת הקוד</button></div>' : '')
+    + '<ol><li>אם הקישור נפתח בתוך וואטסאפ, פותחים אותו קודם בספארי.</li>'
+    + '<li>לוחצים על כפתור השיתוף ' + SHARE_SVG + '. לא רואים אותו? לוחצים על <span class="k">⋯</span> ליד שורת הכתובת, ואז על "שיתוף".</li>'
+    + '<li>גוללים ובוחרים "הוספה למסך הבית" ' + ADD_SVG + ', ולוחצים "הוספה".</li>'
+    + '<li>פותחים את <b>' + esc(P.sub === 'לומדים' ? 'בקצב שלי' : P.sub) + '</b> מהאייקון החדש, ושם ' + (LINK ? 'לוחצים "הדבקת הקוד"' : 'מקלידים את קוד ההפעלה') + '.</li></ol>'
     + '<button class="ghost" id="saf">להיכנס כאן, בלי להתקין</button>' + contactLine())) return;
-  on('saf', 'click', function(){ lsSet(K.saf, 1); askCode(''); });
+  on('cp', 'click', function(){ var b = document.getElementById('cp');
+    copyText(showCode(LINK)).then(function(){ b.textContent = 'הקוד הועתק ✓'; }, function(){ b.textContent = 'לא הצלחנו להעתיק. רושמים את הקוד שלמעלה.'; }); });
+  on('saf', 'click', function(){ lsSet(K.saf, 1); if(LINK) enter(LINK); else askCode(''); });
 }
 function blocked(title, text, link, retry){ if(!show('<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (link ? '<a class="go" style="text-decoration:none" href="' + link[0] + '">' + esc(link[1]) + '</a>' : '') + (retry ? '<button class="go" id="again">בדיקה שוב</button>' : '') + contactLine() + '<button class="ghost" id="other">כניסה עם קוד אחר</button>')) return;
   on('again', 'click', function(){ busy('בודקים…'); check(true).catch(function(){ askCode('משהו לא עבד. נסו שוב.'); }); });
@@ -230,6 +253,10 @@ function remind(){
     (document.body || document.documentElement).appendChild(d);
   }catch(e){} }, 2500);
 }
+// a personal link from the welcome message (…/app/#k=CODE): the code comes with the link, so nobody types it. Read once, then taken off the address.
+var LINK = (function(){ try{ var m = /(?:^#|&)k=([A-Za-z0-9-]{8,9})(?=&|$)/.exec(location.hash || ''); if(!m) return '';
+  history.replaceState(null, '', location.pathname + location.search); var v = normCode(m[1]); return v.length === 8 ? v : ''; }catch(e){ return ''; } })();
+var CANPASTE = !!(navigator.clipboard && navigator.clipboard.readText);
 var CUR = null;
 function slotsOf(c){ var s = {}; SLOTS.forEach(function(x){ s[x] = c[x] || ''; }); return s; }
 async function take(c, k){ var s = slotsOf(c); s[k] = devId() + '|' + devLabel() + '|' + fmtDate(Date.now()); await fsSlots('codes/' + lsGet(K.acct, {}).uid, s, c._ut); }
@@ -247,6 +274,7 @@ if(a0 && a0.code && k0 && lsGet(K.ok, 0) && okNow){
   openApp(k0).then(remind, function(){ OPENED = false; busy(); check(true); });
   setTimeout(function(){ check(false).catch(function(){}); }, 4000);
 }else if(a0 && a0.code){ busy(); check(true).catch(function(){ askCode('משהו לא עבד. נסו שוב.'); }); }
+else if(LINK && !(IOS && !STANDALONE && !lsGet(K.saf, 0))) enter(LINK).catch(function(){ askCode('משהו לא עבד. נסו שוב.'); });
 else askCode('');
 })();
 </script>
