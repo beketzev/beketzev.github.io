@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#94d8ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="לומדים">
+<title>הכפר של מיאומי</title>
+<style>
+  :root{--bg:#2b1f6e;--card:#fff;--ink:#2b2540;--ink2:#5e577d;--acc:#7c5cff;--go:#2fbf68;--bad:#c62f3a;--line:#ece6f5}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Rubik","Assistant","Segoe UI",Arial,sans-serif}
+  body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  main{width:100%;max-width:420px;background:var(--card);border-radius:28px;padding:30px 24px 26px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+  .logo{margin:0;font-size:2.3rem;font-weight:800;line-height:1.05}.logo span{color:var(--acc)}
+  .sub{margin:4px 0 18px;color:var(--ink2);font-weight:700}
+  h2{font-size:1.25rem;margin:4px 0 10px}
+  p{margin:8px 0;line-height:1.55;font-size:1.02rem}
+  .note{color:var(--ink2);font-size:.92rem}
+  ol{text-align:start;line-height:1.6;padding-inline-start:22px;margin:10px 0}
+  label{display:block;text-align:start;font-weight:700;margin:14px 0 6px}
+  input{width:100%;font:inherit;font-size:1.6rem;letter-spacing:.12em;text-align:center;direction:ltr;padding:12px;border-radius:16px;border:2px solid var(--line);background:#faf8ff;color:var(--ink);text-transform:uppercase}
+  input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(124,92,255,.18)}
+  button{font:inherit;cursor:pointer}
+  .go{display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:16px;background:var(--go);color:#fff;font-size:1.15rem;font-weight:800;box-shadow:0 5px 0 #20944f}
+  .go:disabled{opacity:.6;cursor:default}
+  .ghost{display:block;width:100%;margin-top:10px;padding:12px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-weight:700}
+  .err{color:var(--bad);font-weight:700;min-height:1.4em;margin:10px 0 0}
+  .slots{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:8px;text-align:start}
+  .slots li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#f6f3ff}
+  .slots li span{flex:1;min-width:0}.slots li small{display:block;color:var(--ink2)}
+  .slots button{border:0;border-radius:12px;padding:8px 12px;background:#ffe7ea;color:var(--bad);font-weight:800}
+  .spin{width:44px;height:44px;margin:18px auto 6px;border-radius:50%;border:5px solid #e6dffb;border-top-color:var(--acc);animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+  footer{margin-top:18px;font-size:.78rem;color:var(--ink2)}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main id="g" aria-live="polite">
+  <h1 class="logo">בקצב <span>שלי</span></h1><div class="sub">הכפר של מיאומי</div>
+  <div class="spin" aria-hidden="true"></div><p>רגע, פותחים…</p>
+</main>
+<script>
+// ===================== the gate: the app opens only with an activation code =====================
+// The code signs in (Firebase Auth). The family's code document says until when it is active, whether the routine board was bought,
+// and holds up to 4 device slots. An active family gets the key that opens this page's encrypted content. Once opened, the key and the
+// end date stay on the device, so it opens without internet too, until the end date. The app's own sync uses the same sign-in (lm.acct).
+(function(){
+'use strict';
+var CFG = {"apiKey": "AIzaSyCqGi4z1gneRLUPcIYKQ0S91ZZvJn5A0F4", "authDomain": "beketzev-c1fb0.firebaseapp.com", "projectId": "beketzev-c1fb0", "storageBucket": "beketzev-c1fb0.firebasestorage.app", "messagingSenderId": "102010492846", "appId": "1:102010492846:web:0a79c91ac71f1fe131da3f"}, P = {"bin": "miaomi-83eff7d185.bin", "key": "cfg/key", "store": "bk.k", "need": "sub", "sub": "הכפר של מיאומי"}, CONTACT = "וואטסאפ 053-2280352";
+var IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:', STK = 'https://securetoken.googleapis.com/v1/token';
+var FSB = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(CFG.projectId) + '/databases/(default)/documents/';
+var K = {acct:'lm.acct', key:P.store, until:'bk.u', board:'bk.b', dev:'bk.d', ok:'bk.ok', saf:'bk.saf'};
+var $g = document.getElementById('g');
+// the install prompt may come before the app is open: keep it for the app (window.__bip)
+try{ window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__bip = e; }); }catch(e){}
+function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+// the code: 8 letters and digits, shown XXXX-XXXX (the same sign-in as the app's family sync)
+function normCode(s){ return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function showCode(c){ return c ? c.slice(0, 4) + '-' + c.slice(4) : ''; }
+function emailOf(c){ return 'f' + c.toLowerCase() + '@lomdim.app'; }
+function passOf(c){ return 'Lm-' + c + '-' + c.split('').reverse().join(''); }
+function fmtDate(t){ var d = new Date(t); return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(); }
+
+// ---------- network ----------
+function http(url, o, ms){
+  var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, t = setTimeout(function(){ if(ctl) ctl.abort(); }, ms || 15000);
+  return fetch(url, Object.assign({}, o || {}, ctl ? {signal:ctl.signal} : {})).then(function(r){ clearTimeout(t); return r.text().then(function(x){ var j = null; try{ j = x ? JSON.parse(x) : null; }catch(e){} return {ok:r.ok, code:r.status, j:j}; }); },
+    function(){ clearTimeout(t); return {ok:false, code:0, j:null, net:true}; });
+}
+function errOf(r){ return (r && r.j && r.j.error && (r.j.error.message || r.j.error.status)) || ''; }
+function signIn(code){
+  return http(IDT + 'signInWithPassword?key=' + encodeURIComponent(CFG.apiKey), {method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email:emailOf(code), password:passOf(code), returnSecureToken:true})});
+}
+function keep(code, j){ var a = {uid:j.localId, code:code, it:j.idToken, rt:j.refreshToken, exp:Date.now() + (+j.expiresIn || 3600) * 1000 - 60000}; lsSet(K.acct, a); return a; }
+async function token(){
+  var a = lsGet(K.acct, null); if(!a || !a.uid) throw {auth:true};
+  if(a.it && a.exp > Date.now()) return a;
+  var r = await http(STK + '?key=' + encodeURIComponent(CFG.apiKey), {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.rt || '')});
+  if(r.net) throw {net:true};
+  if(!r.ok || !r.j || !r.j.id_token){
+    var s = await signIn(a.code); if(s.net) throw {net:true};
+    if(!s.ok || !s.j || !s.j.idToken) throw {auth:true, msg:errOf(s)};
+    return keep(a.code, s.j);
+  }
+  a.it = r.j.id_token; a.rt = r.j.refresh_token || a.rt; a.exp = Date.now() + (+r.j.expires_in || 3600) * 1000 - 60000; lsSet(K.acct, a); return a;
+}
+function val(v){ return !v ? null : 'integerValue' in v ? +v.integerValue : 'stringValue' in v ? v.stringValue : 'doubleValue' in v ? +v.doubleValue : 'booleanValue' in v ? (v.booleanValue ? 1 : 0) : null; }
+function docOf(d){ if(!d || !d.fields) return null; var o = {_ut:d.updateTime}; Object.keys(d.fields).forEach(function(k){ o[k] = val(d.fields[k]); }); return o; }
+async function fsGet(path){
+  var a = await token(), r = await http(FSB + path, {headers:{Authorization:'Bearer ' + a.it}});
+  if(r.net) throw {net:true}; if(r.code === 404) return null; if(r.code === 403) throw {denied:true}; if(!r.ok) throw {other:true, msg:errOf(r)};
+  return docOf(r.j);
+}
+// only the device slots change (updateMask), and only if nobody changed the document since it was read
+async function fsSlots(path, slots, ut){
+  var a = await token(), q = ['d1', 'd2', 'd3', 'd4', 'seen'].map(function(k){ return 'updateMask.fieldPaths=' + k; }).join('&') + '&currentDocument.updateTime=' + encodeURIComponent(ut);
+  var f = {seen:{integerValue:String(Date.now())}}; ['d1', 'd2', 'd3', 'd4'].forEach(function(k){ f[k] = {stringValue:slots[k] || ''}; });
+  var r = await http(FSB + path + '?' + q, {method:'PATCH', headers:{Authorization:'Bearer ' + a.it, 'Content-Type':'application/json'}, body:JSON.stringify({fields:f})});
+  if(r.net) throw {net:true}; if(r.code === 409 || r.code === 412 || /FAILED_PRECONDITION/.test(errOf(r))) throw {conflict:true}; if(!r.ok) throw {denied:r.code === 403, other:true, msg:errOf(r)};
+  return docOf(r.j);
+}
+
+// ---------- this device ----------
+function devId(){ var d = lsGet(K.dev, ''); if(!d){ var a = new Uint32Array(2); crypto.getRandomValues(a); d = (a[0].toString(36) + a[1].toString(36)).slice(0, 10); lsSet(K.dev, d); } return d; }
+var UA = navigator.userAgent || '', IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+var STANDALONE = (function(){ try{ return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; }catch(e){ return false; } })();
+function devLabel(){
+  return /iPad/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) ? 'אייפד' : /iPhone/.test(UA) ? 'אייפון' : /Android/.test(UA) ? (/Mobile/.test(UA) ? 'טלפון אנדרואיד' : 'טאבלט אנדרואיד')
+    : /CrOS/.test(UA) ? 'כרומבוק' : /Windows/.test(UA) ? 'מחשב Windows' : /Macintosh/.test(UA) ? 'מחשב מק' : 'מכשיר'; }
+var SLOTS = ['d1', 'd2', 'd3', 'd4'];
+function mine(c){ var id = devId(); return SLOTS.filter(function(k){ return String(c[k] || '').split('|')[0] === id; })[0] || ''; }
+function used(c){ return SLOTS.filter(function(k){ return c[k]; }).length; }
+
+// ---------- the key and the page ----------
+function b64(s){ s = s.replace(/-/g, '+').replace(/_/g, '/'); while(s.length % 4) s += '='; var b = atob(s), u = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+async function gunzip(u8){
+  if(typeof DecompressionStream !== 'undefined'){ var ds = new DecompressionStream('gzip'), s = new Blob([u8]).stream().pipeThrough(ds); return new Uint8Array(await new Response(s).arrayBuffer()); }
+  await new Promise(function(ok, no){ var sc = document.createElement('script'); sc.src = 'inflate.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+  return window.fflate.gunzipSync(u8);
+}
+async function openApp(keyB64){
+  var r = await fetch(P.bin); if(!r.ok) throw {net:true};
+  var all = new Uint8Array(await r.arrayBuffer()), iv = all.slice(0, 12), data = all.slice(12);
+  var key = await crypto.subtle.importKey('raw', b64(keyB64), {name:'AES-GCM'}, false, ['decrypt']);
+  var plain = new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv:iv}, key, data));
+  var html = new TextDecoder().decode(await gunzip(plain));
+  OPENED = true; document.open(); document.write(html); document.close();
+}
+var OPENED = false;
+
+// ---------- screens (only while this page is showing) ----------
+var HEAD = '<h1 class="logo">בקצב <span>שלי</span></h1><div class="sub">' + esc(P.sub) + '</div>';
+var FOOT = '<footer>© 2026 בקצב שלי. כל הזכויות שמורות.</footer>';
+function show(h){ if(OPENED) return false; $g.innerHTML = HEAD + h + FOOT; var f = $g.querySelector('input,button'); if(f) try{ f.focus({preventScroll:true}); }catch(e){} return true; }
+function on(id, ev, fn){ var el = document.getElementById(id); if(el) el.addEventListener(ev, fn); }
+function busy(t){ show('<div class="spin" aria-hidden="true"></div><p>' + esc(t || 'רגע, פותחים…') + '</p>'); }
+function contactLine(){ return CONTACT ? '<p class="note">לשאלות: ' + esc(CONTACT) + '</p>' : ''; }
+function askCode(err){
+  if(IOS && !STANDALONE && !lsGet(K.saf, 0) && !err){ iosFirst(); return; }
+  if(!show('<form id="f" novalidate><h2>כניסה עם קוד ההפעלה</h2><p class="note">את קוד ההפעלה קיבלתם אחרי ההרשמה. אפשר להיכנס איתו בעד 4 מכשירים.</p>'
+    + '<label for="c">קוד ההפעלה</label><input id="c" name="c" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" required>'
+    + '<p class="err" role="alert">' + esc(err || '') + '</p><button class="go" type="submit">כניסה</button></form>' + contactLine())) return;
+  var c = document.getElementById('c');
+  c.addEventListener('input', function(){ var v = normCode(c.value).slice(0, 8); c.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v; });
+  on('f', 'submit', function(e){ e.preventDefault(); enter(c.value); });
+}
+// on an iPhone or iPad, the app on the home screen keeps its own storage: install first, then enter the code there (one device, one slot)
+function iosFirst(){
+  if(!show('<h2>קודם מתקינים, אחר כך נכנסים</h2><p>באייפון ובאייפד נכנסים עם הקוד מתוך האייקון, כדי שהמכשיר ייספר פעם אחת בלבד:</p>'
+    + '<ol><li>אם הקישור נפתח בתוך וואטסאפ, פותחים אותו קודם בספארי.</li><li>לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה).</li><li>בוחרים "הוספה למסך הבית" ולוחצים "הוספה".</li><li>פותחים את <b>' + esc(P.sub === 'לומדים' ? 'בקצב שלי' : P.sub) + '</b> מהאייקון החדש, ושם מקלידים את קוד ההפעלה.</li></ol>'
+    + '<button class="ghost" id="saf">להיכנס כאן, בלי להתקין</button>' + contactLine())) return;
+  on('saf', 'click', function(){ lsSet(K.saf, 1); askCode(''); });
+}
+function blocked(title, text){ if(!show('<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + contactLine() + '<button class="ghost" id="other">כניסה עם קוד אחר</button>')) return;
+  on('other', 'click', function(){ [K.acct, 'bk.k', 'bk.kb', K.until, K.board, K.ok].forEach(lsDel); askCode(''); }); }
+function full(c){
+  if(!show('<h2>כל המכשירים בשימוש</h2><p>הקוד הזה כבר פתוח ב־' + used(c) + ' מכשירים. כדי להיכנס מכאן, משחררים מכשיר שלא משתמשים בו יותר:</p>'
+    + '<ul class="slots">' + SLOTS.filter(function(k){ return c[k]; }).map(function(k){ var p = String(c[k]).split('|');
+      return '<li><span><b>' + esc(p[1] || 'מכשיר') + '</b><small>נכנס ב־' + esc(p[2] || '') + '</small></span><button data-k="' + k + '">לשחרר</button></li>'; }).join('') + '</ul>'
+    + '<p class="note">מכשיר ששוחרר יצטרך את הקוד שוב כדי להיכנס.</p><button class="ghost" id="other">כניסה עם קוד אחר</button>' + contactLine())) return;
+  Array.prototype.forEach.call($g.querySelectorAll('.slots button'), function(b){ b.addEventListener('click', function(){ claim(b.getAttribute('data-k')); }); });
+  on('other', 'click', function(){ [K.acct, K.until, K.board, K.ok].forEach(lsDel); askCode(''); });
+}
+
+// ---------- entering ----------
+async function enter(raw){
+  var c = normCode(raw); if(c.length !== 8){ askCode('קוד ההפעלה הוא 8 אותיות ומספרים, למשל ' + showCode('K7Q4M9TX') + '.'); return; }
+  busy('בודקים את הקוד…');
+  var r = await signIn(c);
+  if(r.net){ askCode('אין חיבור לאינטרנט. בפעם הראשונה צריך אינטרנט כדי להיכנס.'); return; }
+  if(!r.ok || !r.j || !r.j.idToken){ var m = errOf(r);
+    askCode(/TOO_MANY_ATTEMPTS/.test(m) ? 'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.' : /USER_DISABLED/.test(m) ? 'הקוד הזה הושבת.' : 'הקוד לא נמצא. בודקים שהוא הועתק נכון.'); return; }
+  var prev = lsGet(K.acct, null);
+  if(prev && prev.uid && prev.uid !== r.j.localId){   // another family on this device: start clean
+    var old = []; try{ for(var i = 0; i < localStorage.length; i++){ var key = localStorage.key(i); if(key && key.indexOf('lm.k.') === 0) old.push(key); } }catch(e){}
+    old.concat(['lm.fam', 'lm.kid', 'lm.use', 'lm.regDay']).forEach(lsDel); }
+  keep(c, r.j); lsDel(K.ok);
+  await check(true);
+}
+// the code's state now: active, until when, and this device's slot (taking a free one if needed). Shows screens only when fresh.
+async function check(fresh){
+  var a = lsGet(K.acct, null), c;
+  try{ c = await fsGet('codes/' + a.uid); }
+  catch(e){ if(e.net){ if(fresh) askCode('אין חיבור לאינטרנט. נסו שוב בעוד רגע.'); return 'net'; } if(fresh) blocked('הקוד עוד לא מוכן', 'הקוד עדיין לא הופעל. כדאי לנסות שוב מאוחר יותר.'); return 'bad'; }
+  if(!c){ if(fresh) blocked('הקוד עוד לא מוכן', 'הקוד עדיין לא הופעל. כדאי לנסות שוב מאוחר יותר.'); return 'bad'; }
+  lsSet(K.until, +c.until || 0); lsSet(K.board, +c.b === 1 ? 1 : 0);
+  if(+c.on !== 1){ lsDel(K.ok); if(fresh) blocked('הקוד הושבת', 'הקוד הזה כבר לא פעיל.'); return 'off'; }
+  if(P.need === 'board'){
+    if(+c.b !== 1){ if(fresh) blocked('לוח ההתארגנות לא כלול', 'לוח ההתארגנות לא נרכש עם הקוד הזה. אפשר להוסיף אותו בכל עת בהודעה אלינו.'); return 'noboard'; }
+  } else if(!(+c.until > Date.now())){ lsDel(K.ok); if(fresh) blocked('המנוי הסתיים', 'המנוי הסתיים ב־' + fmtDate(+c.until) + '. אחרי החידוש נכנסים עם אותו הקוד, וכל ההתקדמות מחכה.'); return 'over'; }
+  if(!mine(c)){
+    var free = SLOTS.filter(function(k){ return !c[k]; }).slice(0, Math.max(0, (+c.max || 4) - used(c)))[0];
+    if(!free){ lsDel(K.ok); CUR = c; if(fresh) full(c); return 'full'; }
+    try{ await take(c, free); }catch(e){ if(e.conflict) return check(fresh); if(fresh) askCode(e.net ? 'אין חיבור לאינטרנט. נסו שוב בעוד רגע.' : 'משהו לא עבד. נסו שוב.'); return 'bad'; }
+  }
+  lsSet(K.ok, 1);
+  if(fresh || !lsGet(K.key, '')){
+    var k; try{ k = await fsGet(P.key); }catch(e){ if(fresh) askCode(e.net ? 'אין חיבור לאינטרנט. נסו שוב בעוד רגע.' : 'משהו לא עבד. נסו שוב.'); return 'bad'; }
+    if(!k || !k.k){ if(fresh) blocked('עוד רגע', 'האפליקציה עוד בהכנה. נסו שוב מאוחר יותר.'); return 'bad'; }
+    lsSet(K.key, k.k);
+  }
+  if(fresh){ busy('פותחים…'); try{ await openApp(lsGet(K.key, '')); }catch(e){ lsDel(K.key); askCode('לא הצלחנו לפתוח. בודקים את החיבור לאינטרנט ומנסים שוב.'); } }
+  return 'ok';
+}
+var CUR = null;
+function slotsOf(c){ var s = {}; SLOTS.forEach(function(x){ s[x] = c[x] || ''; }); return s; }
+async function take(c, k){ var s = slotsOf(c); s[k] = devId() + '|' + devLabel() + '|' + fmtDate(Date.now()); await fsSlots('codes/' + lsGet(K.acct, {}).uid, s, c._ut); }
+async function claim(k){
+  var c = CUR; if(!c) return; busy('משחררים…');
+  try{ await take(c, k); }catch(e){ if(!e.conflict){ askCode(e.net ? 'אין חיבור לאינטרנט. נסו שוב בעוד רגע.' : 'משהו לא עבד. נסו שוב.'); return; } }
+  await check(true);
+}
+
+// ---------- start ----------
+if('serviceWorker' in navigator) try{ navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(e){}
+var a0 = lsGet(K.acct, null), k0 = lsGet(K.key, ''), okNow = P.need === 'board' ? +lsGet(K.board, 0) === 1 : +lsGet(K.until, 0) > Date.now();
+if(a0 && a0.code && k0 && lsGet(K.ok, 0) && okNow){
+  // the fast way, also without internet: open now, and check the code in the background for next time
+  openApp(k0).catch(function(){ OPENED = false; busy(); check(true); });
+  setTimeout(function(){ check(false).catch(function(){}); }, 4000);
+}else if(a0 && a0.code){ busy(); check(true).catch(function(){ askCode('משהו לא עבד. נסו שוב.'); }); }
+else askCode('');
+})();
+</script>
+</body>
+</html>

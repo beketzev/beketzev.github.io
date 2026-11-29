@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2b1f6e">
+<link rel="icon" type="image/png" href="../app/icons/icon-192.png">
+<title>בקצב שלי – ניהול</title>
+<style>
+  :root{--bg:#f4f1fb;--card:#fff;--ink:#2b2540;--ink2:#5e577d;--acc:#7c5cff;--go:#2fbf68;--bad:#c62f3a;--line:#e6e0f3;--warn:#a35f00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Rubik","Assistant","Segoe UI",Arial,sans-serif;font-size:16px;
+       padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+  .wrap{max-width:860px;margin:0 auto}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  header h1{margin:0;font-size:1.5rem}header h1 span{color:var(--acc)}
+  header .who{margin-inline-start:auto;color:var(--ink2);font-size:.9rem;overflow-wrap:anywhere}
+  .card{background:var(--card);border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:0 2px 0 rgba(43,37,64,.06),0 0 0 1.5px var(--line)}
+  h2{margin:0 0 10px;font-size:1.15rem}
+  label{display:block;font-weight:700;margin:10px 0 4px;font-size:.95rem}
+  input,select,textarea{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  input[type=checkbox]{width:auto;transform:scale(1.3);margin:0 0 0 10px}
+  .check{display:flex;align-items:center;font-weight:700;margin:14px 0 4px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+  button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700}
+  button.go{background:var(--go);border-color:var(--go);color:#fff}
+  button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+  button.bad{color:var(--bad)}
+  button:disabled{opacity:.55;cursor:default}
+  .msg{min-height:1.3em;margin:8px 0 0;font-weight:700}.msg.err{color:var(--bad)}.msg.ok{color:#1f8a4c}
+  .note{color:var(--ink2);font-size:.9rem;line-height:1.5}
+  ol.steps{margin:8px 0;padding-inline-start:22px;line-height:1.7}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .fam{border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+  .fam.off{opacity:.6}.fam.soon{border-color:#f0b45a;background:#fffaf0}.fam.over{border-color:#f3a6ae;background:#fff5f6}
+  .fam .t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .fam .t b{font-size:1.08rem}.fam .t code{direction:ltr;font-weight:800;letter-spacing:.06em;background:#f1edff;border-radius:8px;padding:1px 8px}
+  .fam .meta{color:var(--ink2);font-size:.88rem;margin-top:4px;line-height:1.55;overflow-wrap:anywhere}
+  .tag{font-size:.78rem;font-weight:800;border-radius:999px;padding:2px 9px;background:#eef8f1;color:#1f8a4c}
+  .tag.soon{background:#fff1d6;color:var(--warn)}.tag.over,.tag.off{background:#ffe7ea;color:var(--bad)}.tag.brd{background:#f1edff;color:#5b3fe8}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .filters button[aria-pressed="true"]{background:#ece6ff;border-color:#b9a8ff}
+  textarea{min-height:170px;line-height:1.5}
+  [hidden]{display:none!important}
+  dialog{border:0;border-radius:20px;padding:18px;max-width:540px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  dialog::backdrop{background:rgba(30,20,70,.45)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>בקצב <span>שלי</span> · ניהול</h1><span class="who" id="who"></span><button id="out" hidden>יציאה</button></header>
+
+  <!-- sign in -->
+  <section class="card" id="login" hidden>
+    <h2>כניסה למנהלת</h2>
+    <p class="note">נכנסים עם המייל והסיסמה של חשבון המנהלת. בפעם הראשונה יוצרים כאן את החשבון.</p>
+    <form id="lf" novalidate>
+      <label for="le">מייל</label><input id="le" type="email" autocomplete="username" dir="ltr" required>
+      <label for="lp">סיסמה (לפחות 8 תווים)</label><input id="lp" type="password" autocomplete="current-password" dir="ltr" minlength="8" required>
+      <div class="tools"><button class="go" type="submit">כניסה</button><button type="button" id="signup">יצירת חשבון מנהלת (פעם אחת)</button></div>
+      <p class="msg" id="lmsg" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- the account exists but the security rules do not know it yet -->
+  <section class="card" id="noadmin" hidden>
+    <h2>עוד שלב אחד: כללי האבטחה</h2>
+    <p>החשבון קיים ✓ עכשיו מדביקים ב־Firebase את כללי האבטחה. הם כבר כוללים את החשבון שלך כמנהלת:</p>
+    <ol class="steps">
+      <li>לוחצים כאן על <b>העתקת הכללים</b>.</li>
+      <li>במסוף של Firebase: <b>Firestore Database</b>, ואז הלשונית <b>Rules</b>.</li>
+      <li>מוחקים את כל מה שכתוב שם, מדביקים, ולוחצים <b>Publish</b>.</li>
+      <li>חוזרים לכאן ולוחצים <b>בדיקה שוב</b>.</li>
+    </ol>
+    <div class="tools"><button class="pri" id="copyrules">העתקת הכללים</button><button id="retry">בדיקה שוב</button></div>
+    <p class="msg" id="nmsg" role="status"></p>
+    <details><summary class="note">להציג את הכללים</summary><textarea id="rulesbox" dir="ltr" readonly aria-label="כללי האבטחה" style="font-family:ui-monospace,monospace;font-size:12px"></textarea></details>
+    <p class="note">מספר החשבון: <span id="uid" dir="ltr"></span></p>
+  </section>
+
+  <div id="main" hidden>
+    <!-- the app's key, once -->
+    <section class="card" id="keycard">
+      <h2>מפתח האפליקציה</h2>
+      <p class="note" id="keystate">בודקים…</p>
+      <div id="keyset" hidden>
+        <label for="kin">מדביקים כאן את מפתח האפליקציה שקיבלת מ־Claude (פעם אחת בלבד)</label><input id="kin" dir="ltr" autocomplete="off" spellcheck="false">
+        <div class="tools"><button class="pri" id="ksave">שמירת המפתח</button></div><p class="msg" id="kmsg" role="status"></p>
+      </div>
+    </section>
+
+    <!-- a new code -->
+    <section class="card">
+      <h2>קוד הפעלה חדש</h2>
+      <p class="note">אחרי שהתשלום הגיע בביט. נשמרים רק שם, טלפון, מייל, המסלול ותאריך הסיום.</p>
+      <form id="nf" novalidate>
+        <div class="row"><div><label for="nn">שם המשפחה</label><input id="nn" maxlength="40" placeholder="למשל: משפחת כהן" required></div>
+          <div><label for="nph">טלפון</label><input id="nph" inputmode="tel" maxlength="20" dir="ltr"></div></div>
+        <div class="row"><div><label for="nem">מייל</label><input id="nem" type="email" maxlength="80" dir="ltr"></div>
+          <div><label for="npl">מסלול</label><select id="npl"><option value="m">חודשי (39 ₪)</option><option value="y">שנתי (379 ₪)</option><option value="g">מתנה</option><option value="t">בדיקה (שבוע)</option></select></div></div>
+        <div class="row"><div><label for="nun">בתוקף עד</label><input id="nun" type="date" required></div>
+          <div><label for="nki">ילדים במנוי</label><select id="nki"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>1</option></select></div>
+          <div><label for="nmx">מכשירים</label><select id="nmx"><option>4</option><option>3</option><option>2</option><option>1</option></select></div></div>
+        <label class="check"><input type="checkbox" id="nbo">כולל לוח התארגנות (50 ₪, נשאר שלהם גם בלי מנוי)</label>
+        <label for="nno">הערה (לא חובה)</label><input id="nno" maxlength="80" placeholder="למשל: קופון KETZEV10, הגיעו דרך חברה">
+        <div class="tools"><button class="go" type="submit" id="nbtn">יצירת הקוד</button></div>
+        <p class="msg" id="nmsg2" role="status"></p>
+      </form>
+    </section>
+
+    <!-- the families -->
+    <section class="card">
+      <h2>המשפחות</h2>
+      <div class="filters" role="group" aria-label="סינון">
+        <button data-f="all" aria-pressed="true">כולן</button><button data-f="soon" aria-pressed="false">מסתיימים בקרוב</button>
+        <button data-f="over" aria-pressed="false">הסתיימו</button><button data-f="off" aria-pressed="false">מושבתים</button>
+        <input id="q" placeholder="חיפוש: שם, טלפון או קוד" aria-label="חיפוש" style="flex:1;min-width:180px">
+      </div>
+      <p class="note" id="sum"></p>
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+</div>
+
+<dialog id="welcome"><h2>הודעת "ברוכים הבאים"</h2>
+  <textarea id="wtxt" aria-label="ההודעה"></textarea>
+  <div class="tools"><button class="pri" id="wcopy">העתקה</button><a id="wwa" target="_blank" rel="noopener"><button type="button" tabindex="-1">שליחה בוואטסאפ</button></a>
+    <a id="wml" target="_blank" rel="noopener"><button type="button" tabindex="-1">שליחה במייל</button></a><button id="wclose">סגירה</button></div>
+  <p class="msg" id="wmsg" role="status"></p></dialog>
+
+<script>
+// ===================== the manager's page: activation codes for families =====================
+// Each code is a sign-in (Firebase Auth) plus a document codes/{uid}: the family's name and contact, the plan, until when it is active,
+// how many kids and devices, whether the routine board was bought, and the device slots. Only the manager creates or changes a code.
+(function(){
+'use strict';
+var CFG = {"apiKey": "AIzaSyCqGi4z1gneRLUPcIYKQ0S91ZZvJn5A0F4", "authDomain": "beketzev-c1fb0.firebaseapp.com", "projectId": "beketzev-c1fb0", "storageBucket": "beketzev-c1fb0.firebasestorage.app", "messagingSenderId": "102010492846", "appId": "1:102010492846:web:0a79c91ac71f1fe131da3f"}, APP = 'https://beketzev.github.io/app/', BOARD = 'https://beketzev.github.io/app/board.html', CONTACT = "וואטסאפ 053-2280352", RULES = "rules_version = '2';\n// בקצב שלי – who may read and change what.\n// Every family enters with an activation code that only the manager creates. A code is a sign-in (Firebase Auth) and a document\n// codes/{uid}: the end date, the number of devices allowed (up to 4), the device slots d1–d4, and whether the routine board was bought.\n// While the code is active, the family reads the app's key and keeps its kids and progress under families/{uid}. The board's key needs\n// only a bought board (it stays theirs without a subscription). Nobody but the manager sees another family.\nservice cloud.firestore {\n  match /databases/{database}/documents {\n\n    function signedIn() { return request.auth != null; }\n    function isAdmin() { return signedIn() && request.auth.uid == 'ADMIN_UID'; }\n    function hasCode() { return signedIn() && exists(/databases/$(database)/documents/codes/$(request.auth.uid)); }\n    function codeDoc() { return get(/databases/$(database)/documents/codes/$(request.auth.uid)).data; }\n    function active() { return hasCode() && codeDoc().on == 1 && codeDoc().until > request.time.toMillis(); }\n    function boardOk() { return hasCode() && codeDoc().on == 1 && codeDoc().get('b', 0) == 1; }\n    function slot(d, k) { return d.get(k, '') != '' ? 1 : 0; }\n    function slotsUsed(d) { return slot(d, 'd1') + slot(d, 'd2') + slot(d, 'd3') + slot(d, 'd4'); }\n    function slotOk(d, k) { return d.get(k, '') is string && d.get(k, '').size() \u003c= 40; }\n\n    // the manager's own settings\n    match /cfg/app { allow read, write: if isAdmin(); }\n    // the keys that open the app (an active code) and the routine board (a bought board)\n    match /cfg/key { allow read: if active() || isAdmin(); allow write: if isAdmin(); }\n    match /cfg/keyb { allow read: if boardOk() || isAdmin(); allow write: if isAdmin(); }\n\n    // activation codes: a family reads its own and may take a free device slot or free one; everything else is the manager's\n    match /codes/{uid} {\n      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);\n      allow create, delete: if isAdmin();\n      allow update: if isAdmin() || (\n        signedIn() && request.auth.uid == uid && resource.data.on == 1\n        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['d1', 'd2', 'd3', 'd4', 'seen'])\n        && slotOk(request.resource.data, 'd1') && slotOk(request.resource.data, 'd2')\n        && slotOk(request.resource.data, 'd3') && slotOk(request.resource.data, 'd4')\n        && slotsUsed(request.resource.data) \u003c= resource.data.max\n      );\n    }\n\n    // the family's kids and progress: only that family, while its code is active\n    match /families/{uid} {\n      allow read, write: if signedIn() && request.auth.uid == uid && active();\n    }\n    match /families/{uid}/{rest=**} {\n      allow read, write: if signedIn() && request.auth.uid == uid && active();\n    }\n\n    // usage by month, for the manager's page\n    match /reg/{uid} {\n      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);\n      allow write: if isAdmin() || (signedIn() && request.auth.uid == uid && active());\n    }\n\n    // anything else: closed\n    match /{document=**} { allow read, write: if false; }\n  }\n}\n";
+var IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:', STK = 'https://securetoken.googleapis.com/v1/token';
+var FSB = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(CFG.projectId) + '/databases/(default)/documents/';
+var ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', SLOTS = ['d1', 'd2', 'd3', 'd4'], DAY = 864e5;
+var $ = function(s){ return document.querySelector(s); }, $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fmt(t){ var d = new Date(t); return d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear(); }
+function showCode(c){ return c ? c.slice(0, 4) + '-' + c.slice(4) : ''; }
+function emailOf(c){ return 'f' + c.toLowerCase() + '@lomdim.app'; }
+function passOf(c){ return 'Lm-' + c + '-' + c.split('').reverse().join(''); }
+function newCode(){ var a = new Uint32Array(8), s = ''; crypto.getRandomValues(a); for(var i = 0; i < 8; i++) s += ALPH[a[i] % ALPH.length]; return s; }
+function msg(el, t, kind){ el.textContent = t || ''; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+function b64u(u8){ var s = ''; for(var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+async function derive(secret, label){ return b64u(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(label + ':' + secret)))); }
+
+// ---------- network ----------
+async function http(url, o){ try{ var r = await fetch(url, o); var x = await r.text(), j = null; try{ j = x ? JSON.parse(x) : null; }catch(e){} return {ok:r.ok, code:r.status, j:j}; }catch(e){ return {ok:false, code:0, net:true}; } }
+function errOf(r){ return (r && r.j && r.j.error && (r.j.error.message || r.j.error.status)) || (r && r.net ? 'אין חיבור לאינטרנט' : ''); }
+function authPost(kind, email, pass){ return http(IDT + kind + '?key=' + encodeURIComponent(CFG.apiKey), {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:email, password:pass, returnSecureToken:true})}); }
+function keep(j){ var a = {uid:j.localId, email:j.email, it:j.idToken, rt:j.refreshToken, exp:Date.now() + (+j.expiresIn || 3600) * 1000 - 60000}; lsSet('bk.admin', a); return a; }
+async function tok(){
+  var a = lsGet('bk.admin', null); if(!a) throw {auth:true};
+  if(a.exp > Date.now()) return a.it;
+  var r = await http(STK + '?key=' + encodeURIComponent(CFG.apiKey), {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.rt)});
+  if(r.net) throw {msg:'אין חיבור לאינטרנט'};
+  if(!r.ok || !r.j) throw {auth:true}; a.it = r.j.id_token; a.rt = r.j.refresh_token || a.rt; a.exp = Date.now() + (+r.j.expires_in || 3600) * 1000 - 60000; lsSet('bk.admin', a); return a.it;
+}
+function fieldsOf(o){ var f = {}; Object.keys(o).forEach(function(k){ var v = o[k]; f[k] = typeof v === 'number' ? {integerValue:String(Math.round(v))} : {stringValue:String(v == null ? '' : v)}; }); return f; }
+function val(v){ return 'integerValue' in v ? +v.integerValue : 'stringValue' in v ? v.stringValue : 'doubleValue' in v ? +v.doubleValue : 'booleanValue' in v ? (v.booleanValue ? 1 : 0) : null; }
+function docOf(d){ if(!d || !d.name) return null; var o = {id:d.name.split('/').pop(), _ut:d.updateTime}; Object.keys(d.fields || {}).forEach(function(k){ o[k] = val(d.fields[k]); }); return o; }
+async function fs(method, path, query, body){
+  var r = await http(FSB + path + (query || ''), {method:method, headers:Object.assign({Authorization:'Bearer ' + await tok()}, body ? {'Content-Type':'application/json'} : {}), body:body ? JSON.stringify(body) : undefined});
+  if(r.net) throw {msg:'אין חיבור לאינטרנט'}; if(r.code === 403) throw {denied:true, msg:'אין הרשאה'}; if(r.code === 401) throw {auth:true, msg:'צריך להיכנס שוב'}; return r;
+}
+async function get(path){ var r = await fs('GET', path); if(r.code === 404) return null; if(!r.ok) throw {msg:errOf(r)}; return docOf(r.j); }
+async function list(path){ var out = [], t = ''; do{ var r = await fs('GET', path, '?pageSize=300' + (t ? '&pageToken=' + encodeURIComponent(t) : '')); if(r.code === 404) break; if(!r.ok) throw {msg:errOf(r)};
+  ((r.j && r.j.documents) || []).forEach(function(d){ out.push(docOf(d)); }); t = (r.j && r.j.nextPageToken) || ''; }while(t); return out; }
+async function put(path, obj, mustNew){ var r = await fs('PATCH', path, mustNew ? '?currentDocument.exists=false' : '', {fields:fieldsOf(obj)}); if(!r.ok) throw {msg:errOf(r)}; return docOf(r.j); }
+async function patch(path, obj){ var q = '?' + Object.keys(obj).map(function(k){ return 'updateMask.fieldPaths=' + k; }).join('&'); var r = await fs('PATCH', path, q, {fields:fieldsOf(obj)}); if(!r.ok) throw {msg:errOf(r)}; return docOf(r.j); }
+
+// ---------- signing in ----------
+async function signin(up){
+  var e = $('#le').value.trim(), p = $('#lp').value, m = $('#lmsg');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) || p.length < 8){ msg(m, 'צריך מייל תקין וסיסמה של 8 תווים לפחות.', 'err'); return; }
+  msg(m, up ? 'יוצרים את החשבון…' : 'נכנסים…');
+  var r = await authPost(up ? 'signUp' : 'signInWithPassword', e, p);
+  if(!r.ok || !r.j || !r.j.idToken){ var x = errOf(r);
+    msg(m, /EMAIL_EXISTS/.test(x) ? 'יש כבר חשבון עם המייל הזה. לוחצים "כניסה".' : /INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(x) ? 'המייל או הסיסמה לא נכונים.'
+      : /WEAK_PASSWORD/.test(x) ? 'הסיסמה חלשה מדי. בוחרים סיסמה ארוכה יותר.' : /TOO_MANY/.test(x) ? 'יותר מדי ניסיונות. מחכים כמה דקות.'
+      : /OPERATION_NOT_ALLOWED|CONFIGURATION_NOT_FOUND/.test(x) ? 'צריך להפעיל ב־Firebase: Authentication, ואז Sign-in method ואז Email/Password.' : 'לא עבד: ' + x, 'err'); return; }
+  keep(r.j); start();
+}
+async function start(){
+  var a = lsGet('bk.admin', null); if(!a){ $('#login').hidden = false; $('#main').hidden = true; $('#noadmin').hidden = true; return; }
+  $('#login').hidden = true; $('#who').textContent = a.email || ''; $('#out').hidden = false;
+  try{ await list('codes'); }
+  catch(e){
+    if(e.auth){ lsDel('bk.admin'); $('#login').hidden = false; msg($('#lmsg'), 'צריך להיכנס שוב.', 'err'); return; }
+    if(e.denied){ $('#noadmin').hidden = false; $('#main').hidden = true; $('#uid').textContent = a.uid; $('#rulesbox').value = rulesFor(a.uid); return; }
+    $('#noadmin').hidden = true; $('#main').hidden = false; $('#sum').textContent = 'לא הצלחנו לטעון: ' + (e.msg || ''); return;
+  }
+  $('#noadmin').hidden = true; $('#main').hidden = false; keyState(); load();
+}
+function rulesFor(uid){ return RULES.replace(/ADMIN_UID/g, uid); }
+$('#lf').addEventListener('submit', function(e){ e.preventDefault(); signin(false); });
+$('#signup').addEventListener('click', function(){ signin(true); });
+$('#out').addEventListener('click', function(){ lsDel('bk.admin'); location.reload(); });
+$('#copyrules').addEventListener('click', function(){ var a = lsGet('bk.admin', {}); copy(rulesFor(a.uid || ''), $('#nmsg'), $('#rulesbox'), 'הכללים הועתקו ✓ עכשיו מדביקים אותם ב־Firebase.'); });
+$('#retry').addEventListener('click', async function(){ msg($('#nmsg'), 'בודקים…'); await start(); if(!$('#noadmin').hidden) msg($('#nmsg'), 'עוד לא. בודקים שהכללים הודבקו ושלחצת Publish, ומנסים שוב בעוד דקה.', 'err'); });
+
+// ---------- the keys: one secret from Claude, two keys (the app, and the routine board) ----------
+async function keyState(){
+  try{ var k = await get('cfg/key'), kb = await get('cfg/keyb');
+    if(k && k.k && kb && kb.k){ $('#keystate').textContent = '✓ המפתח שמור. משפחות עם קוד פעיל יכולות לפתוח את האפליקציה.'; $('#keyset').hidden = true; }
+    else { $('#keystate').textContent = 'המפתח עוד לא שמור. בלי המפתח אף משפחה לא יכולה לפתוח את האפליקציה.'; $('#keyset').hidden = false; } }
+  catch(e){ $('#keystate').textContent = 'לא הצלחנו לבדוק: ' + (e.msg || ''); }
+}
+$('#ksave').addEventListener('click', async function(){ var v = $('#kin').value.trim(), m = $('#kmsg');
+  if(!/^bk1-[A-Za-z0-9_-]{40,46}$/.test(v)){ msg(m, 'המפתח לא נראה נכון. מדביקים אותו בדיוק כמו שהוא, כולל bk1- בהתחלה.', 'err'); return; }
+  try{ var s = v.slice(4), now = Date.now(); await put('cfg/key', {k:await derive(s, 'bk-app'), at:now}); await put('cfg/keyb', {k:await derive(s, 'bk-board'), at:now});
+    $('#kin').value = ''; msg(m, 'נשמר ✓', 'ok'); keyState(); }catch(e){ msg(m, 'לא נשמר: ' + (e.msg || ''), 'err'); } });
+
+// ---------- a new code ----------
+var PLAN = {y:'שנתי', m:'חודשי', g:'מתנה', t:'בדיקה'};
+function defUntil(p){ var d = new Date(); if(p === 'm' || p === 'g') d.setMonth(d.getMonth() + 1); else if(p === 't') d.setDate(d.getDate() + 7); else d.setFullYear(d.getFullYear() + 1); return d.toISOString().slice(0, 10); }
+$('#npl').addEventListener('change', function(){ $('#nun').value = defUntil(this.value); });
+$('#nun').value = defUntil('m');
+$('#nf').addEventListener('submit', async function(e){ e.preventDefault(); var m = $('#nmsg2'), b = $('#nbtn');
+  var name = $('#nn').value.trim(), un = $('#nun').value; if(!name || !un){ msg(m, 'צריך שם ותאריך סיום.', 'err'); return; }
+  var until = new Date(un + 'T23:59:00').getTime(); if(!(until > Date.now())){ msg(m, 'תאריך הסיום צריך להיות בעתיד.', 'err'); return; }
+  b.disabled = true; msg(m, 'יוצרים קוד…');
+  try{
+    var code = '', uid = '';
+    for(var i = 0; i < 4 && !uid; i++){ code = newCode(); var r = await authPost('signUp', emailOf(code), passOf(code)); if(r.ok && r.j && r.j.localId) uid = r.j.localId; else if(!/EMAIL_EXISTS/.test(errOf(r))) throw {msg:errOf(r)}; }
+    if(!uid) throw {msg:'לא הצלחנו ליצור קוד. נסו שוב.'};
+    var doc = {code:code, name:name, phone:$('#nph').value.trim(), email:$('#nem').value.trim(), plan:$('#npl').value, note:$('#nno').value.trim(),
+      until:until, kids:+$('#nki').value || 2, max:+$('#nmx').value || 4, b:$('#nbo').checked ? 1 : 0, on:1, d1:'', d2:'', d3:'', d4:'', created:Date.now(), seen:0};
+    await put('codes/' + uid, doc, true);
+    msg(m, 'הקוד נוצר: ' + showCode(code), 'ok'); $('#nf').reset(); $('#nun').value = defUntil('m');
+    await load(); welcome(Object.assign({id:uid}, doc));
+  }catch(x){ msg(m, 'לא עבד: ' + (x.msg || ''), 'err'); }
+  b.disabled = false; });
+
+// ---------- the families ----------
+var ALL = [], USE = {}, FILTER = 'all';
+function state(c){ return +c.on !== 1 ? 'off' : +c.until < Date.now() ? 'over' : +c.until - Date.now() < 14 * DAY ? 'soon' : 'ok'; }
+function month(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+async function load(){
+  try{ ALL = (await list('codes')).sort(function(a, b){ return (+b.created || 0) - (+a.created || 0); }); }catch(e){ $('#sum').textContent = 'לא הצלחנו לטעון: ' + (e.msg || ''); return; }
+  try{ USE = {}; (await list('reg')).forEach(function(d){ try{ USE[d.id] = JSON.parse(d.data || '{}'); }catch(e){} }); }catch(e){}
+  draw();
+}
+function draw(){
+  var q = ($('#q').value || '').trim().toLowerCase().replace(/-/g, ''), rows = ALL.filter(function(c){ var s = state(c);
+    if(FILTER !== 'all' && s !== FILTER) return false; if(!q) return true; return [c.name, c.phone, c.email, c.code].join(' ').toLowerCase().replace(/-/g, '').indexOf(q) >= 0; });
+  var act = ALL.filter(function(c){ var s = state(c); return s === 'ok' || s === 'soon'; }).length, soon = ALL.filter(function(c){ return state(c) === 'soon'; }).length;
+  $('#sum').textContent = 'פעילות: ' + act + (soon ? ' · מסתיימות בשבועיים הקרובים: ' + soon : '') + ' · סך הכול: ' + ALL.length;
+  var TAG = {ok:['פעיל', ''], soon:['מסתיים בקרוב', 'soon'], over:['הסתיים', 'over'], off:['מושבת', 'off']}, mo = month();
+  $('#list').innerHTML = rows.map(function(c){ var s = state(c), t = TAG[s], u = (USE[c.id] && USE[c.id].m && USE[c.id].m[mo]) || null;
+    var dv = SLOTS.filter(function(k){ return c[k]; }).map(function(k){ var p = String(c[k]).split('|'); return (p[1] || 'מכשיר') + ' (' + (p[2] || '') + ')'; });
+    return '<div class="fam ' + (s === 'ok' ? '' : s) + '" data-id="' + esc(c.id) + '"><div class="t"><b>' + esc(c.name) + '</b><code>' + esc(showCode(c.code)) + '</code><span class="tag ' + t[1] + '">' + t[0] + '</span>'
+      + (+c.b === 1 ? '<span class="tag brd">לוח התארגנות</span>' : '') + '</div>'
+      + '<div class="meta">' + esc(PLAN[c.plan] || '') + ' · עד ' + fmt(+c.until) + ' · ' + (+c.kids || 2) + ' ילדים' + (c.phone ? ' · ' + esc(c.phone) : '') + (c.email ? ' · ' + esc(c.email) : '') + (c.note ? ' · ' + esc(c.note) : '')
+      + '<br>מכשירים: ' + dv.length + ' מתוך ' + (+c.max || 4) + (dv.length ? ': ' + esc(dv.join(', ')) : '') + (+c.seen ? ' · נכנסו לאחרונה: ' + fmt(+c.seen) : '')
+      + (u ? '<br>החודש: ' + ((u.d || []).length) + ' ימי שימוש · ' + (+u.mins || 0) + ' דקות' : '') + '</div>'
+      + '<div class="tools"><button data-a="welcome">הודעת ברוכים הבאים</button><button data-a="m1">+ חודש</button><button data-a="y1">+ שנה</button>'
+      + '<button data-a="board">' + (+c.b === 1 ? 'בלי לוח התארגנות' : '+ לוח התארגנות') + '</button>'
+      + (dv.length ? '<button data-a="free">שחרור כל המכשירים</button>' : '') + (+c.on === 1 ? '<button class="bad" data-a="off">השבתה</button>' : '<button data-a="on">הפעלה מחדש</button>') + '</div></div>'; }).join('')
+    || '<p class="note">אין משפחות להצגה.</p>';
+}
+$$('.filters [data-f]').forEach(function(b){ b.addEventListener('click', function(){ FILTER = b.getAttribute('data-f'); $$('.filters [data-f]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); draw(); }); });
+$('#q').addEventListener('input', draw);
+$('#list').addEventListener('click', async function(e){ var b = e.target.closest('button[data-a]'); if(!b) return; var id = b.closest('.fam').getAttribute('data-id'), c = ALL.filter(function(x){ return x.id === id; })[0], a = b.getAttribute('data-a'); if(!c) return;
+  if(a === 'welcome'){ welcome(c); return; }
+  b.disabled = true;
+  try{
+    if(a === 'm1' || a === 'y1'){ var d = new Date(Math.max(+c.until, Date.now())); if(a === 'm1') d.setMonth(d.getMonth() + 1); else d.setFullYear(d.getFullYear() + 1); await patch('codes/' + id, {until:d.getTime()}); }
+    if(a === 'board'){ await patch('codes/' + id, {b:+c.b === 1 ? 0 : 1}); }
+    if(a === 'free'){ await patch('codes/' + id, {d1:'', d2:'', d3:'', d4:''}); }
+    if(a === 'off' || a === 'on'){ await patch('codes/' + id, {on:a === 'on' ? 1 : 0}); }
+    await load();
+  }catch(x){ $('#sum').textContent = 'לא עבד: ' + (x.msg || ''); b.disabled = false; }
+});
+
+// ---------- the welcome message ----------
+function welcome(c){
+  var t = 'שלום ' + c.name + '! ברוכים הבאים ל"בקצב שלי" 🎉\n\n'
+    + 'הקישור לאפליקציה:\n' + APP + '\n\n'
+    + 'קוד ההפעלה שלכם: ' + showCode(c.code) + '\n'
+    + 'אפשר להיכנס עם הקוד בעד ' + (+c.max || 4) + ' מכשירים, וההתקדמות של הילדים עוברת בין כולם.\n\n'
+    + 'איך מתקינים:\n'
+    + '• באנדרואיד: פותחים את הקישור בכרום, לוחצים "התקנה" (או בתפריט ⋮ ואז "הוספה למסך הבית"), ונכנסים עם הקוד.\n'
+    + '• באייפון ובאייפד: פותחים את הקישור בספארי, לוחצים על כפתור השיתוף ואז "הוספה למסך הבית", ורק אחר כך פותחים מהאייקון ומקלידים את הקוד.\n'
+    + 'אחרי הכניסה הראשונה האפליקציה עובדת גם בלי אינטרנט.\n'
+    + (+c.b === 1 ? '\nלוח ההתארגנות (אפליקציה נפרדת, עם אותו קוד):\n' + BOARD + '\n' : '')
+    + '\nהמנוי בתוקף עד ' + fmt(+c.until) + '.' + (CONTACT ? '\nלשאלות: ' + CONTACT : '') + '\nבהצלחה! 💜';
+  $('#wtxt').value = t; msg($('#wmsg'), '');
+  var ph = String(c.phone || '').replace(/\D/g, ''); if(ph.charAt(0) === '0') ph = '972' + ph.slice(1);
+  $('#wwa').href = 'https://wa.me/' + ph + '?text=' + encodeURIComponent(t);
+  $('#wml').href = 'mailto:' + encodeURIComponent(c.email || '') + '?subject=' + encodeURIComponent('ברוכים הבאים ל"בקצב שלי": הקישור וקוד ההפעלה') + '&body=' + encodeURIComponent(t); $('#wml').hidden = !c.email;
+  try{ $('#welcome').showModal(); }catch(e){ $('#welcome').setAttribute('open', ''); }
+}
+$('#wclose').addEventListener('click', function(){ try{ $('#welcome').close(); }catch(e){ $('#welcome').removeAttribute('open'); } });
+$('#wcopy').addEventListener('click', function(){ copy($('#wtxt').value, $('#wmsg'), $('#wtxt')); });
+function copy(t, m, box, okText){ var fail = function(){ if(box){ var d = box.closest('details'); if(d) d.open = true; box.value = t; box.focus(); box.select(); } msg(m, 'מסמנים ומעתיקים ידנית (הטקסט מסומן).', 'err'); };
+  try{ navigator.clipboard.writeText(t).then(function(){ msg(m, okText || '✓ הועתק', 'ok'); }, fail); }catch(e){ fail(); } }
+
+start();
+})();
+</script>
+</body>
+</html>

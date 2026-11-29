@@ -1,0 +1,78 @@
+{
+ "name": "לומדים ומשחקים",
+ "short_name": "משחקים",
+ "description": "לומדים ומשחקים: קריאה, חשבון, פינת הלב וחבר שגדל איתך, מגן חובה עד כיתה ד׳",
+ "lang": "he",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2b1f6e",
+ "theme_color": "#2b1f6e",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "מגדל המספרים",
+   "url": "tower.html",
+   "icons": [
+    {
+     "src": "icons/sc-tower.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "רקטת הסיפורים",
+   "url": "reader.html",
+   "icons": [
+    {
+     "src": "icons/sc-reader.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "מסע בג׳ונגל",
+   "url": "jungle.html",
+   "icons": [
+    {
+     "src": "icons/sc-jungle.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "הכפר של מיאומי",
+   "url": "miaomi.html",
+   "icons": [
+    {
+     "src": "icons/sc-miaomi.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}
