@@ -1347,7 +1347,7 @@ SITE.login = SITE.login || '';
       {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({fields})}); ok = r.ok; }catch(x){}
     if(ok){
       $('#cx-msg').textContent = '✓ הודעת הביטול התקבלה. נחזור אליכם לאישור, וההחזר יגיע בביט לפי המדיניות.'; f.querySelectorAll('input,select,textarea').forEach(x => { x.disabled = true; });
-      if(SITE.notify) try{ fetch(SITE.notify, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, keepalive:true,
+      if(SITE.notify) try{ fetch(SITE.notify, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
         body:JSON.stringify({_subject:'בקצב שלי: הודעת ביטול חדשה', _template:'table', _captcha:'false', 'מה מבטלים':WHAT[$('#cx-what').value], 'מה עכשיו':'הפרטים בדף הניהול: ' + location.origin + '/admin/'})}).catch(() => {}); }catch(x){}
     } else {
       btn.disabled = false; $('#cx-msg').textContent = ''; const t = text();
@@ -1567,7 +1567,7 @@ function regNotify(C, plan){
   const body = {_subject:'בקצב שלי: הרשמה חדשה (' + what + ')', _template:'table', _captcha:'false',
     'מה נרשם':what, 'סכום':C.total ? C.total + ' ₪' : 'בלי תשלום (' + (C.gift ? 'קוד מתנה' : 'קופון') + ')', 'ילדים':String(C.n),
     'קופון':C.c && !C.gift ? 'כן' : 'לא', 'שמעו עלינו':REG.heard || '-', 'מה עכשיו':'לבדוק שהתשלום הגיע, ולאשר בדף הניהול: ' + location.origin + '/admin/'};
-  try{ fetch(SITE.notify, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(body), keepalive:true}).catch(() => {}); }catch(e){}
+  try{ fetch(SITE.notify, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(body)}).catch(() => {}); }catch(e){}   // no keepalive: the page stays open, and some phones refuse keepalive with a JSON body
 }
 function regDone(){
   $('#reg').hidden = true; $('#stepper').hidden = true; const d = $('#reg-done'); d.hidden = false;
