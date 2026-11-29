@@ -265,6 +265,7 @@ p.refer{margin:16px 0 0}
 .amt{font-size:1.1rem;color:var(--muted)}
 .amt b{font-family:var(--f-display);font-weight:400;font-size:3rem;color:var(--ink);font-variant-numeric:tabular-nums}
 .per{font-weight:600;color:var(--mint)}
+.plan .after{margin:4px 0 0;font-size:.9rem;font-weight:700;color:var(--grape-ink)}
 .plan ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
 .plan .btn{margin-top:auto}
 @media (max-width:640px){.plans{grid-template-columns:1fr}}
@@ -569,7 +570,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 
   <section id="price">
     <div class="wrap">
-      <div class="sec-head"><h2>מחיר למשפחה</h2><p class="launch">✨ מחיר השקה · אל תפספסו!</p><p class="sub">המנוי כולל שני ילדים. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה. תשלום בביט, ואפשר לבטל בכל עת.</p></div>
+      <div class="sec-head"><h2>מחיר למשפחה</h2><p class="launch launch-only">✨ מחיר השקה למצטרפים עד 31.12</p><p class="sub">המנוי כולל שני ילדים. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה. תשלום בביט, ואפשר לבטל בכל עת.</p></div>
       <p class="guarantee"><span aria-hidden="true">🤝</span><span><b>14 יום להתנסות.</b> לא מתאים? כל הכסף חוזר, בלי שאלות.</span></p>
       <div class="plans">
         <article class="plan">
@@ -582,15 +583,16 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
         <article class="plan best">
           <span class="tag">משתלם</span>
           <h3>שנתי</h3>
-          <p class="amt"><b>379</b> ₪ לשנה</p>
-          <p class="per">עד 2 ילדים. בערך שקל ליום, וחוסכים 89 ₪ בשנה</p>
+          <p class="amt" data-reg="&lt;b&gt;379&lt;/b&gt; ₪ לשנה"><b>299</b> ₪ לשנה</p>
+          <p class="per" data-reg="עד 2 ילדים. בערך שקל ליום, וחוסכים 89 ₪ בשנה">עד 2 ילדים: פחות מ־25 ₪ לחודש, וחוסכים 169 ₪ בשנה</p>
+          <p class="after launch-only">מחיר השקה לשנה הראשונה, למצטרפים עד 31.12. אחר כך: 379 ₪ לשנה.</p>
           <ul><li>תשלום אחד לכל השנה</li><li>כל ילד נוסף: 50 ₪ לשנה</li><li>מבטלים אחרי 14 יום? מקבלים החזר יחסי</li></ul>
           <a class="btn primary" href="#register" data-plan="y">לבחור שנתי</a>
         </article>
       </div>
       <div class="tbl-wrap"><table class="tbl kidtbl"><caption>כמה זה יוצא, לפי מספר הילדים</caption>
-        <thead><tr><th scope="col">ילדים</th><th scope="col">חודשי</th><th scope="col">שנתי</th></tr></thead>
-        <tbody><tr><th scope="row">1 או 2</th><td>39 ₪</td><td>379 ₪</td></tr><tr><th scope="row">3</th><td>44 ₪</td><td>429 ₪</td></tr><tr><th scope="row">4</th><td>49 ₪</td><td>479 ₪</td></tr></tbody></table></div>
+        <thead><tr><th scope="col">ילדים</th><th scope="col">חודשי</th><th scope="col" data-reg="שנתי">שנתי (מחיר השקה)</th></tr></thead>
+        <tbody><tr><th scope="row">1 או 2</th><td>39 ₪</td><td data-reg="379 ₪">299 ₪</td></tr><tr><th scope="row">3</th><td>44 ₪</td><td data-reg="429 ₪">349 ₪</td></tr><tr><th scope="row">4</th><td>49 ₪</td><td data-reg="479 ₪">399 ₪</td></tr></tbody></table></div>
       <article class="deal" id="board-deal">
         <span class="tag">למנוי השנתי</span>
         <figure class="phone"><img src="img/board.webp" width="500" height="1082" loading="lazy" alt="לוח ההתארגנות: בוקר, צהריים וערב, ולכל ילד עמודה עם המשימות שלו, כמו לסדר את המיטה ולהתלבש"></figure>
@@ -1032,7 +1034,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
         <legend>איזה מסלול?</legend>
         <div class="choice" id="plan-choice">
           <label for="plan-m"><input type="radio" name="plan" id="plan-m" value="m"><b>חודשי</b><span>39 ₪ לחודש, עד 2 ילדים, בלי התחייבות</span></label>
-          <label for="plan-y"><input type="radio" name="plan" id="plan-y" value="y" checked><b>שנתי</b><span>379 ₪ לשנה, עד 2 ילדים: חוסכים 89 ₪</span></label>
+          <label for="plan-y"><input type="radio" name="plan" id="plan-y" value="y" checked><b>שנתי</b><span data-reg="379 ₪ לשנה, עד 2 ילדים: חוסכים 89 ₪">299 ₪ לשנה הראשונה (מחיר השקה), עד 2 ילדים: חוסכים 169 ₪</span></label>
           <label for="plan-b"><input type="radio" name="plan" id="plan-b" value="b"><b>לוח התארגנות בלבד</b><span>150 ₪, תשלום חד־פעמי, בלי מנוי</span></label>
         </div>
         <label class="addon" for="r-board"><input type="checkbox" id="r-board"><span><b>להוסיף לוח התארגנות</b><small id="board-txt">75 ₪, תשלום חד־פעמי, עם המנוי השנתי. נכנס לאותה העברה.</small></span></label>
@@ -1183,7 +1185,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
     <h2>3. הרשמה וחשבון</h2>
     <ul><li>ההרשמה נעשית על ידי הורה או אפוטרופוס, בן 18 ומעלה.</li><li>הפרטים שנמסרים צריכים להיות נכונים ומעודכנים.</li><li>הילדים משתמשים בשירות דרך החשבון של ההורה ובאחריותו.</li><li>המנוי לשימוש של משפחה אחת, וכולל עד שני ילדים. כל ילד נוסף בתוספת תשלום (סעיף 4). אין להעביר או לשתף את החשבון מחוץ למשפחה.</li></ul>
     <h2>4. מנוי ותשלום</h2>
-    <ul><li>מנוי חודשי: 39 ₪ לחודש, עד שני ילדים, בתשלום בביט בתחילת כל חודש. כל ילד נוסף: 5 ₪ לחודש.</li><li>מנוי שנתי: 379 ₪ לשנה, עד שני ילדים. כל ילד נוסף: 50 ₪ לשנה. שבועיים לפני סוף השנה נשלחת תזכורת לחידוש.</li><li>לוח ההתארגנות: 75 ₪, תשלום חד־פעמי, יחד עם מנוי שנתי (הוא לא נמכר עם מנוי חודשי). בלי מנוי שנתי: 150 ₪. הלוח נשאר זמין גם אם המנוי מבוטל.</li><li>כל הסכומים משולמים בהעברה אחת בביט: המנוי, ילדים נוספים ולוח ההתארגנות, אם נבחר.</li><li>המחירים כוללים מע״מ, ככל שחל.</li><li>התשלום מתבצע בהעברה בביט, ועל כל תשלום ניתנת קבלה. אנחנו לא מקבלים ולא שומרים פרטי אשראי.</li></ul>
+    <ul><li>מנוי חודשי: 39 ₪ לחודש, עד שני ילדים, בתשלום בביט בתחילת כל חודש. כל ילד נוסף: 5 ₪ לחודש.</li><li>מנוי שנתי: 379 ₪ לשנה, עד שני ילדים. כל ילד נוסף: 50 ₪ לשנה. שבועיים לפני סוף השנה נשלחת תזכורת לחידוש.</li><li>מחיר השקה: מי שמצטרף למנוי השנתי עד 31.12.2026 משלם על השנה הראשונה 299 ₪, עד שני ילדים (כל ילד נוסף: 50 ₪). החידוש לשנה הבאה במחיר הרגיל, ותמיד אחרי תזכורת.</li><li>לוח ההתארגנות: 75 ₪, תשלום חד־פעמי, יחד עם מנוי שנתי (הוא לא נמכר עם מנוי חודשי). בלי מנוי שנתי: 150 ₪. הלוח נשאר זמין גם אם המנוי מבוטל.</li><li>כל הסכומים משולמים בהעברה אחת בביט: המנוי, ילדים נוספים ולוח ההתארגנות, אם נבחר.</li><li>המחירים כוללים מע״מ, ככל שחל.</li><li>התשלום מתבצע בהעברה בביט, ועל כל תשלום ניתנת קבלה. אנחנו לא מקבלים ולא שומרים פרטי אשראי.</li></ul>
     <h2>5. הפעלת המנוי</h2>
     <p>אין תקופת ניסיון. אחרי שהתשלום מאושר נשלחים במייל קישור לאפליקציה וקוד הפעלה. הקוד אישי למשפחה, ופועל בעד 4 מכשירים שלה. בסוף התקופה ששולמה, אם המנוי לא חודש, האפליקציה מבקשת לחדש, וההתקדמות של הילדים נשמרת.</p>
     <h2>6. חבר מביא חבר</h2>
@@ -1412,8 +1414,10 @@ dqDraw();
 
 // ---------- registration: four short steps ----------
 const REG = {step:1, plan:'y', heard:'', kids:1, board:false, code:null};
-const PRICE = {m:39, y:379, b:0}, EXTRA = {m:5, y:50, b:0}, BOARD = 75, BOARD_SOLO = 150;   // the board: 75 with the yearly plan, 150 on its own (plan b), never with the monthly plan
+const LAUNCH = Date.now() < Date.parse('2027-01-01T00:00:00+02:00');                  // the launch price: the first year of the yearly plan, for families joining until 31.12.2026
+const PRICE = {m:39, y:LAUNCH ? 299 : 379, b:0}, EXTRA = {m:5, y:50, b:0}, BOARD = 75, BOARD_SOLO = 150;   // the board: 75 with the yearly plan, 150 on its own (plan b), never with the monthly plan
 const planPrice = (plan, kids) => PRICE[plan] + Math.max(0, kids - 2) * EXTRA[plan];
+if(!LAUNCH){ $$('[data-reg]').forEach(el => { el.innerHTML = el.getAttribute('data-reg'); }); $$('.launch-only').forEach(el => { el.hidden = true; }); }
 // ---------- a code: only a fingerprint of each code is in this page. Until the payment is connected, a code changes the price shown here;
 // once it is, the check moves to the server. ----------
 const codeNorm = s => String(s || '').normalize('NFKC').toUpperCase().replace(/[\s\-\u2013\u2014_.]/g, '');
