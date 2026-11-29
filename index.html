@@ -417,6 +417,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 @media (max-width:760px){.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.vids figure{scroll-snap-align:center}}
 [hidden]{display:none!important}
 .pay-box{background:var(--hint);border:2px solid var(--hint-line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.link-pay{margin-bottom:10px}.link-pay .row-btns{display:flex;flex-direction:column;gap:8px}.link-pay .row-btns .btn{text-align:center}.pay-or{margin:0 0 2px;font-weight:700}
 .pay-amt{margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
 .pay-amt b{font-family:var(--f-display);font-size:2rem;line-height:1.1;color:var(--ink)}
 .pay-to{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.1rem}
@@ -1025,7 +1026,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
   <div class="wrap narrow">
     <a class="back" href="#top">→ לדף הראשי</a>
     <h1>הרשמה</h1>
-    <p class="sub">תשלום בביט בסוף ההרשמה. אפשר לבטל בכל עת.</p>
+    <p class="sub" id="reg-sub">תשלום בביט בסוף ההרשמה. אפשר לבטל בכל עת.</p>
     <ol class="stepper" id="stepper" aria-label="שלבי ההרשמה">
       <li data-s="1">1. מסלול</li><li data-s="2">2. ההורה</li><li data-s="3">3. הילדים</li><li data-s="4">4. סיום</li>
     </ol>
@@ -1037,7 +1038,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
           <label for="plan-y"><input type="radio" name="plan" id="plan-y" value="y" checked><b>שנתי</b><span data-reg="379 ₪ לשנה, עד 2 ילדים: חוסכים 89 ₪">299 ₪ לשנה הראשונה (מחיר השקה), עד 2 ילדים: חוסכים 169 ₪</span></label>
           <label for="plan-b"><input type="radio" name="plan" id="plan-b" value="b"><b>לוח התארגנות בלבד</b><span>150 ₪, תשלום חד־פעמי, בלי מנוי</span></label>
         </div>
-        <label class="addon" for="r-board"><input type="checkbox" id="r-board"><span><b>להוסיף לוח התארגנות</b><small id="board-txt">75 ₪, תשלום חד־פעמי, עם המנוי השנתי. נכנס לאותה העברה.</small></span></label>
+        <label class="addon" for="r-board"><input type="checkbox" id="r-board"><span><b>להוסיף לוח התארגנות</b><small id="board-txt">75 ₪ במקום 150 ₪ עם המנוי השנתי, תשלום חד־פעמי.</small></span></label>
         <p class="note gift-note" id="gift-note" hidden></p>
         <details class="codebox" id="code-box">
           <summary>🏷️ יש לכם קוד קופון?</summary>
@@ -1085,7 +1086,14 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
     <div class="done-box" id="reg-done" hidden tabindex="-1">
       <h2>כמעט סיימנו</h2>
       <p id="done-txt"></p>
+      <div class="pay-box link-pay" id="link-pay" hidden>
+        <p class="pay-amt"><span>תשלום באשראי או בביט, בדף מאובטח</span></p>
+        <div class="row-btns" id="link-btns"></div>
+        <p class="note" id="link-two" hidden>אלה שני תשלומים: המנוי החודשי בהוראת קבע, והלוח פעם אחת.</p>
+        <p class="note">התשלום בדף של מורנינג, וקבלה נשלחת אליכם במייל. כשהתשלום מגיע, נשלח לכם את קוד ההפעלה.</p>
+      </div>
       <div class="pay-box" id="pay-box" hidden>
+        <p class="note pay-or" id="pay-or" hidden>או בהעברה בביט:</p>
         <p class="pay-amt"><span>להעברה בביט</span><b id="pay-amt"></b></p>
         <p class="pay-to"><span>למספר</span><b dir="ltr" id="pay-num"></b><button class="btn sm" type="button" id="pay-copy">להעתיק את המספר</button></p>
         <p class="note">בהערה בביט כותבים את השם שלכם.</p>
@@ -1301,7 +1309,10 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 // ---------- what this site connects to: fill these in when they exist ----------
 const SITE = {
   app: 'https://beketzev.github.io/app/',        // the app, today
-  pay: {m: '', y: ''},                                              // the clearing company's payment pages, monthly and yearly (not in use: payments are in Bit)
+  // the payment links of the clearing company (Morning), one fixed link for each plan and amount: 'y:299' (yearly; with the board the amount
+  // says so, 'y:374'), 'm:39' (monthly, a standing order), 'b:150' (the routine board, once). A monthly plan with the board pays two links.
+  // A combination without a link (5 children, a coupon) pays in Bit, as before.
+  pay: {},
   bit: '053-2280352',                                                // the number payments go to in Bit, shown after registering
   wa: '972532280352',                                               // the same number for WhatsApp links (with the country code)
   mail: 'osnatgag@gmail.com',                                       // the business mail (approved by the owner for the site)
@@ -1421,7 +1432,8 @@ const planPrice = (plan, kids, base) => (base || PRICE)[plan] + Math.max(0, kids
 const couponPrice = (c, kids) => Math.round(planPrice('y', kids, PRICE_REG) * (100 - c.p) / 100);
 const launchWins = c => !!(c && c.t === 'c' && couponPrice(c, REG.kids) >= planPrice('y', REG.kids));
 if(!LAUNCH){ $$('[data-reg]').forEach(el => { el.innerHTML = el.getAttribute('data-reg'); }); $$('.launch-only').forEach(el => { el.hidden = true; }); }
-else $$('.after-launch').forEach(el => { el.hidden = true; });   // during the launch no coupon is offered: the launch price is the offer
+else $$('.after-launch').forEach(el => { el.hidden = true; });
+if(Object.keys(SITE.pay || {}).some(k => /^https:\/\//.test(SITE.pay[k]))) $('#reg-sub').textContent = 'תשלום באשראי או בביט בסוף ההרשמה. אפשר לבטל בכל עת.';   // the links are in   // during the launch no coupon is offered: the launch price is the offer
 // ---------- a code: only a fingerprint of each code is in this page. Until the payment is connected, a code changes the price shown here;
 // once it is, the check moves to the server. ----------
 const codeNorm = s => String(s || '').normalize('NFKC').toUpperCase().replace(/[\s\-\u2013\u2014_.]/g, '');
@@ -1434,7 +1446,7 @@ const codeTxt = c => c.t === 'g' ? 'הקופון הופעל: המנוי בלי �
 function charge(){ const n = REG.kids, c = REG.code, gift = !!(c && c.t === 'g'), pp = planPrice(REG.plan, n);
   if(!gift && REG.plan === 'b') return {n, c:null, gift:false, pp:0, sub:0, board:BOARD_SOLO, total:BOARD_SOLO, solo:true};
   const cp = !gift && c && REG.plan === 'y' ? couponPrice(c, n) : null, cOff = cp != null && cp < pp;
-  const sub = gift ? 0 : cOff ? cp : pp, board = REG.board && boardOk() && !(gift && c.b) ? BOARD : 0;
+  const sub = gift ? 0 : cOff ? cp : pp, board = REG.board && boardOk() && !(gift && c.b) ? (REG.plan === 'm' ? BOARD_SOLO : BOARD) : 0;
   return {n, c, cOff, gift, pp, sub, board, total:sub + board}; }
 async function codeTry(){ const v = $('#r-code').value, msg = $('#code-msg'); msg.className = 'code-msg'; msg.textContent = '';
   REG.code = null;
@@ -1457,12 +1469,12 @@ $$('[data-plan]').forEach(a => a.addEventListener('click', () => { REG.plan = a.
 $$('[data-board]').forEach(a => a.addEventListener('click', () => { REG.board = true; REG.plan = 'y'; }));
 $('#r-board').addEventListener('change', e => { REG.board = e.target.checked; });
 // the board is sold with the yearly plan only: with the monthly plan (or a gift code without it) the box is off, with a line saying why
-function boardOk(){ const c = REG.code, gift = !!(c && c.t === 'g'); return !gift && REG.plan === 'y'; }
+function boardOk(){ const c = REG.code, gift = !!(c && c.t === 'g'); return !gift && (REG.plan === 'y' || REG.plan === 'm'); }   // yearly: 75; monthly: 150, once
 function planOf(){ return $('#plan-m').checked ? 'm' : $('#plan-b').checked ? 'b' : 'y'; }
 function boardAvail(){ const ok = boardOk(), box = $('#r-board'), t = $('#board-txt'), c = REG.code, gift = !!(c && c.t === 'g'); if(!box) return;
   const solo = !gift && REG.plan === 'b'; box.closest('label').hidden = solo; if(solo){ REG.board = false; box.checked = false; return; }
   box.disabled = !ok; if(!ok){ box.checked = false; REG.board = false; } box.closest('label').classList.toggle('off', !ok);
-  t.textContent = ok ? '75 ₪ במקום 150 ₪, תשלום חד־פעמי, רק עם המנוי השנתי. נכנס לאותה העברה.' : gift && c.b ? 'כלול בקופון.' : 'נמכר רק עם מנוי שנתי (75 ₪). בלי מנוי: אפשר לבחור למעלה "לוח התארגנות בלבד" (150 ₪).'; }
+  t.textContent = ok ? (REG.plan === 'y' ? '75 ₪ במקום 150 ₪ עם המנוי השנתי, תשלום חד־פעמי.' : '150 ₪, תשלום חד־פעמי. עם המנוי השנתי הוא רק 75 ₪.') : gift && c.b ? 'כלול בקופון.' : 'עם הקופון הזה אפשר לקנות אותו לבד: "לוח התארגנות בלבד" (150 ₪).'; }
 $$('#plan-choice input[name="plan"]').forEach(r => r.addEventListener('change', () => { REG.plan = planOf(); boardAvail(); kidPrice(); if(REG.code) codeShow(); }));
 $('#code-go').addEventListener('click', codeTry);
 $('#r-code').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); codeTry(); } });
@@ -1502,13 +1514,23 @@ function regCheck(n){
   if(!$('#r-terms').checked) return bad('כדי להירשם צריך לאשר את התקנון ואת מדיניות הפרטיות.', $('#r-terms'));
   return true;
 }
+// what is paid: yearly or the board once; monthly every month (and the board once, on its own link)
+const payTxt = C => C.solo ? C.total + ' ₪, תשלום חד־פעמי' : REG.plan === 'm' ? C.sub + ' ₪ בחודש' + (C.board ? ', ועוד ' + C.board + ' ₪ פעם אחת על הלוח' : '') : C.total + ' ₪';
+// the parts to pay and their links; null when one of them has no link (then the family pays in Bit)
+function payLinks(C){
+  if(!C.total || C.gift) return null;
+  const P = C.solo ? [{k:'b:' + C.total, t:'לוח ההתארגנות', a:C.total + ' ₪'}] : REG.plan === 'y' ? [{k:'y:' + C.total, t:C.board ? 'מנוי שנתי ולוח התארגנות' : 'מנוי שנתי', a:C.total + ' ₪'}]
+    : [{k:'m:' + C.sub, t:'מנוי חודשי', a:C.sub + ' ₪ בחודש'}].concat(C.board ? [{k:'b:' + C.board, t:'לוח ההתארגנות', a:C.board + ' ₪'}] : []);
+  P.forEach(p => { p.u = String((SITE.pay || {})[p.k] || ''); });
+  return P.every(p => /^https:\/\//.test(p.u)) ? P : null;
+}
 function regSum(){ const kids = []; for(let i = 0; i < REG.kids; i++){ const n = ($('#k-n' + i) || {}).value, g = ($('#k-g' + i) || {}).value; kids.push((n || 'ילד ' + (i + 1)) + ' (' + GRADES[+g || 0][1] + ')'); }
   const dl = document.createElement('dl');
   const C = charge(), n = C.n, kn = n + (n === 1 ? ' ילד' : ' ילדים'), unit = REG.plan === 'y' ? 'לשנה' : 'לחודש';
   const rows = C.solo ? [['מסלול', 'לוח התארגנות בלבד, ' + kn], ['לתשלום בביט', C.total + ' ₪, תשלום חד־פעמי']] : C.gift ? [['מסלול', 'בלי תשלום ' + forTxt(C.c.m) + ', ' + kn], ['לוח התארגנות', C.c.b ? 'כלול בקופון' : REG.board ? BOARD + ' ₪, תשלום חד־פעמי' : 'לא נבחר'],
       ['תשלום', C.total ? C.total + ' ₪ בביט, רק על לוח ההתארגנות' : 'בלי תשלום']]
     : [['מסלול', (REG.plan === 'y' ? 'שנתי' : 'חודשי') + ', ' + kn + ': ' + C.pp + ' ₪ ' + unit]].concat(C.c ? [['קופון', C.cOff ? C.c.p + '% הנחה: ' + C.sub + ' ₪ במקום ' + C.pp + ' ₪' : REG.plan === 'y' ? 'לא מוריד עוד: מחיר ההשקה נמוך ממנו' : 'חל רק על המנוי השנתי']] : [],
-      [['לוח התארגנות', REG.board ? BOARD + ' ₪, תשלום חד־פעמי' : 'לא נבחר'], ['לתשלום בביט', C.total + ' ₪, בהעברה אחת']]);
+      [['לוח התארגנות', C.board ? C.board + ' ₪, תשלום חד־פעמי' : 'לא נבחר'], ['לתשלום', payTxt(C)]]);
   rows.concat([['הורה', $('#r-name').value.trim()], ['ילדים', kids.join(', ')]])
     .forEach(([k, v]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; dl.appendChild(dt); dl.appendChild(dd); });
   $('#sum').textContent = ''; $('#sum').appendChild(dl); }
@@ -1521,7 +1543,7 @@ function regText(C){ const kids = []; for(let i = 0; i < REG.kids; i++){ const n
   const ref = $('#r-ref').value.trim(), L = ['הרשמה ל"בקצב שלי"', 'שם: ' + $('#r-name').value.trim(), 'טלפון: ' + $('#r-phone').value.trim(), 'מייל: ' + $('#r-email').value.trim(),
     'מסלול: ' + (C.gift ? 'קוד קופון, ' + forTxt(C.c.m) : C.solo ? 'לוח התארגנות בלבד' : REG.plan === 'y' ? 'שנתי' : 'חודשי') + ', ' + C.n + (C.n === 1 ? ' ילד' : ' ילדים'), 'ילדים: ' + kids.join(', ')];
   if(C.c) L.push('קוד קופון: ' + $('#r-code').value.trim().toUpperCase() + (C.gift || C.cOff ? '' : REG.plan === 'y' ? ' (לא חל: מחיר ההשקה נמוך יותר)' : ' (לא חל: רק במנוי השנתי)'));
-  L.push('לוח התארגנות: ' + (C.solo || REG.board || (C.gift && C.c.b) ? 'כן' : 'לא'), 'לתשלום בביט: ' + C.total + ' ₪');
+  L.push('לוח התארגנות: ' + (C.solo || C.board || (C.gift && C.c.b) ? 'כן' : 'לא'), 'לתשלום: ' + payTxt(C) + (payLinks(C) ? ' (בקישור לתשלום)' : ' (בביט)'));
   if(REG.heard) L.push('איך הגעתם: ' + REG.heard + (REG.heard === 'חבר או חברה' && ref ? ' (המליץ: ' + ref + ')' : ''));
   if($('#r-news').checked) L.push('מסכימים לקבל עדכונים וטיפים במייל');
   return L.join('\n'); }
@@ -1532,7 +1554,7 @@ async function regSend(C){
   const str = (v, n) => ({stringValue:String(v || '').slice(0, n)}), int = v => ({integerValue:String(Math.round(+v || 0))});
   const plan = C.gift ? 'g' : C.solo ? 'b' : REG.plan === 'm' ? 'm' : 'y';
   const f = {name:str($('#r-name').value.trim(), 60), phone:str($('#r-phone').value.trim(), 20), email:str($('#r-email').value.trim(), 100), plan:str(plan, 2),
-    kids:int(C.n), kidsTxt:str(kids.join(', '), 400), board:int(C.solo || REG.board || (C.gift && C.c.b) ? 1 : 0), coupon:str(C.c ? $('#r-code').value.trim().toUpperCase() : '', 40),
+    kids:int(C.n), kidsTxt:str(kids.join(', '), 400), board:int(C.solo || C.board || (C.gift && C.c.b) ? 1 : 0), coupon:str(C.c ? $('#r-code').value.trim().toUpperCase() : '', 40),
     gm:int(C.gift ? (C.c.m || 0) : 0), total:int(C.total), heard:str(REG.heard, 40), ref:str(REG.heard === 'חבר או חברה' ? $('#r-ref').value.trim() : '', 20),
     news:int($('#r-news').checked ? 1 : 0), created:int(Date.now()), src:str('site', 10)};
   try{ const r = await fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(F.projectId) + '/databases/(default)/documents/pending?key=' + encodeURIComponent(F.apiKey),
@@ -1552,9 +1574,12 @@ function regDone(){
   $('#reg').hidden = true; $('#stepper').hidden = true; const d = $('#reg-done'); d.hidden = false;
   const C = charge(), bit = SITE.bit || '', txt = regText(C);
   const st = $('#reg-sent'); st.hidden = !window.BK_FB; st.textContent = 'שולחים את ההרשמה…';
-  regSend(C).then(ok => { st.hidden = !ok; if(ok){ st.textContent = '✓ ההרשמה התקבלה אצלנו.' + (C.total && bit ? ' נשאר רק להעביר בביט.' : ''); $('#send-part').hidden = true; } });
-  $('#done-txt').textContent = C.total ? (bit ? 'נשאר להעביר בביט ' + C.total + ' ₪.' : 'תוך יום נשלח לכם בקשת תשלום בביט, על סך ' + C.total + ' ₪.') : 'הקופון תקין, ואין מה לשלם.';
-  $('#pay-box').hidden = !(C.total && bit); $('#pay-amt').textContent = C.total + ' ₪'; $('#pay-num').textContent = bit;
+  regSend(C).then(ok => { st.hidden = !ok; if(ok){ st.textContent = '✓ ההרשמה התקבלה אצלנו.' + (C.total && payLinks(C) ? ' נשאר רק לשלם.' : C.total && bit ? ' נשאר רק להעביר בביט.' : ''); $('#send-part').hidden = true; } });
+  const PL = payLinks(C), box = $('#link-pay'), btns = $('#link-btns'); btns.textContent = '';
+  if(PL) PL.forEach(p => { const a = document.createElement('a'); a.className = 'btn primary'; a.href = p.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '💳 ' + p.t + ': ' + p.a; btns.appendChild(a); });
+  box.hidden = !PL; $('#link-two').hidden = !(PL && PL.length > 1);
+  $('#done-txt').textContent = !C.total ? 'הקופון תקין, ואין מה לשלם.' : PL ? 'נשאר לשלם: ' + payTxt(C) + '.' : bit ? 'נשאר להעביר בביט ' + C.total + ' ₪.' : 'תוך יום נשלח לכם בקשת תשלום בביט, על סך ' + C.total + ' ₪.';
+  $('#pay-box').hidden = !(C.total && bit); $('#pay-amt').textContent = C.total + ' ₪'; $('#pay-num').textContent = bit; $('#pay-or').hidden = !PL;
   $('#send-h').textContent = C.total && bit ? 'ואז שולחים לנו את פרטי ההרשמה:' : 'שולחים לנו את פרטי ההרשמה:';
   const wa = SITE.wa ? 'https://wa.me/' + SITE.wa + '?text=' + encodeURIComponent(txt) : '';
   const ml = SITE.mail ? 'mailto:' + SITE.mail + '?subject=' + encodeURIComponent('הרשמה: ' + $('#r-name').value.trim()) + '&body=' + encodeURIComponent(txt) : '';
