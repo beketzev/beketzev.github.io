@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6a4bea">
 <link rel="icon" type="image/png" href="app/icons/icon-192.png">
+<script>window.BK_FB={"apiKey": "AIzaSyCqGi4z1gneRLUPcIYKQ0S91ZZvJn5A0F4", "projectId": "beketzev-c1fb0"};</script>
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>בקצב שלי</title>
 <meta name="description" content="אפליקציית לימוד שלומדת להכיר את הילד, ונבנתה במיוחד לילדים שקשה להם להתרכז. מגן חובה עד כיתה ד׳: קריאה עם סולם הקריאה, כתיבת אותיות וכתב יד, חשבון, אנגלית ומדעים, בפרקים קצרים, עם הקראה, רמזים והפסקות תנועה.">
@@ -91,6 +92,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .code-msg.bad{color:var(--rose-ink)}
 .gift-note{background:var(--mint-bg);border-radius:12px;padding:10px 12px;color:var(--ink)}
 .codes-note{margin-top:14px;font-weight:600}
+.sent-ok{font-weight:700;font-size:1.05rem;color:#1f7a4c}
 .essence{background:var(--lav);border:2px solid var(--grape);border-inline-start-width:8px;border-radius:var(--r);padding:14px 18px;box-shadow:var(--shadow);max-width:46ch}
 .ess-1{font-family:var(--f-display);font-size:clamp(1.4rem,3.8vw,1.8rem);line-height:1.25;color:var(--grape-ink);margin-bottom:6px;text-wrap:balance}
 .ess-2{font-size:1.08rem;line-height:1.6}
@@ -882,6 +884,8 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
         <p class="pay-to"><span>למספר</span><b dir="ltr" id="pay-num"></b><button class="btn sm" type="button" id="pay-copy">להעתיק את המספר</button></p>
         <p class="note">בהערה בביט כותבים את השם שלכם.</p>
       </div>
+      <p class="note sent-ok" id="reg-sent" role="status" hidden></p>
+      <div id="send-part">
       <p class="done-step"><b id="send-h">ואז שולחים לנו את פרטי ההרשמה:</b></p>
       <div class="row-btns">
         <a class="btn primary" id="wa-link" href="#" target="_blank" rel="noopener" hidden>💬 לשלוח בוואטסאפ</a>
@@ -890,7 +894,8 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
       <textarea class="in" id="reg-copy" readonly aria-label="פרטי ההרשמה להעתקה"></textarea>
       <button class="btn sm" type="button" id="reg-copy-btn">📋 להעתיק את הפרטים</button>
       <p class="note" id="reg-copy-msg" role="status"></p>
-      <p class="note">אחרי שנאשר את התשלום, יישלחו אליכם במייל קוד ההפעלה והקישור לאפליקציה, בדרך כלל תוך יום.</p>
+      </div>
+      <p class="note">אחרי שנאשר את התשלום, יישלחו אליכם בוואטסאפ או במייל קוד ההפעלה והקישור לאפליקציה, בדרך כלל תוך יום.</p>
       <a class="back" href="#install">איך מתקינים כאפליקציה</a>
     </div>
   </div>
@@ -1259,9 +1264,24 @@ function regText(C){ const kids = []; for(let i = 0; i < REG.kids; i++){ const n
   if(REG.heard) L.push('איך הגעתם: ' + REG.heard + (REG.heard === 'חבר או חברה' && ref ? ' (המליץ: ' + ref + ')' : ''));
   if($('#r-news').checked) L.push('מסכימים לקבל עדכונים וטיפים במייל');
   return L.join('\n'); }
+// ---------- the registration reaches the manager's page by itself (when the site knows the app's Firebase) ----------
+async function regSend(C){
+  const F = window.BK_FB; if(!F || !F.apiKey || !F.projectId) return false;
+  const kids = []; for(let i = 0; i < REG.kids; i++){ const n = (($('#k-n' + i) || {}).value || '').trim(), g = ($('#k-g' + i) || {}).value; kids.push((n || 'ילד ' + (i + 1)) + ' (' + GRADES[+g || 0][1] + ')'); }
+  const str = (v, n) => ({stringValue:String(v || '').slice(0, n)}), int = v => ({integerValue:String(Math.round(+v || 0))});
+  const plan = C.gift ? 'g' : C.solo ? 'b' : REG.plan === 'm' ? 'm' : 'y';
+  const f = {name:str($('#r-name').value.trim(), 60), phone:str($('#r-phone').value.trim(), 20), email:str($('#r-email').value.trim(), 100), plan:str(plan, 2),
+    kids:int(C.n), kidsTxt:str(kids.join(', '), 400), board:int(C.solo || REG.board || (C.gift && C.c.b) ? 1 : 0), coupon:str(C.c ? $('#r-code').value.trim().toUpperCase() : '', 40),
+    gm:int(C.gift ? (C.c.m || 0) : 0), total:int(C.total), heard:str(REG.heard, 40), ref:str(REG.heard === 'חבר או חברה' ? $('#r-ref').value.trim() : '', 20),
+    news:int($('#r-news').checked ? 1 : 0), created:int(Date.now()), src:str('site', 10)};
+  try{ const r = await fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(F.projectId) + '/databases/(default)/documents/pending?key=' + encodeURIComponent(F.apiKey),
+      {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({fields:f})}); return r.ok; }catch(e){ return false; }
+}
 function regDone(){
   $('#reg').hidden = true; $('#stepper').hidden = true; const d = $('#reg-done'); d.hidden = false;
   const C = charge(), bit = SITE.bit || '', txt = regText(C);
+  const st = $('#reg-sent'); st.hidden = !window.BK_FB; st.textContent = 'שולחים את ההרשמה…';
+  regSend(C).then(ok => { st.hidden = !ok; if(ok){ st.textContent = '✓ ההרשמה התקבלה אצלנו.' + (C.total && bit ? ' נשאר רק להעביר בביט.' : ''); $('#send-part').hidden = true; } });
   $('#done-txt').textContent = C.total ? (bit ? 'נשאר להעביר בביט ' + C.total + ' ₪.' : 'תוך יום נשלח לכם בקשת תשלום בביט, על סך ' + C.total + ' ₪.') : 'הקופון תקין, ואין מה לשלם.';
   $('#pay-box').hidden = !(C.total && bit); $('#pay-amt').textContent = C.total + ' ₪'; $('#pay-num').textContent = bit;
   $('#send-h').textContent = C.total && bit ? 'ואז שולחים לנו את פרטי ההרשמה:' : 'שולחים לנו את פרטי ההרשמה:';

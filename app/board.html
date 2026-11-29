@@ -55,10 +55,10 @@
 // end date stay on the device, so it opens without internet too, until the end date. The app's own sync uses the same sign-in (lm.acct).
 (function(){
 'use strict';
-var CFG = {"apiKey": "AIzaSyCqGi4z1gneRLUPcIYKQ0S91ZZvJn5A0F4", "authDomain": "beketzev-c1fb0.firebaseapp.com", "projectId": "beketzev-c1fb0", "storageBucket": "beketzev-c1fb0.firebasestorage.app", "messagingSenderId": "102010492846", "appId": "1:102010492846:web:0a79c91ac71f1fe131da3f"}, P = {"bin": "board-c0544d83ce.bin", "key": "cfg/keyb", "store": "bk.kb", "need": "board", "sub": "לוח התארגנות"}, CONTACT = "וואטסאפ 053-2280352";
+var CFG = {"apiKey": "AIzaSyCqGi4z1gneRLUPcIYKQ0S91ZZvJn5A0F4", "authDomain": "beketzev-c1fb0.firebaseapp.com", "projectId": "beketzev-c1fb0", "storageBucket": "beketzev-c1fb0.firebasestorage.app", "messagingSenderId": "102010492846", "appId": "1:102010492846:web:0a79c91ac71f1fe131da3f"}, P = {"bin": "board-c0544d83ce.bin", "key": "cfg/keyb", "store": "bk.kb", "need": "board", "sub": "לוח התארגנות", "bit": "053-2280352"}, CONTACT = "וואטסאפ 053-2280352";
 var IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:', STK = 'https://securetoken.googleapis.com/v1/token';
 var FSB = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(CFG.projectId) + '/databases/(default)/documents/';
-var K = {acct:'lm.acct', key:P.store, until:'bk.u', board:'bk.b', dev:'bk.d', ok:'bk.ok', saf:'bk.saf'};
+var K = {acct:'lm.acct', key:P.store, until:'bk.u', board:'bk.b', plan:'bk.p', dev:'bk.d', ok:'bk.ok', saf:'bk.saf', rem:'bk.rm'}, DAY = 864e5;
 var $g = document.getElementById('g');
 // the install prompt may come before the app is open: keep it for the app (window.__bip)
 try{ window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__bip = e; }); }catch(e){}
@@ -107,8 +107,8 @@ async function fsGet(path){
 }
 // only the device slots change (updateMask), and only if nobody changed the document since it was read
 async function fsSlots(path, slots, ut){
-  var a = await token(), q = ['d1', 'd2', 'd3', 'd4', 'seen'].map(function(k){ return 'updateMask.fieldPaths=' + k; }).join('&') + '&currentDocument.updateTime=' + encodeURIComponent(ut);
-  var f = {seen:{integerValue:String(Date.now())}}; ['d1', 'd2', 'd3', 'd4'].forEach(function(k){ f[k] = {stringValue:slots[k] || ''}; });
+  var a = await token(), q = SLOTS.concat(['seen']).map(function(k){ return 'updateMask.fieldPaths=' + k; }).join('&') + '&currentDocument.updateTime=' + encodeURIComponent(ut);
+  var f = {seen:{integerValue:String(Date.now())}}; SLOTS.forEach(function(k){ f[k] = {stringValue:slots[k] || ''}; });
   var r = await http(FSB + path + '?' + q, {method:'PATCH', headers:{Authorization:'Bearer ' + a.it, 'Content-Type':'application/json'}, body:JSON.stringify({fields:f})});
   if(r.net) throw {net:true}; if(r.code === 409 || r.code === 412 || /FAILED_PRECONDITION/.test(errOf(r))) throw {conflict:true}; if(!r.ok) throw {denied:r.code === 403, other:true, msg:errOf(r)};
   return docOf(r.j);
@@ -121,7 +121,7 @@ var STANDALONE = (function(){ try{ return navigator.standalone === true || match
 function devLabel(){
   return /iPad/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1) ? 'אייפד' : /iPhone/.test(UA) ? 'אייפון' : /Android/.test(UA) ? (/Mobile/.test(UA) ? 'טלפון אנדרואיד' : 'טאבלט אנדרואיד')
     : /CrOS/.test(UA) ? 'כרומבוק' : /Windows/.test(UA) ? 'מחשב Windows' : /Macintosh/.test(UA) ? 'מחשב מק' : 'מכשיר'; }
-var SLOTS = ['d1', 'd2', 'd3', 'd4'];
+var SLOTS = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8'];   // up to 8 devices (the manager sets how many: max)
 function mine(c){ var id = devId(); return SLOTS.filter(function(k){ return String(c[k] || '').split('|')[0] === id; })[0] || ''; }
 function used(c){ return SLOTS.filter(function(k){ return c[k]; }).length; }
 
@@ -165,7 +165,8 @@ function iosFirst(){
     + '<button class="ghost" id="saf">להיכנס כאן, בלי להתקין</button>' + contactLine())) return;
   on('saf', 'click', function(){ lsSet(K.saf, 1); askCode(''); });
 }
-function blocked(title, text, link){ if(!show('<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (link ? '<a class="go" style="text-decoration:none" href="' + link[0] + '">' + esc(link[1]) + '</a>' : '') + contactLine() + '<button class="ghost" id="other">כניסה עם קוד אחר</button>')) return;
+function blocked(title, text, link, retry){ if(!show('<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (link ? '<a class="go" style="text-decoration:none" href="' + link[0] + '">' + esc(link[1]) + '</a>' : '') + (retry ? '<button class="go" id="again">בדיקה שוב</button>' : '') + contactLine() + '<button class="ghost" id="other">כניסה עם קוד אחר</button>')) return;
+  on('again', 'click', function(){ busy('בודקים…'); check(true).catch(function(){ askCode('משהו לא עבד. נסו שוב.'); }); });
   on('other', 'click', function(){ [K.acct, 'bk.k', 'bk.kb', K.until, K.board, K.ok].forEach(lsDel); askCode(''); }); }
 function full(c){
   if(!show('<h2>כל המכשירים בשימוש</h2><p>הקוד הזה כבר פתוח ב־' + used(c) + ' מכשירים. כדי להיכנס מכאן, משחררים מכשיר שלא משתמשים בו יותר:</p>'
@@ -197,12 +198,12 @@ async function check(fresh){
   try{ c = await fsGet('codes/' + a.uid); }
   catch(e){ if(e.net){ if(fresh) askCode('אין חיבור לאינטרנט. נסו שוב בעוד רגע.'); return 'net'; } if(fresh) blocked('הקוד עוד לא מוכן', 'הקוד עדיין לא הופעל. כדאי לנסות שוב מאוחר יותר.'); return 'bad'; }
   if(!c){ if(fresh) blocked('הקוד עוד לא מוכן', 'הקוד עדיין לא הופעל. כדאי לנסות שוב מאוחר יותר.'); return 'bad'; }
-  lsSet(K.until, +c.until || 0); lsSet(K.board, +c.b === 1 ? 1 : 0);
-  if(+c.on !== 1){ lsDel(K.ok); if(fresh) blocked('הקוד הושבת', 'הקוד הזה כבר לא פעיל.'); return 'off'; }
+  lsSet(K.until, +c.until || 0); lsSet(K.board, +c.b === 1 ? 1 : 0); lsSet(K.plan, c.plan || '');
+  if(+c.on !== 1){ lsDel(K.ok); if(fresh) blocked('הקוד הושבת', 'הקוד הזה כבר לא פעיל.', null, true); return 'off'; }
   if(P.need === 'board'){
     if(+c.b !== 1){ if(fresh) blocked('לוח ההתארגנות לא כלול', 'לוח ההתארגנות לא נרכש עם הקוד הזה. אפשר להוסיף אותו בכל עת בהודעה אלינו.'); return 'noboard'; }
   } else if(!(+c.until > Date.now()) && c.plan === 'b'){ lsDel(K.ok); if(fresh) blocked('הקוד הזה ללוח ההתארגנות', 'הקוד פותח את לוח ההתארגנות. לאפליקציית הלימוד צריך מנוי.', ['board.html', 'ללוח ההתארגנות']); return 'boardonly';
-  } else if(!(+c.until > Date.now())){ lsDel(K.ok); if(fresh) blocked('המנוי הסתיים', 'המנוי הסתיים ב־' + fmtDate(+c.until) + '. אחרי החידוש נכנסים עם אותו הקוד, וכל ההתקדמות מחכה.'); return 'over'; }
+  } else if(!(+c.until > Date.now())){ lsDel(K.ok); if(fresh) blocked('המנוי הסתיים', 'המנוי הסתיים ב־' + fmtDate(+c.until) + '. לחידוש: העברה בביט ל־' + P.bit + ', ובהערה השם שלכם. אחרי שהתשלום מגיע נכנסים עם אותו הקוד, וכל ההתקדמות מחכה.', null, true); return 'over'; }
   if(!mine(c)){
     var free = SLOTS.filter(function(k){ return !c[k]; }).slice(0, Math.max(0, (+c.max || 4) - used(c)))[0];
     if(!free){ lsDel(K.ok); CUR = c; if(fresh) full(c); return 'full'; }
@@ -214,8 +215,20 @@ async function check(fresh){
     if(!k || !k.k){ if(fresh) blocked('עוד רגע', 'האפליקציה עוד בהכנה. נסו שוב מאוחר יותר.'); return 'bad'; }
     lsSet(K.key, k.k);
   }
-  if(fresh){ busy('פותחים…'); try{ await openApp(lsGet(K.key, '')); }catch(e){ lsDel(K.key); askCode('לא הצלחנו לפתוח. בודקים את החיבור לאינטרנט ומנסים שוב.'); } }
+  if(fresh){ busy('פותחים…'); try{ await openApp(lsGet(K.key, '')); remind(); }catch(e){ lsDel(K.key); askCode('לא הצלחנו לפתוח. בודקים את החיבור לאינטרנט ומנסים שוב.'); } }
   return 'ok';
+}
+function remind(){
+  if(P.need !== 'sub') return; var u = +lsGet(K.until, 0), left = u - Date.now();
+  if(!(left > 0 && left < 4 * DAY) || lsGet(K.plan, '') === 'b') return;
+  var today = new Date().toDateString(); if(lsGet(K.rem, '') === today) return; lsSet(K.rem, today);
+  setTimeout(function(){ try{
+    var d = document.createElement('div'), days = Math.max(1, Math.ceil(left / DAY)); d.setAttribute('role', 'status'); d.dir = 'rtl'; d.id = 'bk-remind';
+    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483600;max-width:560px;margin:0 auto;background:#FFF6E6;color:#2A2238;border:2px solid #F6DDB0;border-radius:16px;padding:12px 14px;font:600 15px/1.45 Rubik,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;gap:10px;align-items:flex-start';
+    d.innerHTML = '<span style="flex:1">המנוי מסתיים ' + (days === 1 ? 'מחר' : 'בעוד ' + days + ' ימים') + ' (' + fmtDate(u) + '). לחידוש: העברה בביט ל־<b dir="ltr">' + esc(P.bit) + '</b>, ובהערה השם שלכם.</span><button type="button" aria-label="סגירה" style="border:0;background:none;font:800 18px sans-serif;cursor:pointer;color:#2A2238">✕</button>';
+    d.querySelector('button').addEventListener('click', function(){ d.remove(); });
+    (document.body || document.documentElement).appendChild(d);
+  }catch(e){} }, 2500);
 }
 var CUR = null;
 function slotsOf(c){ var s = {}; SLOTS.forEach(function(x){ s[x] = c[x] || ''; }); return s; }
@@ -231,7 +244,7 @@ if('serviceWorker' in navigator) try{ navigator.serviceWorker.register('sw.js').
 var a0 = lsGet(K.acct, null), k0 = lsGet(K.key, ''), okNow = P.need === 'board' ? +lsGet(K.board, 0) === 1 : +lsGet(K.until, 0) > Date.now();
 if(a0 && a0.code && k0 && lsGet(K.ok, 0) && okNow){
   // the fast way, also without internet: open now, and check the code in the background for next time
-  openApp(k0).catch(function(){ OPENED = false; busy(); check(true); });
+  openApp(k0).then(remind, function(){ OPENED = false; busy(); check(true); });
   setTimeout(function(){ check(false).catch(function(){}); }, 4000);
 }else if(a0 && a0.code){ busy(); check(true).catch(function(){ askCode('משהו לא עבד. נסו שוב.'); }); }
 else askCode('');
