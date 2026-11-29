@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="לומדים">
+<meta name="apple-mobile-web-app-title" content="בקצב שלי">
 <title>רקטת הסיפורים</title>
 <style>
   :root{--bg:#2b1f6e;--card:#fff;--ink:#2b2540;--ink2:#5e577d;--acc:#7c5cff;--go:#2fbf68;--bad:#c62f3a;--line:#ece6f5}
@@ -61,10 +61,10 @@
 // end date stay on the device, so it opens without internet too, until the end date. The app's own sync uses the same sign-in (lm.acct).
 (function(){
 'use strict';
-var CFG = {"apiKey": "AIzaSyCqGi4z1gneRLUPcIYKQ0S91ZZvJn5A0F4", "authDomain": "beketzev-c1fb0.firebaseapp.com", "projectId": "beketzev-c1fb0", "storageBucket": "beketzev-c1fb0.firebasestorage.app", "messagingSenderId": "102010492846", "appId": "1:102010492846:web:0a79c91ac71f1fe131da3f"}, P = {"bin": "reader-f8bd6ba0d8.bin", "key": "cfg/key", "store": "bk.k", "need": "sub", "sub": "רקטת הסיפורים", "bit": "053-2280352"}, CONTACT = "וואטסאפ 053-2280352";
+var CFG = {"apiKey": "AIzaSyCqGi4z1gneRLUPcIYKQ0S91ZZvJn5A0F4", "authDomain": "beketzev-c1fb0.firebaseapp.com", "projectId": "beketzev-c1fb0", "storageBucket": "beketzev-c1fb0.firebasestorage.app", "messagingSenderId": "102010492846", "appId": "1:102010492846:web:0a79c91ac71f1fe131da3f"}, P = {"bin": "reader-a8bbec36b6.bin", "key": "cfg/key", "store": "bk.k", "need": "sub", "sub": "רקטת הסיפורים", "bit": "053-2280352"}, CONTACT = "וואטסאפ 053-2280352";
 var IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:', STK = 'https://securetoken.googleapis.com/v1/token';
 var FSB = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(CFG.projectId) + '/databases/(default)/documents/';
-var K = {acct:'lm.acct', key:P.store, until:'bk.u', board:'bk.b', plan:'bk.p', dev:'bk.d', ok:'bk.ok', saf:'bk.saf', rem:'bk.rm'}, DAY = 864e5;
+var K = {acct:'lm.acct', key:P.store, until:'bk.u', board:'bk.b', plan:'bk.p', dev:'bk.d', ok:'bk.ok', saf:'bk.saf', sam:'bk.sam', rem:'bk.rm'}, DAY = 864e5;
 var $g = document.getElementById('g');
 // the install prompt may come before the app is open: keep it for the app (window.__bip)
 try{ window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__bip = e; }); }catch(e){}
@@ -157,6 +157,7 @@ function busy(t){ show('<div class="spin" aria-hidden="true"></div><p>' + esc(t 
 function contactLine(){ return CONTACT ? '<p class="note">לשאלות: ' + esc(CONTACT) + '</p>' : ''; }
 function askCode(err){
   if(IOS && !STANDALONE && !lsGet(K.saf, 0) && !err){ iosFirst(); return; }
+  if(SAMSUNG && !STANDALONE && !lsGet(K.sam, 0) && !err){ samsungFirst(); return; }
   if(!show('<form id="f" novalidate><h2>כניסה עם קוד ההפעלה</h2><p class="note">את קוד ההפעלה קיבלתם אחרי ההרשמה. אפשר להיכנס איתו בעד 4 מכשירים.</p>'
     + '<label for="c">קוד ההפעלה</label><input id="c" name="c" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" required>'
     + (CANPASTE ? '<button class="ghost" type="button" id="paste">📋 הדבקת הקוד</button>' : '')
@@ -174,6 +175,16 @@ function copyText(t){
   return new Promise(function(ok, no){ try{ var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;opacity:0';
     document.body.appendChild(a); a.select(); var r = document.execCommand('copy'); a.remove(); if(r) ok(); else no(); }catch(e){ no(e); } }); }
 // on an iPhone or iPad, the app on the home screen keeps its own storage: install first, then enter the code there (one device, one slot)
+// Samsung's browser does not always install the app; Chrome does. Offer Chrome before the code is typed, so no device slot is spent here.
+var SAMSUNG = /SamsungBrowser/i.test(UA);
+function samsungFirst(){
+  var here = location.href.split('#')[0];
+  var intent = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(here) + ';end';
+  if(!show('<h2>מתקינים דרך כרום</h2><p>בדפדפן של סמסונג ההתקנה לא תמיד עובדת. בכרום היא עובדת, וזה לוקח שנייה: פותחים בכרום, מקלידים שם את קוד ההפעלה, ומתקינים.</p>'
+    + '<a class="go" id="chrome" style="text-decoration:none" href="' + esc(intent) + '">פתיחה בכרום</a>'
+    + '<button class="ghost" id="sam">להמשיך כאן, בדפדפן של סמסונג</button>' + contactLine())) return;
+  on('sam', 'click', function(){ lsSet(K.sam, 1); askCode(''); });
+}
 var SHARE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8 7l4-4 4 4" fill="none" stroke="#2f7bf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 10H7a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17 10h-2" fill="none" stroke="#2f7bf6" stroke-width="2" stroke-linecap="round"/></svg>';
 var ADD_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="#2b2540" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" stroke="#2b2540" stroke-width="2" stroke-linecap="round"/></svg>';
 function iosFirst(){

@@ -58,16 +58,68 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dots{display:flex;gap:4px;direction:ltr}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
 .dots i.on{background:var(--sun);box-shadow:0 0 0 1.5px var(--sun-ink) inset}
-.nav{display:flex;gap:4px;margin-inline-start:auto;align-items:center}
-.nav a{text-decoration:none;color:var(--ink);font-weight:500;padding:8px 10px;border-radius:10px}
+.nav{display:flex;gap:2px;margin-inline-start:14px;align-items:center}
+.nav a{text-decoration:none;color:var(--ink);font-weight:500;padding:8px 9px;border-radius:10px;white-space:nowrap}
 .nav a:hover{background:var(--grape-soft)}
-.menu-btn{display:none;margin-inline-start:auto;background:none;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:600 1rem var(--f-body);color:var(--ink)}
-@media (max-width:860px){
+.nav .nav-login{display:none}
+.top-act{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.top-login{text-decoration:none;color:var(--ink);font-weight:600;padding:8px 10px;border-radius:10px;white-space:nowrap}
+.top-login:hover{background:var(--grape-soft)}
+.btn.reg-cta{min-height:50px;padding:10px 30px;font-size:1.15rem;font-weight:800;white-space:nowrap}
+.menu-btn{display:none;background:none;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:600 1rem var(--f-body);color:var(--ink)}
+@media (max-width:1060px){
   .menu-btn{display:block}
-  .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--line);padding:8px max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px))}
+  .top-login{display:none}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--line);padding:8px max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px))}
   .nav.open{display:flex}
   .nav a{padding:12px 10px}
+  .nav .nav-login{display:block}
 }
+@media (max-width:420px){
+  .btn.reg-cta{min-height:44px;padding:8px 18px;font-size:1.05rem}
+  .brand{font-size:1.25rem}
+}
+@media (max-width:360px){
+  .top-in{gap:8px}
+  .top-act{gap:6px}
+  .brand{gap:6px}
+  .brand .logo-mark{width:32px;height:32px}
+  .brand .logo-word{font-size:1.2rem}
+  .btn.reg-cta{min-height:42px;padding:6px 12px;font-size:1rem}
+  .menu-btn{padding:6px 8px;font-size:.95rem}
+}
+
+/* short home page, inner pages */
+.promise{margin:0;font-size:1.02rem;color:var(--ink)}.promise b{color:var(--grape-ink)}
+.story-link{margin:14px 0 0;font-weight:700}.story-link a{text-decoration:none}
+.core-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:8px}
+.core{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.core .ic{font-size:1.7rem;display:block;margin-bottom:6px}.core h3{margin:0 0 6px;font-size:1.12rem}.core p{margin:0;color:var(--ink2,inherit)}
+@media (max-width:960px){.core-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.core-grid{grid-template-columns:1fr;gap:10px}.core{padding:14px 16px}}
+.more-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.more{display:flex;flex-direction:column;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px;text-decoration:none;color:var(--ink);min-width:0;transition:border-color .15s,transform .15s}
+.more:hover{border-color:var(--grape);transform:translateY(-2px)}
+.more .ic{font-size:1.5rem}.more b{font-size:1.05rem}.more span:last-child{color:var(--ink2,inherit);font-size:.93rem}
+@media (max-width:960px){.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.more{padding:12px}.more b{font-size:1rem}}
+.guarantee{display:flex;align-items:center;gap:10px;margin:0 auto 18px;max-width:640px;padding:12px 16px;border-radius:16px;background:#e9f8ee;border:2px solid #b9e6c8;color:#17502c;font-size:1.06rem}
+.guarantee span:first-child{font-size:1.5rem}
+p.refer{margin:16px 0 0}
+.faq-more{border:0;padding:0}.faq-more > summary{font-weight:700;color:var(--grape-ink)}.faq-more .faq{margin-top:8px}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
+.ask span{flex:1;min-width:160px}
+.btn.wa{background:#25d366;border-color:#128c4a;color:#073b1f;box-shadow:0 3px 0 #128c4a}
+.subpage{padding-block:16px 56px}.subpage section{scroll-margin-top:80px}
+.view-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.cancel-link{font-weight:800}
+.wa-float{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#25d366;color:#073b1f;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.wa-float span:first-child{font-size:1.3rem}
+@media (max-width:520px){.wa-float .wa-t{display:none}.wa-float{padding:12px}}
+@media (max-width:600px){.deal .phone{display:none}}
+
+.cx{margin:6px 0 26px;padding:18px;border-radius:20px;background:var(--card);border:2.5px solid var(--grape)}
+.cx h2{margin-top:0}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border-radius:14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 1.05rem var(--f-body);text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .08s}
@@ -75,7 +127,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .btn.primary{background:var(--grape);border-color:var(--grape-ink);color:#fff;box-shadow:0 3px 0 var(--grape-ink)}
 .btn.sm{min-height:40px;padding:6px 14px;font-size:.95rem}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
-.nav .btn{margin-inline-start:6px;min-height:42px;padding:6px 16px}
 
 /* hero */
 .hero{padding-block:clamp(32px,6vw,64px) clamp(40px,7vw,80px)}
@@ -130,7 +181,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .steps li{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:6px;counter-increment:st;min-width:0}
 .steps li::before{content:counter(st);font-family:var(--f-display);font-size:1.2rem;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--grape-soft);color:var(--grape-ink)}
 .steps b{font-size:1.08rem}
-.steps span{color:var(--muted);font-size:.97rem}
+.steps span{display:block;color:var(--muted);font-size:.97rem}
 @media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
 .levels{margin-top:34px;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:18px 18px 14px}
@@ -372,6 +423,14 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 .done-step{margin:4px 0 0}
 #reg-copy{min-height:150px;font-size:.92rem}
 .addon.off{opacity:.6}.addon.off input{cursor:not-allowed}
+/* phones: the short home page, tighter (after the base rules, so it wins) */
+@media (max-width:520px){
+  .steps{gap:8px}.steps li{flex-direction:row;align-items:flex-start;gap:12px;padding:12px 14px}
+  .steps li::before{flex:none;width:32px;height:32px;font-size:1.05rem}
+  .steps li b{display:block}
+  .hero-phones .p1{width:min(200px,52vw)}
+  .plan{padding:18px;gap:8px}
+}
 </style>
 
 </head>
@@ -394,19 +453,22 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#top" aria-label="בקצב שלי, לדף הראשי"><svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#lgMark"/></svg><span class="logo-word" aria-hidden="true">בקצב <b>שלי</b></span></a>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">תפריט</button>
     <nav class="nav" id="nav" aria-label="ניווט ראשי">
       <a href="#vision">החזון</a>
-      <a href="#adv">היתרונות</a>
       <a href="#subjects">המקצועות</a>
-      <a href="#heart">פינת הלב</a>
       <a href="#tests">מבחנים</a>
       <a href="#board">לוח התארגנות</a>
+      <a href="#heart">פינת הלב</a>
       <a href="#price">מחיר</a>
       <a href="#faq">שאלות</a>
-      <a href="#login">כניסה</a>
-      <a class="btn primary" href="#register">הרשמה</a>
+      <a href="#contact">צור קשר</a>
+      <a class="nav-login" href="#login">כניסה</a>
     </nav>
+    <div class="top-act">
+      <a class="top-login" href="#login">כניסה</a>
+      <a class="btn primary reg-cta" href="#register">הרשמה</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">תפריט</button>
+    </div>
   </div>
 </header>
 
@@ -421,12 +483,12 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
           <p class="ess-1">האפליקציה לומדת להכיר את הילד</p>
           <p class="ess-2"><b>ונבנתה במיוחד לילדים שקשה להם להתרכז</b>, ולכל ילד שלומד טוב יותר בצעדים קטנים, עם תנועה ובקצב שלו. היא שמה לב מתי קל ומתי קשה, ומתאימה את הקצב, את השלב ואת העזרה.</p>
         </div>
-        <p class="lead">קריאה, שפה, חשבון, הנדסה, אנגלית ומדעים, בפרקים קצרים של 8 שאלות. כל שאלה נקראת בקול, אחרי טעות מגיע רמז, וכל 10 דקות יש הפסקת תנועה.</p>
-        <p class="lead">ויש גם פינת לב לרגשות, ומבחן מותאם מההודעה של המורה, בחמישה מקצועות.</p>
+        <p class="lead">קריאה, שפה, חשבון ומבחנים לבית הספר, ועוד אנגלית ומדעים. פרקים קצרים, כל שאלה נקראת בקול, רמז לפני תשובה, והפסקת תנועה אחרי כ־10 דקות.</p>
         <div class="cta-row">
           <a class="btn primary" href="#register">להרשמה</a>
           <a class="btn" href="#try">לנסות שאלה עכשיו</a>
         </div>
+        <p class="promise"><b>14 יום להתנסות.</b> לא מתאים? כל הכסף חוזר.</p>
         <ul class="facts" aria-label="בקצרה">
           <li>לפי תוכנית הלימודים של משרד החינוך</li>
           <li>שני ילדים במנוי אחד</li>
@@ -442,6 +504,168 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
   </section>
 
   <section id="vision" class="vision">
+    <div class="wrap">
+      <div class="vision-head">
+        <p class="eyebrow">החזון</p>
+        <h2>כל אחד מבשיל ולומד בשלב שלו</h2>
+        <p>אנחנו רגילים להכניס ילדים לתבנית אחת, ומי שלא נכנס בה מרגיש שהוא "לא עומד בקצב". ב"בקצב שלי" זה הפוך: הלמידה מתאימה את עצמה לילד, ולא הילד ללמידה.</p>
+      </div>
+      <p class="story-link"><a href="#story">הסיפור שמאחורי "בקצב שלי" ←</a></p>
+    </div>
+  </section>
+
+  <section id="how" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>מה קורה בכל פרק</h2>
+        <p class="sub">פרק אחד לוקח בערך חמש דקות, ותמיד בנוי באותו סדר, כך שהילד יודע מה מחכה לו. אחרי כ־10 דקות של למידה, בערך שני פרקים, מגיעה הפסקת תנועה קצרה.</p>
+      </div>
+      <ol class="steps">
+        <li><div><b>בוחרים אריח</b><span>קריאה, שפה, חשבון, הנדסה, אנגלית או לוח הכפל.</span></div></li>
+        <li><div><b>8 שאלות קצרות</b><span>כל שאלה עם תמונה, וקול שמקריא אותה עם ניקוד.</span></div></li>
+        <li><div><b>טעות? קודם רמז</b><span>רמז ועוד ניסיון. רק אחר כך התשובה, עם הסבר.</span></div></li>
+        <li><div><b>שלב שמתאים לילד</b><span>שלוש תשובות נכונות ברצף, ועולים שלב. כשקשה, השלב יורד בשקט.</span></div></li>
+        <li><div><b>כוכבים ומטבעות</b><span>כוכבים על הפרק, מטבעות לחנות, ודמות שאפשר להלביש.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="core">
+    <div class="wrap">
+      <div class="sec-head"><h2>מה בפנים</h2><p class="sub">לפי תוכנית הלימודים של משרד החינוך, מגן חובה עד כיתה ד׳.</p></div>
+      <div class="core-grid">
+        <article class="core"><span class="ic" aria-hidden="true">🚀</span><h3>קריאה ושפה</h3><p>סולם קריאה, 37 סיפורים מדורגים, כתיבה וכתב יד, וכל נושאי השפה לפי הכיתה.</p></article>
+        <article class="core"><span class="ic" aria-hidden="true">➕</span><h3>חשבון והנדסה</h3><p>כל נושאי תוכנית הלימודים, בחמישה שלבים לכל נושא, ולוח הכפל מכיתה ב׳.</p></article>
+        <article class="core"><span class="ic" aria-hidden="true">📝</span><h3>מבחנים לבית הספר</h3><p>מדביקים את ההודעה של המורה, ומקבלים מבחן מותאם בחמישה מקצועות. <a href="#tests">איך זה עובד</a></p></article>
+        <article class="core"><span class="ic" aria-hidden="true">🎯</span><h3>בנוי לילדים שקשה להם להתרכז</h3><p>פרקים קצרים, כל שאלה נקראת בקול, רמז לפני תשובה, והפסקות תנועה. <a href="#adv">כל היתרונות</a></p></article>
+      </div>
+      <p class="sub also">ועוד: אנגלית ומדעים לפי כיתה, ובגן חובה יער של עולמות. <a href="#subjects">כל המקצועות לפי כיתה</a></p>
+    </div>
+  </section>
+
+  <section id="try" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>נסו שאלה עכשיו</h2>
+        <p class="sub">שלוש שאלות כמו באפליקציה. מותר לטעות: קודם מגיע רמז.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="בחירת שאלה">
+        <button class="tab" role="tab" id="dq-0" aria-selected="true" aria-controls="demo" type="button">גן חובה</button>
+        <button class="tab" role="tab" id="dq-1" aria-selected="false" aria-controls="demo" type="button">כיתה א׳</button>
+        <button class="tab" role="tab" id="dq-2" aria-selected="false" aria-controls="demo" type="button">כיתה ג׳</button>
+      </div>
+      <div class="demo" id="demo" role="tabpanel">
+        <div class="qcard">
+          <div class="qdots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="qhead"><button class="say" id="dq-say" type="button" aria-label="להקשיב לשאלה">🔊</button><h3 id="dq-q"></h3></div>
+          <div id="dq-vis"></div>
+          <div class="opts" id="dq-opts"></div>
+          <div id="dq-fb" aria-live="polite"></div>
+        </div>
+        <button class="btn sm demo-next" id="dq-next" type="button" hidden>לשאלה הבאה</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <div class="sec-head"><h2>מחיר למשפחה</h2><p class="launch">✨ מחיר השקה · אל תפספסו!</p><p class="sub">המנוי כולל שני ילדים. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה. תשלום בביט, ואפשר לבטל בכל עת.</p></div>
+      <p class="guarantee"><span aria-hidden="true">🤝</span><span><b>14 יום להתנסות.</b> לא מתאים? כל הכסף חוזר, בלי שאלות.</span></p>
+      <div class="plans">
+        <article class="plan">
+          <h3>חודשי</h3>
+          <p class="amt"><b>39</b> ₪ לחודש</p>
+          <p class="per">עד 2 ילדים</p>
+          <ul><li>בלי התחייבות</li><li>כל ילד נוסף: 5 ₪ לחודש</li><li>תשלום בביט בכל חודש, וביטול בכל עת</li></ul>
+          <a class="btn" href="#register" data-plan="m">לבחור חודשי</a>
+        </article>
+        <article class="plan best">
+          <span class="tag">משתלם</span>
+          <h3>שנתי</h3>
+          <p class="amt"><b>379</b> ₪ לשנה</p>
+          <p class="per">עד 2 ילדים. בערך שקל ליום, וחוסכים 89 ₪ בשנה</p>
+          <ul><li>תשלום אחד לכל השנה</li><li>כל ילד נוסף: 50 ₪ לשנה</li><li>מבטלים אחרי 14 יום? מקבלים החזר יחסי</li></ul>
+          <a class="btn primary" href="#register" data-plan="y">לבחור שנתי</a>
+        </article>
+      </div>
+      <div class="tbl-wrap"><table class="tbl kidtbl"><caption>כמה זה יוצא, לפי מספר הילדים</caption>
+        <thead><tr><th scope="col">ילדים</th><th scope="col">חודשי</th><th scope="col">שנתי</th></tr></thead>
+        <tbody><tr><th scope="row">1 או 2</th><td>39 ₪</td><td>379 ₪</td></tr><tr><th scope="row">3</th><td>44 ₪</td><td>429 ₪</td></tr><tr><th scope="row">4</th><td>49 ₪</td><td>479 ₪</td></tr></tbody></table></div>
+      <article class="deal" id="board-deal">
+        <span class="tag">למנוי השנתי</span>
+        <figure class="phone"><img src="img/board.webp" width="500" height="1082" loading="lazy" alt="לוח ההתארגנות: בוקר, צהריים וערב, ולכל ילד עמודה עם המשימות שלו, כמו לסדר את המיטה ולהתלבש"></figure>
+        <div>
+          <h3>לוח התארגנות בקצב שלי</h3>
+          <p class="slogan">לא צריך להזכיר כל שנייה. הילדים מתאמנים לקחת אחריות.</p>
+          <p>בבוקר, בצהריים ובערב, הילדים רואים מה עושים עכשיו, מסמנים לבד וצוברים כוכבים. אפליקציה נפרדת לכל המשפחה, עם קול שמקריא כל משימה.</p>
+          <p class="amt"><b>75</b> ₪, תשלום חד־פעמי, עם מנוי שנתי</p>
+          <ul><li>מוסיפים בסימון אחד בהרשמה למנוי השנתי</li><li>נשאר שלכם גם בלי מנוי</li><li>בלי מנוי: 150 ₪, תשלום חד־פעמי</li></ul>
+          <div class="cta-row"><a class="btn primary" href="#register" data-board="1">עם מנוי שנתי: 75 ₪</a> <a class="btn" href="#register" data-plan="b">רק הלוח: 150 ₪</a></div>
+        </div>
+      </article>
+      <p class="one-charge">💳 הכול בהעברה אחת בביט: המנוי, ילדים נוספים ולוח ההתארגנות.</p>
+      <p class="refer" id="refer">🎁 <b>חבר מביא חבר:</b> כשחברים נרשמים למנוי שנתי עם מספר הטלפון שלכם, מקבלים חודש מתנה על כל אחד, עד חודשיים.</p>
+      <p class="codes-note">🏷️ יש לכם קוד קופון להנחה? הוא חל על המנוי השנתי. מזינים אותו בשלב הראשון של ההרשמה.</p>
+    </div>
+  </section>
+
+  <section id="more" class="band">
+    <div class="wrap">
+      <div class="sec-head"><h2>עוד באפליקציה</h2><p class="sub">לכל נושא יש עמוד עם כל הפרטים.</p></div>
+      <div class="more-grid">
+        <a class="more" href="#subjects"><span class="ic" aria-hidden="true">📚</span><b>המקצועות לפי כיתה</b><span>מה לומדים בכל כיתה, וכמה שאלות יש</span></a>
+        <a class="more" href="#tests"><span class="ic" aria-hidden="true">📝</span><b>מבחנים לבית הספר</b><span>מההודעה של המורה, בחמישה מקצועות</span></a>
+        <a class="more" href="#heart"><span class="ic" aria-hidden="true">💛</span><b>פינת הלב</b><span>קלפי שיחה, נשימות וסיפורי גיבור</span></a>
+        <a class="more" href="#board"><span class="ic" aria-hidden="true">🗓️</span><b>לוח התארגנות</b><span>בוקר, צהריים וערב, בלי להזכיר כל שנייה</span></a>
+        <a class="more" href="#parents"><span class="ic" aria-hidden="true">👀</span><b>מה רואים ההורים</b><span>סיכום שבועי ותוכנית הלימודים</span></a>
+        <a class="more" href="#adv"><span class="ic" aria-hidden="true">✨</span><b>כל היתרונות</b><span>ולמה זה עובד לילדים שקשה להם להתרכז</span></a>
+        <a class="more" href="#videos"><span class="ic" aria-hidden="true">🎬</span><b>סרטונים ותמונות</b><span>ככה זה נראה באפליקציה</span></a>
+        <a class="more" href="#get"><span class="ic" aria-hidden="true">📲</span><b>איך מקבלים ומתקינים</b><span>בלי חנות אפליקציות, בכמה דקות</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2>שאלות נפוצות</h2></div>
+      <div class="faq">
+        <details><summary>לאיזה גיל זה מתאים?</summary><p>מגן ועד כיתה ד׳, בערך מגיל 4 עד 10. כל ילד מתחיל בשלב שמתאים לכיתה שלו, והשלב משתנה לפי איך שהוא עונה.</p></details>
+        <details><summary>הילד עוד לא קורא. זה מתאים?</summary><p>כן. כל שאלה נקראת בקול, עם ניקוד, ובגן חובה התשובות הן תמונות.</p></details>
+        <details><summary>זה מתאים לילד שקשה לו להתרכז?</summary><p>האפליקציה בנויה בפרקים קצרים, עם הפסקות תנועה, הקראה ועידוד, כדי שיהיה נוח ללמוד גם למי שקשה לו לשבת הרבה זמן. היא כלי לימודי, לא טיפול, ולא מחליפה אבחון או ליווי מקצועי.</p></details>
+        <details><summary>כמה זמן ביום?</summary><p>עשר עד עשרים דקות ביום עדיפות על שעה פעם בשבוע. אפשר להדליק "משימה יומית" שמציעה כל יום סיפור, פרק חשבון, ועוד צעד בלוח הכפל או במדעים.</p></details>
+        <details><summary>על אילו מכשירים זה עובד?</summary><p>טלפון, טאבלט ומחשב, עד 4 מכשירים לכל משפחה. מתקינים כאפליקציה עם אייקון על מסך הבית, וקוד ההפעלה מחבר את כל המכשירים. <a href="#install">איך מתקינים</a></p></details>
+        <details><summary>צריך אינטרנט?</summary><p>רק בהתקנה. אחרי ההתקנה האפליקציה שמורה בטלפון ועובדת גם בלי אינטרנט: השיעורים, השאלות, הסיפורים, המבחנים וההתקדמות. אינטרנט צריך רק להרשמה, לקבלת עדכונים, להעברה לטלפון נוסף, ולשליחת הודעה.</p></details>
+        <details><summary>איך מבטלים?</summary><p>בכל עת: בכפתור "ביטול עסקה" בתחתית האתר, או בהודעה בוואטסאפ או במייל. ב־14 הימים הראשונים מקבלים החזר מלא. אחר כך, במנוי חודשי פשוט לא מעבירים את התשלום של החודש הבא, ובמנוי שנתי מקבלים בביט החזר יחסי. כל הפרטים ב<a href="#cancel">מדיניות הביטול</a>.</p></details>
+        <details class="faq-more"><summary>עוד שאלות</summary>
+        <div class="faq">
+          <details><summary>איך מקבלים עדכונים? ההתקדמות נשמרת?</summary><p>העדכונים מגיעים לבד: כשהאפליקציה נפתחת עם אינטרנט (WiFi או סלולר), העדכון יורד ברקע, ובפתיחה הבאה הוא כבר שם. לא צריך לעשות כלום. כל מה שהילדים עשו נשמר: התקדמות, כוכבים, מטבעות והגדרות. אחרי עדכון, אזור ההורים מראה פעם אחת מה חדש.</p></details>
+          <details><summary>יש גם כתיבה, לא רק בחירה?</summary><p>כן. כותבים אותיות באצבע על המסך (כתב דפוס, ואחר כך כתב יד) או על דף רגיל, מקלידים תשובה במשפט מלא, ובכיתות ג׳–ד׳ כותבים טקסט קצר עם בדיקה עצמית. מה שהילד כותב או אומר לא נשמר בשום מקום.</p></details>
+          <details><summary>חסר נושא שהמורה מלמדת?</summary><p>שולחים לנו הודעה מתוך האפליקציה (באזור ההורים, או מהמבחן: "חסר נושא?"), והנושא מתווסף בעדכון הבא, לכל המשפחות.</p></details>
+          <details><summary>מה עם הפרטיות של הילדים?</summary><p>מבקשים רק שם פרטי (או כינוי) וכיתה. לא שואלים על בריאות, אין פרסומות, ולא מוכרים מידע לאף אחד. <a href="#privacy">מדיניות הפרטיות</a></p></details>
+          <details><summary>יש כמה ילדים בבית. צריך כמה מנויים?</summary><p>לא. מנוי אחד כולל שני ילדים, וכל אחד עם הדמות וההתקדמות שלו. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה, באותה העברה.</p></details>
+          <details><summary>מה זה לוח ההתארגנות, וכמה הוא עולה?</summary><p>אפליקציה נפרדת לבוקר, לצהריים ולערב: הילדים רואים את המשימות שלהם, מסמנים לבד וצוברים כוכבים. עם מנוי שנתי הוא עולה 75 ₪ במקום 150 ₪, תשלום חד־פעמי שמתווסף לתשלום של המנוי. אפשר לקנות אותו גם לבד, ב־150 ₪. בכל מקרה הוא נשאר שלכם. <a href="#board-deal">לפרטים</a></p></details>
+          <details><summary>יש לי קוד קופון. איפה מזינים?</summary><p>בשלב הראשון של ההרשמה, ב"יש לכם קוד קופון?". הקופון נותן הנחה בתשלום הראשון של המנוי, עד התאריך שכתוב בו. קופון אחד בכל הרשמה.</p></details>
+          <details><summary>כמה שאלות יש באפליקציה?</summary><p>בחשבון, בהנדסה ובשפה השאלות נוצרות מחדש בכל פעם, ויש יותר מ־200,000 שאלות שונות. במדעים יש מאות שאלות כתובות, ובאנגלית כ־230 מילים, 193 משפטים, 13 סיפורים קטנים ו־10 קומיקסים. <a href="#bank">הפירוט המלא</a></p></details>
+          <details><summary>איך מקבלים את האפליקציה? ואם הקישור נאבד?</summary><p>אחרי שהתשלום בביט מאושר נשלחים אליכם בוואטסאפ או במייל קישור לאפליקציה וקוד הפעלה. פותחים את הקישור בטלפון ולוחצים "התקנה". הקישור או הקוד נאבדו? כותבים לנו, ונשלח שוב. <a href="#get">כל השלבים</a></p></details>
+        </div></details>
+      </div>
+      <div class="ask"><b>יש שאלה לפני ההרשמה?</b><span>כתבו לנו, ונענה בהקדם.</span><a class="btn wa" data-wa="ask" href="#contact">💬 כתבו לנו בוואטסאפ</a></div>
+    </div>
+  </section>
+
+  <section class="final band">
+    <div class="wrap">
+      <h2>מתחילים ללמוד, בקצב שלכם</h2>
+      <p class="sub">14 יום להתנסות. לא מתאים? כל הכסף חוזר.</p>
+      <a class="btn primary" href="#register">להרשמה</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ inner pages: the details behind the short home page ============ -->
+<main data-view="about" class="page subpage" hidden>
+  <div class="wrap"><a class="back" href="#top">→ לדף הראשי</a></div>
+  <section id="about" class="vision">
     <div class="wrap">
       <div class="vision-head">
         <p class="eyebrow">החזון</p>
@@ -465,34 +689,11 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
       </article>
     </div>
   </section>
+  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+</main>
 
-  <section id="how" class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>מה קורה בכל פרק</h2>
-        <p class="sub">פרק אחד לוקח בערך חמש דקות. הוא תמיד בנוי באותו סדר, כך שהילד יודע מה מחכה לו.</p>
-      </div>
-      <ol class="steps">
-        <li><b>בוחרים אריח</b><span>קריאה, שפה, חשבון, הנדסה, אנגלית או לוח הכפל.</span></li>
-        <li><b>8 שאלות קצרות</b><span>כל שאלה עם תמונה, וקול שמקריא אותה עם ניקוד.</span></li>
-        <li><b>טעות? קודם רמז</b><span>רמז ועוד ניסיון. רק אחר כך התשובה, עם הסבר.</span></li>
-        <li><b>שלב שמתאים לילד</b><span>שלוש תשובות נכונות ברצף, ועולים שלב. כשקשה, השלב יורד בשקט.</span></li>
-        <li><b>כוכבים ומטבעות</b><span>כוכבים על הפרק, מטבעות לחנות, ודמות שאפשר להלביש.</span></li>
-      </ol>
-      <div class="levels">
-        <h3>בכל נושא יש 5 שלבים</h3>
-        <p class="note">כל כיתה מתחילה בשלב שמתאים לה. הכוכבים מראים לילד כמה כבר כבש.</p>
-        <div class="lv-line" role="list">
-          <div class="lv s1" role="listitem"><i></i><b>שלב 1</b><span aria-label="כוכב אחד">★</span></div>
-          <div class="lv s1" role="listitem"><i></i><b>שלב 2</b><span aria-label="כוכב אחד">★</span></div>
-          <div class="lv s2" role="listitem"><i></i><b>שלב 3</b><span aria-label="שני כוכבים">★★</span></div>
-          <div class="lv s2" role="listitem"><i></i><b>שלב 4</b><span aria-label="שני כוכבים">★★</span></div>
-          <div class="lv s3" role="listitem"><i></i><b>שלב 5</b><span aria-label="שלושה כוכבים">★★★</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<main data-view="adv" class="page subpage" hidden>
+  <div class="wrap"><a class="back" href="#top">→ לדף הראשי</a></div>
   <section id="adv">
     <div class="wrap">
       <div class="sec-head">
@@ -511,27 +712,6 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
         <article class="adv"><span class="ic" aria-hidden="true">🚫</span><h3>בלי פרסומות</h3><p>שום דבר לא קופץ באמצע. מבקשים רק שם פרטי וכיתה.</p></article>
         <article class="adv"><span class="ic" aria-hidden="true">👧👦</span><h3>שני ילדים במנוי אחד</h3><p>כל ילד עם הדמות, השלבים וההתקדמות שלו.</p></article>
       </div>
-    </div>
-  </section>
-
-  <section id="subjects">
-    <div class="wrap">
-      <div class="sec-head"><h2>המקצועות</h2><p class="sub">כל מקצוע הוא אריח בדף הבית של הילד. ההורים בוחרים מה הילד רואה.</p></div>
-      <div class="subj">
-        <article><span class="ic" aria-hidden="true">🚀</span><h3>קריאה</h3><p>רקטת הסיפורים: סיפורים לפי רמה, הקראה, הבנת הנקרא והעתקה מהלוח.</p></article>
-        <article><span class="ic" aria-hidden="true">📖</span><h3>שפה</h3><p>צלילים וניקוד, חרוזים, פיסוק, שורש, זמנים ועוד, לפי הכיתה.</p></article>
-        <article><span class="ic" aria-hidden="true">➕</span><h3>חשבון</h3><p>כל נושאי תוכנית הלימודים מגן חובה עד כיתה ד׳, בחמישה שלבים.</p></article>
-        <article><span class="ic" aria-hidden="true">📐</span><h3>הנדסה</h3><p>קווים, מצולעים, זוויות ומשולשים, שטח, היקף, נפח וגופים.</p></article>
-        <article><span class="ic" aria-hidden="true">✖️</span><h3>לוח הכפל</h3><p>משפחות, קפיצות ו"אתגר דקה", מכיתה ב׳.</p></article>
-        <article><span class="ic" aria-hidden="true">🗺️</span><h3>אנגלית</h3><p>מסע באיים לפי כיתה. בא׳–ב׳ בעל פה, ומכיתה ג׳: האותיות לפי הסדר, קריאה, כתיבה, הגייה ומשפטים.</p></article>
-        <article><span class="ic" aria-hidden="true">🔬</span><h3>מדעים</h3><p>לכל כיתה, מא׳ עד ד׳: חושים ועונות השנה, חומרים, צמחים, חשמל, מים ואוויר, גוף האדם ועוד. סרטון הסבר, תרגול ומבחן דמה.</p></article>
-        <article><span class="ic" aria-hidden="true">💛</span><h3>פינת הלב</h3><p>רגשות, שיחה והרגעה. <a href="#heart">מה יש בה</a></p></article>
-        <article><span class="ic" aria-hidden="true">📝</span><h3>מבחנים</h3><p>מבחן מותאם מההודעה של המורה, ומבחן לפי נושאים בחמישה מקצועות. <a href="#tests">איך זה עובד</a></p></article>
-        <article><span class="ic" aria-hidden="true">🚦</span><h3>זהירות</h3><p>בדרכים, בבית ובמים, ומספרי חירום.</p></article>
-        <article><span class="ic" aria-hidden="true">💰</span><h3>הכסף שלי</h3><p>חיסכון ותקציב, ולמה כסף הוא אמצעי ולא מטרה.</p></article>
-        <article><span class="ic" aria-hidden="true">🧩</span><h3>משעמם לי</h3><p>משימות של 10 דקות מחוץ למסך, ופרק להורים.</p></article>
-      </div>
-      <p class="sub also">ובגן חובה: היער, עם עולמות של עברית, מספרים, צורות, אנגלית ורגשות, ואימון לקראת כיתה א׳.</p>
     </div>
   </section>
 
@@ -555,67 +735,29 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
       <p class="disclaim">האפליקציה היא כלי לימודי. היא לא טיפול, ולא מחליפה אבחון או ליווי מקצועי.</p>
     </div>
   </section>
+  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+</main>
 
-  <section id="heart" class="band">
-    <div class="wrap heart-in">
-      <div>
-        <div class="sec-head">
-          <p class="eyebrow">פינת הלב</p>
-          <h2>גם הרגש לומד</h2>
-          <p class="sub">ילד שמרגיש "אני לא מצליח" מפסיק לנסות. לכן הלמידה עצמה בנויה להצלחה: עידוד אחרי כל תשובה, רמז במקום ביקורת, ושלב שיורד בשקט כשקשה. ולצד הלמידה יש פינה שכולה רגש.</p>
-        </div>
-        <div class="heart-list">
-          <article><h3>איך אני מרגיש עכשיו?</h3><p>שמח, רגוע, עייף, עצוב או כועס. בוחרים פרצוף, ומקבלים מה שעוזר ברגע הזה.</p></article>
-          <article><h3>קלפי שיחה</h3><p>שאלות קטנות שפותחות שיחה גדולה בין הורה לילד.</p><div class="cards-q"><span>מה משמח אותי?</span><span>מה קשה לי?</span><span>מה מפחיד אותי?</span><span>על מה אני גאה בעצמי?</span><span>מה עוזר לי להירגע?</span></div></article>
-          <article><h3>המשפט שלי</h3><p>משפט כוח שהילד בוחר, אומר בקול ושומע, כמו "אני יכול לנסות שוב". יש משפטים לרגעי כעס, עצב ופחד, ולפני מבחן.</p></article>
-          <article><h3>אני הגיבור</h3><p>סיפור קצר שבו הילד הוא הגיבור: הוא מתמודד, מישהו קרוב עוזר לו, והוא מנצח.</p></article>
-          <article><h3>נשימת בלון</h3><p>דקה אחת של נשימה רגועה, בקצב של בלון שמתנפח.</p></article>
-          <article><h3>"איך היה היום?"</h3><p>בסוף כל עבודה הילד מסמן איך היה לו, וההורים רואים את זה בסיכום.</p></article>
-        </div>
-        <p class="private"><span><b>מה שהילד משתף, נשאר אצלו.</b> התשובות בפינת הלב נשמרות רק במכשיר. ההורים רואים רק את מה שהילד בחר לשתף, ותשובות שחשוב שהורה יידע עליהן.</span></p>
-        <p class="sub also">בגן חובה: עולם הרגשות ביער, עם פרצופים, נשימות ומילים טובות.</p>
+<main data-view="subjects" class="page subpage" hidden>
+  <div class="wrap"><a class="back" href="#top">→ לדף הראשי</a></div>
+  <section id="subjects">
+    <div class="wrap">
+      <div class="sec-head"><h2>המקצועות</h2><p class="sub">כל מקצוע הוא אריח בדף הבית של הילד. ההורים בוחרים מה הילד רואה.</p></div>
+      <div class="subj">
+        <article><span class="ic" aria-hidden="true">🚀</span><h3>קריאה</h3><p>רקטת הסיפורים: סיפורים לפי רמה, הקראה, הבנת הנקרא והעתקה מהלוח.</p></article>
+        <article><span class="ic" aria-hidden="true">📖</span><h3>שפה</h3><p>צלילים וניקוד, חרוזים, פיסוק, שורש, זמנים ועוד, לפי הכיתה.</p></article>
+        <article><span class="ic" aria-hidden="true">➕</span><h3>חשבון</h3><p>כל נושאי תוכנית הלימודים מגן חובה עד כיתה ד׳, בחמישה שלבים.</p></article>
+        <article><span class="ic" aria-hidden="true">📐</span><h3>הנדסה</h3><p>קווים, מצולעים, זוויות ומשולשים, שטח, היקף, נפח וגופים.</p></article>
+        <article><span class="ic" aria-hidden="true">✖️</span><h3>לוח הכפל</h3><p>משפחות, קפיצות ו"אתגר דקה", מכיתה ב׳.</p></article>
+        <article><span class="ic" aria-hidden="true">🗺️</span><h3>אנגלית</h3><p>מסע באיים לפי כיתה. בא׳–ב׳ בעל פה, ומכיתה ג׳: האותיות לפי הסדר, קריאה, כתיבה, הגייה ומשפטים.</p></article>
+        <article><span class="ic" aria-hidden="true">🔬</span><h3>מדעים</h3><p>לכל כיתה, מא׳ עד ד׳: חושים ועונות השנה, חומרים, צמחים, חשמל, מים ואוויר, גוף האדם ועוד. סרטון הסבר, תרגול ומבחן דמה.</p></article>
+        <article><span class="ic" aria-hidden="true">💛</span><h3>פינת הלב</h3><p>רגשות, שיחה והרגעה. <a href="#heart">מה יש בה</a></p></article>
+        <article><span class="ic" aria-hidden="true">📝</span><h3>מבחנים</h3><p>מבחן מותאם מההודעה של המורה, ומבחן לפי נושאים בחמישה מקצועות. <a href="#tests">איך זה עובד</a></p></article>
+        <article><span class="ic" aria-hidden="true">🚦</span><h3>זהירות</h3><p>בדרכים, בבית ובמים, ומספרי חירום.</p></article>
+        <article><span class="ic" aria-hidden="true">💰</span><h3>הכסף שלי</h3><p>חיסכון ותקציב, ולמה כסף הוא אמצעי ולא מטרה.</p></article>
+        <article><span class="ic" aria-hidden="true">🧩</span><h3>משעמם לי</h3><p>משימות של 10 דקות מחוץ למסך, ופרק להורים.</p></article>
       </div>
-      <figure class="phone"><img src="img/heart.webp" width="500" height="1082" loading="lazy" alt="פינת הלב: איך אתה מרגיש עכשיו, עם חמישה פרצופים, וכפתורים לקלפי שיחה, המשפט שלי, אני הגיבור ונשימת בלון"></figure>
-    </div>
-  </section>
-
-  <section id="tests">
-    <div class="wrap two">
-      <div>
-        <div class="sec-head">
-          <p class="eyebrow">מבחנים, מכיתה ג׳ ומעלה (וגם קודם)</p>
-          <h2>מבחן בבית הספר? בונים מבחן מותאם</h2>
-          <p class="sub">בחמישה מקצועות: שפה, חשבון, הנדסה, אנגלית ומדעים. הילד מתאמן בדיוק על הנושאים שיהיו במבחן.</p>
-        </div>
-        <ol class="flow">
-          <li><div><b>מדביקים את ההודעה של המורה</b><span>או כותבים את נושאי הבחינה. למשל: "ביום שלישי מבחן בחשבון: כפל, חילוק והיקף".</span></div></li>
-          <li><div><b>האפליקציה מוצאת את הנושאים</b><span>ובונה מבחן מהשאלות שכבר יש בה, ברמה של הכיתה ושל השלב שהילד הגיע אליו, מהקל אל הקשה. אין צורך לבחור רמה. בלי שרת, וגם בלי אינטרנט.</span></div></li>
-          <li><div><b>מתאמנים עד יום המבחן</b><span>המבחן מופיע בדף הבית עם ספירה לאחור. כשטועים מקבלים רמז וניסיון נוסף, ובסוף רואים את הטעויות ואת ההסברים, ואיזה נושא כדאי לחזק.</span></div></li>
-        </ol>
-        <div class="tags" aria-label="המקצועות"><span>שפה</span><span>חשבון</span><span>הנדסה</span><span>אנגלית</span><span>מדעים</span></div>
-        <p class="sub also">אפשר גם לבחור נושאים ידנית: בכל מקצוע יש "מבחן לפי נושאים". גם שם הרמה נקבעת לבד.</p>
-        <div class="lost"><b>חסר נושא?</b><span>שולחים לנו הודעה מתוך האפליקציה, והנושא מתווסף בעדכון הבא. העדכון מגיע לכולם לבד.</span></div>
-      </div>
-      <figure class="phone"><img src="img/tests.webp" width="500" height="1082" loading="lazy" alt="אזור ההורים, לשונית מבחנים: הדביקו את ההודעה של המורה, והאפליקציה מצאה שישה נושאים בחשבון, בהנדסה ובמדעים"></figure>
-    </div>
-  </section>
-
-  <section id="board" class="band">
-    <div class="wrap two">
-      <div>
-        <div class="sec-head">
-          <p class="eyebrow">לוח התארגנות בקצב שלי</p>
-          <h2>בוקר, צהריים וערב, בלי להזכיר כל שנייה</h2>
-          <p class="sub">המטרה: שהילדים יתאמנו לקחת אחריות על המשימות שלהם, במקום שתזכירו להם כל שנייה. זה לוח המשימות של הבית, באפליקציה נפרדת לכל המשפחה. לכל ילד יש עמודה עם המשימות שלו: לסדר את המיטה, להתלבש, לצחצח שיניים. הילד רואה מה עושים עכשיו, שומע כל משימה בקול, מסמן לבד וצובר כוכבים.</p>
-        </div>
-        <ol class="flow">
-          <li><div><b>בונים את הלוח פעם אחת</b><span>בוחרים מתוך משימות מוכנות, או מוסיפים משימה משלכם, לכל ילד בנפרד.</span></div></li>
-          <li><div><b>הלוח יודע מה השעה</b><span>בבוקר מופיעות המשימות של הבוקר, בצהריים של הצהריים, ובערב של הערב. לכל משימה יש ציור וקול, גם לילד שעוד לא קורא.</span></div></li>
-          <li><div><b>וי, כוכב ופרס</b><span>כל משימה שהילד מסמן נותנת כוכב. כשמגיעים למספר הכוכבים שקבעתם, מקבלים את הפרס, כמו מדבקה או גלידה.</span></div></li>
-        </ol>
-        <p class="sub also"><b>כמה זה עולה?</b> עם המנוי השנתי: 75 ₪, תשלום חד־פעמי. בלי מנוי: 150 ₪. הלוח נשאר שלכם. <a href="#board-deal">לפרטים ולהרשמה</a></p>
-      </div>
-      <figure class="phone"><img src="img/board.webp" width="500" height="1082" loading="lazy" alt="לוח ההתארגנות: בוקר, צהריים וערב, ולכל ילד עמודה עם המשימות שלו, כמו לסדר את המיטה ולהתלבש, עם וי על מה שכבר עשה"></figure>
+      <p class="sub also">ובגן חובה: היער, עם עולמות של עברית, מספרים, צורות, אנגלית ורגשות, ואימון לקראת כיתה א׳.</p>
     </div>
   </section>
 
@@ -655,7 +797,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
           <div class="age-card"><h3>קריאה ושפה</h3><ul><li>קריאה שוטפת והבנת הנקרא</li><li><b>כתב יד:</b> כל האותיות, באצבע על המסך או על דף</li><li>כתיב נכון: אותיות שנשמעות דומה</li><li>משפחות מילים ושורש</li><li>עבר, הווה ועתיד</li><li>מילות קישור, נרדפות והפכים</li></ul></div>
           <div class="age-card"><h3>חשבון והנדסה</h3><ul><li>מספרים עד 1,000</li><li>זוגי ואי־זוגי</li><li>חיבור וחיסור עד 100, גם במאונך</li><li>כפל, חילוק ולוח הכפל</li><li>אומדן ושעון</li><li>משולשים, גופים ומבנים מקוביות</li></ul></div>
           <div class="age-card"><h3>מדעים</h3><ul><li>חומרים ותכונותיהם</li><li>מצבי צבירה</li><li>בעלי חיים</li><li>השיניים שלנו</li></ul></div>
-          <div class="age-card"><h3>אנגלית</h3><ul><li>6 איים חדשים: מזג אוויר, פירות וירקות, חווה, ים, תחבורה וצורות</li><li>משפטים קצרים בהקשבה: It is sunny, I like grapes</li><li>עדיין בעל פה, ובסך הכול כ־114 מילים</li></ul></div>
+          <div class="age-card"><h3>אנגלית</h3><ul><li>7 איים חדשים: מזג אוויר, פירות וירקות, חווה, ים, תחבורה, צורות וימות השבוע</li><li>משפטים קצרים בהקשבה: It is sunny, I like grapes</li><li>עדיין בעל פה, ובסך הכול כ־120 מילים</li></ul></div>
         </div>
         <figure class="phone"><img src="img/q-pairs.webp" width="500" height="1082" loading="lazy" alt="שאלה: המספר 20, זוגי או אי־זוגי, עם שני כפתורים גדולים"></figure>
       </div>
@@ -690,7 +832,18 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
         <article class="bank"><span class="ic" aria-hidden="true">➕📐</span><h3>חשבון והנדסה</h3><p class="big">150,000+</p><p>שאלות שונות. השאלות נוצרות מחדש בכל פעם, בתוך 5 שלבים לכל נושא, ולכן אין שני פרקים זהים.</p></article>
         <article class="bank"><span class="ic" aria-hidden="true">📖</span><h3>שפה וקריאה</h3><p class="big">69,000+</p><p>שאלות שונות, ועוד 37 סיפורי קריאה מדורגים עם 152 שאלות הבנה.</p></article>
         <article class="bank"><span class="ic" aria-hidden="true">🔬</span><h3>מדעים</h3><p class="big" id="bank-sci">673</p><p id="bank-sci-t">שאלות כתובות, ועוד 162 גרסאות מתחלפות, ב־16 נושאים ו־48 שיעורים: בערך 14 שאלות לכל שיעור.</p></article>
-        <article class="bank"><span class="ic" aria-hidden="true">🗺️</span><h3>אנגלית</h3><p class="big">217</p><p>מילים, 26 אותיות, 168 משפטים ו־19 שירים, ב־28 איים.</p></article>
+        <article class="bank"><span class="ic" aria-hidden="true">🗺️</span><h3>אנגלית</h3><p class="big">230</p><p>מילים, 26 אותיות, 193 משפטים, 20 שירים, 13 סיפורים קטנים ו־10 קומיקסים, ב־31 איים.</p></article>
+      </div>
+      <div class="levels">
+        <h3>בכל נושא יש 5 שלבים</h3>
+        <p class="note">כל כיתה מתחילה בשלב שמתאים לה. הכוכבים מראים לילד כמה כבר כבש.</p>
+        <div class="lv-line" role="list">
+          <div class="lv s1" role="listitem"><i></i><b>שלב 1</b><span aria-label="כוכב אחד">★</span></div>
+          <div class="lv s1" role="listitem"><i></i><b>שלב 2</b><span aria-label="כוכב אחד">★</span></div>
+          <div class="lv s2" role="listitem"><i></i><b>שלב 3</b><span aria-label="שני כוכבים">★★</span></div>
+          <div class="lv s2" role="listitem"><i></i><b>שלב 4</b><span aria-label="שני כוכבים">★★</span></div>
+          <div class="lv s3" role="listitem"><i></i><b>שלב 5</b><span aria-label="שלושה כוכבים">★★★</span></div>
+        </div>
       </div>
       <div class="how-lv">
         <div>
@@ -698,7 +851,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
           <ol>
             <li><b>מתחילים לפי הכיתה.</b> כל נושא מתחיל בשלב שמתאים לכיתה שנבחרה בהרשמה.</li>
             <li><b>מבחן התחלה של 10 שאלות בחשבון.</b> הוא קובע לכל נושא מאיפה להתחיל, ופער שנמצא מתורגל ראשון.</li>
-            <li><b>5 שלבים בכל נושא.</b> שלוש תשובות נכונות ברצף, בניסיון ראשון, מעלות שלב. טעות גם אחרי רמז מורידה שלב אחד, בשקט.</li>
+            <li><b>5 שלבים בכל נושא.</b> שלוש תשובות נכונות ברצף, בניסיון ראשון, מעלות שלב. שתי טעויות קרובות, גם אחרי הרמז, מורידות שלב אחד, בשקט.</li>
             <li><b>המשימה היומית בוחרת לבד:</b> סיפור, נושא בחשבון שעוד לא נשלט, ומדעים או לוח הכפל.</li>
             <li><b>במדעים:</b> קודם שאלות שהילד עוד לא ראה ושאלות שטעה בהן, ואחרי השיעורים מבחן דמה וחזרה על מה שהיה קשה.</li>
           </ol>
@@ -711,31 +864,109 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
       </div>
     </div>
   </section>
+  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+</main>
 
-  <section id="try" class="band">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>נסו שאלה עכשיו</h2>
-        <p class="sub">שלוש שאלות כמו באפליקציה. מותר לטעות: קודם מגיע רמז.</p>
-      </div>
-      <div class="tabs" role="tablist" aria-label="בחירת שאלה">
-        <button class="tab" role="tab" id="dq-0" aria-selected="true" aria-controls="demo" type="button">גן חובה</button>
-        <button class="tab" role="tab" id="dq-1" aria-selected="false" aria-controls="demo" type="button">כיתה א׳</button>
-        <button class="tab" role="tab" id="dq-2" aria-selected="false" aria-controls="demo" type="button">כיתה ג׳</button>
-      </div>
-      <div class="demo" id="demo" role="tabpanel">
-        <div class="qcard">
-          <div class="qdots" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-          <div class="qhead"><button class="say" id="dq-say" type="button" aria-label="להקשיב לשאלה">🔊</button><h3 id="dq-q"></h3></div>
-          <div id="dq-vis"></div>
-          <div class="opts" id="dq-opts"></div>
-          <div id="dq-fb" aria-live="polite"></div>
+<main data-view="heart" class="page subpage" hidden>
+  <div class="wrap"><a class="back" href="#top">→ לדף הראשי</a></div>
+  <section id="heart" class="band">
+    <div class="wrap heart-in">
+      <div>
+        <div class="sec-head">
+          <p class="eyebrow">פינת הלב</p>
+          <h2>גם הרגש לומד</h2>
+          <p class="sub">ילד שמרגיש "אני לא מצליח" מפסיק לנסות. לכן הלמידה עצמה בנויה להצלחה: עידוד אחרי כל תשובה, רמז במקום ביקורת, ושלב שיורד בשקט כשקשה. ולצד הלמידה יש פינה שכולה רגש.</p>
         </div>
-        <button class="btn sm demo-next" id="dq-next" type="button" hidden>לשאלה הבאה</button>
+        <div class="heart-list">
+          <article><h3>איך אני מרגיש עכשיו?</h3><p>שמח, רגוע, עייף, עצוב או כועס. בוחרים פרצוף, ומקבלים מה שעוזר ברגע הזה.</p></article>
+          <article><h3>קלפי שיחה</h3><p>שאלות קטנות שפותחות שיחה גדולה בין הורה לילד.</p><div class="cards-q"><span>מה משמח אותי?</span><span>מה קשה לי?</span><span>מה מפחיד אותי?</span><span>על מה אני גאה בעצמי?</span><span>מה עוזר לי להירגע?</span></div></article>
+          <article><h3>המשפט שלי</h3><p>משפט כוח שהילד בוחר, אומר בקול ושומע, כמו "אני יכול לנסות שוב". יש משפטים לרגעי כעס, עצב ופחד, ולפני מבחן.</p></article>
+          <article><h3>אני הגיבור</h3><p>סיפור קצר שבו הילד הוא הגיבור: הוא מתמודד, מישהו קרוב עוזר לו, והוא מנצח.</p></article>
+          <article><h3>נשימת בלון</h3><p>דקה אחת של נשימה רגועה, בקצב של בלון שמתנפח.</p></article>
+          <article><h3>"איך היה היום?"</h3><p>בסוף כל עבודה הילד מסמן איך היה לו, וההורים רואים את זה בסיכום.</p></article>
+        </div>
+        <p class="private"><span><b>מה שהילד משתף, נשאר אצלו.</b> התשובות בפינת הלב נשמרות רק במכשיר הזה, ולא נשלחות אלינו או לשום מקום אחר. באזור ההורים, באותו מכשיר, רואים את הקלפים שהילד בחר לשתף. חוץ מזה מופיעה שם רק תשובה שמעידה על קושי, כמו פחד או פגיעה, כדי שתוכלו לעזור.</span></p>
+        <p class="sub also">בגן חובה: עולם הרגשות ביער, עם פרצופים, נשימות ומילים טובות.</p>
       </div>
+      <figure class="phone"><img src="img/heart.webp" width="500" height="1082" loading="lazy" alt="פינת הלב: איך אתה מרגיש עכשיו, עם חמישה פרצופים, וכפתורים לקלפי שיחה, המשפט שלי, אני הגיבור ונשימת בלון"></figure>
     </div>
   </section>
+  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+</main>
 
+<main data-view="tests" class="page subpage" hidden>
+  <div class="wrap"><a class="back" href="#top">→ לדף הראשי</a></div>
+  <section id="tests">
+    <div class="wrap two">
+      <div>
+        <div class="sec-head">
+          <p class="eyebrow">מבחנים לכיתות א׳–ד׳</p>
+          <h2>מבחן בבית הספר? בונים מבחן מותאם</h2>
+          <p class="sub">בחמישה מקצועות: שפה, חשבון, הנדסה, אנגלית ומדעים. הילד מתאמן בדיוק על הנושאים שיהיו במבחן.</p>
+        </div>
+        <ol class="flow">
+          <li><div><b>מדביקים את ההודעה של המורה</b><span>או כותבים את נושאי הבחינה. למשל: "ביום שלישי מבחן בחשבון: כפל, חילוק והיקף".</span></div></li>
+          <li><div><b>האפליקציה מוצאת את הנושאים</b><span>ובונה מבחן מהשאלות שכבר יש בה, ברמה של הכיתה ושל השלב שהילד הגיע אליו, מהקל אל הקשה. אין צורך לבחור רמה. בלי שרת, וגם בלי אינטרנט.</span></div></li>
+          <li><div><b>מתאמנים עד יום המבחן</b><span>המבחן מופיע בדף הבית עם ספירה לאחור. כשטועים מקבלים רמז וניסיון נוסף, ובסוף רואים את הטעויות ואת ההסברים, ואיזה נושא כדאי לחזק.</span></div></li>
+        </ol>
+        <div class="tags" aria-label="המקצועות"><span>שפה</span><span>חשבון</span><span>הנדסה</span><span>אנגלית</span><span>מדעים</span></div>
+        <p class="sub also">אפשר גם לבחור נושאים ידנית: בכל מקצוע יש "מבחן לפי נושאים". גם שם הרמה נקבעת לבד.</p>
+        <div class="lost"><b>חסר נושא?</b><span>שולחים לנו הודעה מתוך האפליקציה, והנושא מתווסף בעדכון הבא. העדכון מגיע לכולם לבד.</span></div>
+      </div>
+      <figure class="phone"><img src="img/tests.webp" width="500" height="1082" loading="lazy" alt="אזור ההורים, לשונית מבחנים: הדביקו את ההודעה של המורה, והאפליקציה מצאה שישה נושאים בחשבון, בהנדסה ובמדעים"></figure>
+    </div>
+  </section>
+  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+</main>
+
+<main data-view="board" class="page subpage" hidden>
+  <div class="wrap"><a class="back" href="#top">→ לדף הראשי</a></div>
+  <section id="board" class="band">
+    <div class="wrap two">
+      <div>
+        <div class="sec-head">
+          <p class="eyebrow">לוח התארגנות בקצב שלי</p>
+          <h2>בוקר, צהריים וערב, בלי להזכיר כל שנייה</h2>
+          <p class="sub">המטרה: שהילדים יתאמנו לקחת אחריות על המשימות שלהם, במקום שתזכירו להם כל שנייה. זה לוח המשימות של הבית, באפליקציה נפרדת לכל המשפחה. לכל ילד יש עמודה עם המשימות שלו: לסדר את המיטה, להתלבש, לצחצח שיניים. הילד רואה מה עושים עכשיו, שומע כל משימה בקול, מסמן לבד וצובר כוכבים.</p>
+        </div>
+        <ol class="flow">
+          <li><div><b>בונים את הלוח פעם אחת</b><span>בוחרים מתוך משימות מוכנות, או מוסיפים משימה משלכם, לכל ילד בנפרד.</span></div></li>
+          <li><div><b>הלוח יודע מה השעה</b><span>בבוקר מופיעות המשימות של הבוקר, בצהריים של הצהריים, ובערב של הערב. לכל משימה יש ציור וקול, גם לילד שעוד לא קורא.</span></div></li>
+          <li><div><b>וי, כוכב ופרס</b><span>כל משימה שהילד מסמן נותנת כוכב. כשמגיעים למספר הכוכבים שקבעתם, מקבלים את הפרס, כמו מדבקה או גלידה.</span></div></li>
+        </ol>
+        <p class="sub also"><b>כמה זה עולה?</b> עם המנוי השנתי: 75 ₪, תשלום חד־פעמי. בלי מנוי: 150 ₪. הלוח נשאר שלכם. <a href="#board-deal">לפרטים ולהרשמה</a></p>
+      </div>
+      <figure class="phone"><img src="img/board.webp" width="500" height="1082" loading="lazy" alt="לוח ההתארגנות: בוקר, צהריים וערב, ולכל ילד עמודה עם המשימות שלו, כמו לסדר את המיטה ולהתלבש, עם וי על מה שכבר עשה"></figure>
+    </div>
+  </section>
+  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+</main>
+
+<main data-view="parents" class="page subpage" hidden>
+  <div class="wrap"><a class="back" href="#top">→ לדף הראשי</a></div>
+  <section id="parents">
+    <div class="wrap two">
+      <div>
+        <div class="sec-head"><h2>מה רואים ההורים</h2><p class="sub">אזור הורים נפרד, עם כל מה שצריך כדי לדעת איפה הילד עומד, ובלי לשבת לידו כל הזמן.</p></div>
+        <ul class="checks">
+          <li><div><b>סיכום שבועי</b><span>נושאים ושלבים, דקות ביום, ו"איך היה היום" בעיני הילד.</span></div></li>
+          <li><div><b>תוכנית הלימודים</b><span>כל דרישה של המשרד לכיתה של הילד, איפה היא באפליקציה, ואיפה הילד עומד בה.</span></div></li>
+          <li><div><b>מה הילד רואה</b><span>מדליקים ומכבים נושאים, בוחרים משימה יומית וזמן להפסקות.</span></div></li>
+          <li><div><b>טיפים להורים</b><span>איך מתחילים ללמוד בלי ויכוח, ומשפטים שעוזרים לפתוח, במיוחד כשקשה להתרכז.</span></div></li>
+          <li><div><b>משוב ישיר ליוצרת</b><span>רעיון, בקשה או תקלה: ההודעה מגיעה ישירות ליוצרת האפליקציה, ואפשר לצרף סיכום שימוש בלי שם.</span></div></li>
+          <li><div><b>הגייה</b><span>מילה או שם נשמעים לא נכון? כותבים איך להגיד, והקול מתקן בכל מקום.</span></div></li>
+          <li><div><b>כל הילדים, כל המכשירים</b><span>שני ילדים במנוי, וכל ילד נוסף בתוספת קטנה, כל אחד עם הדמות וההתקדמות שלו. קוד ההפעלה מעביר הכול לטלפון או לטאבלט נוסף.</span></div></li>
+          <li><div><b>לוח התארגנות בקצב שלי</b><span>אפליקציה נפרדת לבוקר, לצהריים ולערב: עם מנוי שנתי 75 ₪ במקום 150 ₪, תשלום חד־פעמי. <a href="#board-deal">לפרטים</a></span></div></li>
+        </ul>
+      </div>
+      <figure class="phone"><img src="img/parents.webp" width="500" height="1082" loading="lazy" alt="אזור ההורים: סיכום של הילד עם נקודות, ימי פעילות ודקות"></figure>
+    </div>
+  </section>
+  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+</main>
+
+<main data-view="videos" class="page subpage" hidden>
+  <div class="wrap"><a class="back" href="#top">→ לדף הראשי</a></div>
   <section id="videos">
     <div class="wrap"><div class="sec-head"><h2>סרטונים קצרים</h2><p class="sub">כמה שניות מתוך האפליקציה, בלי קול. הנקודה הסגולה היא האצבע.</p></div>
       <div class="vids">
@@ -766,116 +997,26 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
       <figure><div class="phone"><img src="img/curriculum.webp" width="500" height="1082" loading="lazy" alt="תוכנית הלימודים לפי כיתה"></div><figcaption>תוכנית הלימודים</figcaption></figure>
     </div>
   </section>
+  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+</main>
 
-  <section id="parents">
-    <div class="wrap two">
-      <div>
-        <div class="sec-head"><h2>מה רואים ההורים</h2><p class="sub">אזור הורים נפרד, עם כל מה שצריך כדי לדעת איפה הילד עומד, ובלי לשבת לידו כל הזמן.</p></div>
-        <ul class="checks">
-          <li><div><b>סיכום שבועי</b><span>נושאים ושלבים, דקות ביום, ו"איך היה היום" בעיני הילד.</span></div></li>
-          <li><div><b>תוכנית הלימודים</b><span>כל דרישה של המשרד לכיתה של הילד, איפה היא באפליקציה, ואיפה הילד עומד בה.</span></div></li>
-          <li><div><b>מה הילד רואה</b><span>מדליקים ומכבים נושאים, בוחרים משימה יומית וזמן להפסקות.</span></div></li>
-          <li><div><b>טיפים להורים</b><span>איך מתחילים ללמוד בלי ויכוח, ומשפטים שעוזרים לפתוח, במיוחד כשקשה להתרכז.</span></div></li>
-          <li><div><b>משוב ישיר ליוצרת</b><span>רעיון, בקשה או תקלה: ההודעה מגיעה ישירות ליוצרת האפליקציה, ואפשר לצרף סיכום שימוש בלי שם.</span></div></li>
-          <li><div><b>הגייה</b><span>מילה או שם נשמעים לא נכון? כותבים איך להגיד, והקול מתקן בכל מקום.</span></div></li>
-          <li><div><b>כל הילדים, כל המכשירים</b><span>שני ילדים במנוי, וכל ילד נוסף בתוספת קטנה, כל אחד עם הדמות וההתקדמות שלו. קוד ההפעלה מעביר הכול לטלפון או לטאבלט נוסף.</span></div></li>
-          <li><div><b>לוח התארגנות בקצב שלי</b><span>אפליקציה נפרדת לבוקר, לצהריים ולערב: עם מנוי שנתי 75 ₪ במקום 150 ₪, תשלום חד־פעמי. <a href="#board-deal">לפרטים</a></span></div></li>
-        </ul>
-      </div>
-      <figure class="phone"><img src="img/parents.webp" width="500" height="1082" loading="lazy" alt="אזור ההורים: סיכום של הילד עם נקודות, ימי פעילות ודקות"></figure>
-    </div>
-  </section>
-
+<main data-view="get" class="page subpage" hidden>
+  <div class="wrap"><a class="back" href="#top">→ לדף הראשי</a></div>
   <section id="get" class="band">
     <div class="wrap narrow">
       <div class="sec-head"><h2>איך מקבלים את האפליקציה</h2><p class="sub">בלי חנות אפליקציות. כל התהליך לוקח כמה דקות.</p></div>
       <ol class="flow">
         <li><div><b>נרשמים באתר</b><span>בוחרים מסלול, ממלאים פרטים, ומשלמים בביט.</span></div></li>
-        <li><div><b>מקבלים מייל</b><span>אחרי שהתשלום מאושר: קישור לאפליקציה, וקוד הפעלה אישי.</span></div></li>
-        <li><div><b>פותחים את הקישור בטלפון</b><span>לוחצים "📲 התקנה", והאייקון של בקצב שלי מופיע על מסך הבית. באייפון: שיתוף ← "הוספה למסך הבית". <a href="#install">הסבר מפורט</a></span></div></li>
+        <li><div><b>מקבלים הודעה</b><span>אחרי שהתשלום מאושר נשלחים אליכם בוואטסאפ או במייל קישור לאפליקציה וקוד הפעלה אישי.</span></div></li>
+        <li><div><b>פותחים את הקישור בטלפון</b><span>לוחצים "📲 התקנה", והאייקון של בקצב שלי מופיע על מסך הבית. באייפון: שיתוף (או ⋯ ואז "שיתוף") ← "הוספה למסך הבית". <a href="#install">הסבר מפורט</a></span></div></li>
         <li><div><b>עוד טלפון או טאבלט?</b><span>אותו קישור ואותו קוד הפעלה, עד 4 מכשירים. כל הילדים וכל ההתקדמות עוברים אליו.</span></div></li>
       </ol>
       <div class="lost"><b>הקישור נאבד?</b><span>כותבים לנו בוואטסאפ או במייל, ונשלח שוב את הקישור והקוד.</span><a class="btn sm" href="#contact">צור קשר</a></div>
     </div>
   </section>
-
-  <section id="price">
-    <div class="wrap">
-      <div class="sec-head"><h2>מחיר למשפחה</h2><p class="launch">✨ מחיר השקה · אל תפספסו!</p><p class="sub">המנוי כולל שני ילדים. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה. תשלום בביט, ואפשר לבטל בכל עת. מתחילים ברוגע: החזר מלא בשבועיים הראשונים.</p></div>
-      <div class="plans">
-        <article class="plan">
-          <h3>חודשי</h3>
-          <p class="amt"><b>39</b> ₪ לחודש</p>
-          <p class="per">עד 2 ילדים</p>
-          <ul><li>בלי התחייבות</li><li>כל ילד נוסף: 5 ₪ לחודש</li><li>תשלום בביט בכל חודש, וביטול בכל עת</li><li>החזר מלא בשבועיים הראשונים</li></ul>
-          <a class="btn" href="#register" data-plan="m">לבחור חודשי</a>
-        </article>
-        <article class="plan best">
-          <span class="tag">משתלם</span>
-          <h3>שנתי</h3>
-          <p class="amt"><b>379</b> ₪ לשנה</p>
-          <p class="per">עד 2 ילדים. בערך שקל ליום, וחוסכים 89 ₪ בשנה</p>
-          <ul><li>תשלום אחד לכל השנה</li><li>כל ילד נוסף: 50 ₪ לשנה</li><li>החזר מלא בשבועיים הראשונים, ואחר כך החזר יחסי</li></ul>
-          <a class="btn primary" href="#register" data-plan="y">לבחור שנתי</a>
-        </article>
-      </div>
-      <div class="tbl-wrap"><table class="tbl kidtbl"><caption>כמה זה יוצא, לפי מספר הילדים</caption>
-        <thead><tr><th scope="col">ילדים</th><th scope="col">חודשי</th><th scope="col">שנתי</th></tr></thead>
-        <tbody><tr><th scope="row">1 או 2</th><td>39 ₪</td><td>379 ₪</td></tr><tr><th scope="row">3</th><td>44 ₪</td><td>429 ₪</td></tr><tr><th scope="row">4</th><td>49 ₪</td><td>479 ₪</td></tr></tbody></table></div>
-      <article class="deal" id="board-deal">
-        <span class="tag">למנוי השנתי</span>
-        <figure class="phone"><img src="img/board.webp" width="500" height="1082" loading="lazy" alt="לוח ההתארגנות: בוקר, צהריים וערב, ולכל ילד עמודה עם המשימות שלו, כמו לסדר את המיטה ולהתלבש"></figure>
-        <div>
-          <h3>לוח התארגנות בקצב שלי</h3>
-          <p class="slogan">לא צריך להזכיר כל שנייה. הילדים מתאמנים לקחת אחריות.</p>
-          <p>בבוקר, בצהריים ובערב, הילדים רואים מה עושים עכשיו, מסמנים לבד וצוברים כוכבים. אפליקציה נפרדת לכל המשפחה, עם קול שמקריא כל משימה.</p>
-          <p class="amt"><b>75</b> ₪, תשלום חד־פעמי, עם מנוי שנתי</p>
-          <ul><li>מוסיפים בסימון אחד בהרשמה למנוי השנתי</li><li>נשאר שלכם גם בלי מנוי</li><li>בלי מנוי: 150 ₪, תשלום חד־פעמי</li></ul>
-          <div class="cta-row"><a class="btn primary" href="#register" data-board="1">עם מנוי שנתי: 75 ₪</a> <a class="btn" href="#register" data-plan="b">רק הלוח: 150 ₪</a></div>
-        </div>
-      </article>
-      <p class="one-charge">💳 הכול בהעברה אחת בביט: המנוי, ילדים נוספים ולוח ההתארגנות.</p>
-      <div class="refer" id="refer">
-        <h3>חבר מביא חבר: חודש מתנה</h3>
-        <p>כשחברים נרשמים <b>למנוי שנתי</b> ומציינים בהרשמה את מספר הטלפון שלכם, אתם מקבלים חודש מתנה.</p>
-        <ul><li>עד שני חברים, כלומר עד חודשיים מתנה.</li><li>החודש נוסף למנוי שלכם אחרי התשלום הראשון של החבר.</li></ul>
-      </div>
-      <p class="codes-note">🏷️ יש לכם קוד קופון להנחה? הוא חל על המנוי השנתי. מזינים אותו בשלב הראשון של ההרשמה.</p>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head"><h2>שאלות נפוצות</h2></div>
-      <div class="faq">
-        <details><summary>לאיזה גיל זה מתאים?</summary><p>מגן ועד כיתה ד׳, בערך מגיל 4 עד 10. כל ילד מתחיל בשלב שמתאים לכיתה שלו, והשלב משתנה לפי איך שהוא עונה.</p></details>
-        <details><summary>הילד עוד לא קורא. זה מתאים?</summary><p>כן. כל שאלה נקראת בקול, עם ניקוד, ובגן חובה התשובות הן תמונות.</p></details>
-        <details><summary>זה מתאים לילד שקשה לו להתרכז?</summary><p>האפליקציה בנויה בפרקים קצרים, עם הפסקות תנועה, הקראה ועידוד, כדי שיהיה נוח ללמוד גם למי שקשה לו לשבת הרבה זמן. היא כלי לימודי, לא טיפול, ולא מחליפה אבחון או ליווי מקצועי.</p></details>
-        <details><summary>כמה זמן ביום?</summary><p>עשר עד עשרים דקות ביום עדיפות על שעה פעם בשבוע. אפשר להדליק "משימה יומית" שמציעה כל יום סיפור, פרק חשבון, ועוד צעד בלוח הכפל או במדעים.</p></details>
-        <details><summary>על אילו מכשירים זה עובד?</summary><p>טלפון, טאבלט ומחשב, עד 4 מכשירים לכל משפחה. מתקינים כאפליקציה עם אייקון על מסך הבית, וקוד ההפעלה מחבר את כל המכשירים. <a href="#install">איך מתקינים</a></p></details>
-        <details><summary>צריך אינטרנט?</summary><p>רק בהתקנה. אחרי ההתקנה האפליקציה שמורה בטלפון ועובדת גם בלי אינטרנט: השיעורים, השאלות, הסיפורים, המבחנים וההתקדמות. אינטרנט צריך רק להרשמה, לקבלת עדכונים, להעברה לטלפון נוסף, ולשליחת הודעה.</p></details>
-        <details><summary>איך מקבלים עדכונים? ההתקדמות נשמרת?</summary><p>העדכונים מגיעים לבד: כשהאפליקציה נפתחת עם אינטרנט (WiFi או סלולר), העדכון יורד ברקע, ובפתיחה הבאה הוא כבר שם. לא צריך לעשות כלום. כל מה שהילדים עשו נשמר: התקדמות, כוכבים, מטבעות והגדרות. אחרי עדכון, אזור ההורים מראה פעם אחת מה חדש.</p></details>
-        <details><summary>יש גם כתיבה, לא רק בחירה?</summary><p>כן. כותבים אותיות באצבע על המסך (כתב דפוס, ואחר כך כתב יד) או על דף רגיל, מקלידים תשובה במשפט מלא, ובכיתות ג׳–ד׳ כותבים טקסט קצר עם בדיקה עצמית. מה שהילד כותב או אומר לא נשמר בשום מקום.</p></details>
-        <details><summary>חסר נושא שהמורה מלמדת?</summary><p>שולחים לנו הודעה מתוך האפליקציה (באזור ההורים, או מהמבחן: "חסר נושא?"), והנושא מתווסף בעדכון הבא, לכל המשפחות.</p></details>
-        <details><summary>איך מבטלים?</summary><p>בכל עת, בהודעה בוואטסאפ או במייל. בשבועיים הראשונים מקבלים החזר מלא. אחר כך, במנוי חודשי פשוט לא מעבירים את התשלום של החודש הבא, ובמנוי שנתי מקבלים בביט החזר יחסי. כל הפרטים ב<a href="#cancel">מדיניות הביטול</a>.</p></details>
-        <details><summary>מה עם הפרטיות של הילדים?</summary><p>מבקשים רק שם פרטי (או כינוי) וכיתה. לא שואלים על בריאות, אין פרסומות, ולא מוכרים מידע לאף אחד. <a href="#privacy">מדיניות הפרטיות</a></p></details>
-        <details><summary>יש כמה ילדים בבית. צריך כמה מנויים?</summary><p>לא. מנוי אחד כולל שני ילדים, וכל אחד עם הדמות וההתקדמות שלו. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה, באותה העברה.</p></details>
-        <details><summary>מה זה לוח ההתארגנות, וכמה הוא עולה?</summary><p>אפליקציה נפרדת לבוקר, לצהריים ולערב: הילדים רואים את המשימות שלהם, מסמנים לבד וצוברים כוכבים. עם מנוי שנתי הוא עולה 75 ₪ במקום 150 ₪, תשלום חד־פעמי שמתווסף לתשלום של המנוי. אפשר לקנות אותו גם לבד, ב־150 ₪. בכל מקרה הוא נשאר שלכם. <a href="#board-deal">לפרטים</a></p></details>
-        <details><summary>יש לי קוד קופון. איפה מזינים?</summary><p>בשלב הראשון של ההרשמה, ב"יש לכם קוד קופון?". הקופון נותן הנחה בתשלום הראשון של המנוי, עד התאריך שכתוב בו. קופון אחד בכל הרשמה.</p></details>
-        <details><summary>כמה שאלות יש באפליקציה?</summary><p>בחשבון, בהנדסה ובשפה השאלות נוצרות מחדש בכל פעם, ויש יותר מ־200,000 שאלות שונות. במדעים יש מאות שאלות כתובות, ובאנגלית 237 מילים, 186 משפטים ו־13 סיפורים קטנים. <a href="#bank">הפירוט המלא</a></p></details>
-        <details><summary>איך מקבלים את האפליקציה? ואם הקישור נאבד?</summary><p>אחרי שהתשלום בביט מאושר מגיע מייל עם קישור לאפליקציה וקוד הפעלה. פותחים את הקישור בטלפון ולוחצים "התקנה". הקישור או הקוד נאבדו? כותבים לנו, ונשלח שוב. <a href="#get">כל השלבים</a></p></details>
-      </div>
-    </div>
-  </section>
-
-  <section class="final band">
-    <div class="wrap">
-      <h2>מתחילים ללמוד, בקצב שלכם</h2>
-      <p class="sub">תשלום בביט. אפשר לבטל בכל עת.</p>
-      <a class="btn primary" href="#register">להרשמה</a>
-    </div>
-  </section>
+  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
 </main>
+
 
 <!-- ============ registration ============ -->
 <main data-view="register" class="page" hidden>
@@ -1022,7 +1163,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
     <p class="sub">אין צורך בחנות אפליקציות. אחרי שהתשלום מאושר נשלחים אליכם בוואטסאפ או במייל קישור לאפליקציה וקוד הפעלה. מתקינים מהדפדפן, מקבלים אייקון על מסך הבית, והאפליקציה עובדת גם בלי אינטרנט.</p>
     <p class="sub">ההודעה נאבדה? <a href="#contact">כתבו לנו</a>, ונשלח שוב את הקישור והקוד.</p>
     <div class="install-grid" style="margin-top:22px">
-      <article><h3>אנדרואיד</h3><ol><li>פותחים את הקישור ב־Chrome ונכנסים עם קוד ההפעלה.</li><li>לוחצים על "📲 התקנה כאפליקציה" בדף הבית.</li><li>מאשרים. האייקון מופיע על מסך הבית.</li></ol><p class="note">אין כפתור? תפריט ⋮ ← "התקנת האפליקציה" או "הוספה למסך הבית".</p></article>
+      <article><h3>אנדרואיד</h3><ol><li>פותחים את הקישור ב־Chrome ונכנסים עם קוד ההפעלה. בדפדפן של סמסונג ההתקנה לא תמיד עובדת, ולכן עדיף כרום.</li><li>לוחצים על "📲 התקנה כאפליקציה" בדף הבית.</li><li>מאשרים. האייקון מופיע על מסך הבית.</li></ol><p class="note">אין כפתור? תפריט ⋮ ← "התקנת האפליקציה" או "הוספה למסך הבית".</p></article>
       <article><h3>אייפון ואייפד</h3><ol><li>פותחים את הקישור ב־Safari.</li><li>לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה). לא רואים אותו? לוחצים על ⋯ ליד שורת הכתובת, ואז "שיתוף".</li><li>גוללים ובוחרים "הוספה למסך הבית", ואז "הוספה".</li><li>פותחים מהאייקון החדש ומקלידים את קוד ההפעלה.</li></ol></article>
       <article><h3>מחשב</h3><ol><li>פותחים את האפליקציה ב־Chrome או Edge.</li><li>לוחצים על אייקון ההתקנה בשורת הכתובת, או על "📲 התקנה כאפליקציה".</li><li>האפליקציה נפתחת בחלון משלה.</li></ol></article>
     </div>
@@ -1068,10 +1209,25 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 <main data-view="cancel" class="page legal" hidden>
   <div class="wrap narrow">
     <a class="back" href="#top">→ לדף הראשי</a>
-    <h1>מדיניות ביטול והחזרים</h1>
+    <h1>ביטול עסקה</h1>
+    <section class="cx" id="cancel-now" aria-labelledby="cx-h">
+      <h2 id="cx-h">שליחת הודעת ביטול</h2>
+      <p>ממלאים את הפרטים ולוחצים "שליחה". ההודעה מגיעה אלינו מיד, ונחזור אליכם לאישור. ההחזר בביט, לפי המדיניות שכאן למטה.</p>
+      <form class="form" id="cx-form" novalidate>
+        <label class="fl" for="cx-name">שם מלא<input class="in" id="cx-name" autocomplete="name" maxlength="60" required></label>
+        <label class="fl" for="cx-phone">הטלפון שנרשמתם איתו<input class="in" id="cx-phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="20" required></label>
+        <label class="fl" for="cx-what">מה מבטלים?<select class="in" id="cx-what"><option value="sub">את המנוי</option><option value="board">את לוח ההתארגנות</option><option value="all">את המנוי ואת לוח ההתארגנות</option></select></label>
+        <label class="fl" for="cx-note">הערה<small>לא חובה</small><textarea class="in" id="cx-note" maxlength="300" rows="3"></textarea></label>
+        <p class="err" id="cx-err" role="alert" hidden></p>
+        <button class="btn primary" type="submit" id="cx-send">שליחת הודעת הביטול</button>
+        <p class="note" id="cx-msg" role="status"></p>
+      </form>
+      <div class="lost" id="cx-alt" hidden><b>השליחה מהאתר לא עבדה?</b><span>שולחים את אותה הודעה בוואטסאפ או במייל:</span><a class="btn sm wa" id="cx-wa" href="#contact" target="_blank" rel="noopener">וואטסאפ</a><a class="btn sm" id="cx-mail" href="#contact">מייל</a></div>
+    </section>
+    <h2>מדיניות ביטול והחזרים</h2>
     <p class="draft">טיוטה לבדיקה משפטית, לפי חוק הגנת הצרכן. הסעיף על מנוי שנתי במיוחד צריך אישור של עורך דין.</p>
     <h2>איך מבטלים</h2>
-    <ul><li>בהודעה בוואטסאפ למספר <span dir="ltr">053-2280352</span>, או במייל <span dir="ltr">osnatgag@gmail.com</span>.</li><li>בטופס <a href="#contact">צור קשר</a>.</li><li>בהודעה מציינים שם מלא ומספר טלפון.</li></ul>
+    <ul><li>בטופס שכאן למעלה, "שליחת הודעת ביטול".</li><li>או בהודעה בוואטסאפ למספר <span dir="ltr">053-2280352</span>, או במייל <span dir="ltr">osnatgag@gmail.com</span>.</li><li>בהודעה מציינים שם מלא ומספר טלפון.</li></ul>
     <h2>ביטול בתוך 14 יום מהתשלום הראשון</h2>
     <p>החזר מלא של כל הסכום ששולם, בלי דמי ביטול.</p>
     <h2>מנוי חודשי</h2>
@@ -1131,11 +1287,12 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
   <div class="wrap foot-in">
     <div class="foot-brand"><svg class="logo-mark" aria-hidden="true" focusable="false"><use href="#lgMark"/></svg><div><span class="logo-word">בקצב <b>שלי</b></span><br><small>לומדים בקצב שלי, מגן חובה עד כיתה ד׳.</small></div></div>
     <nav aria-label="קישורים בתחתית">
-      <a href="#terms">תקנון</a><a href="#cancel">ביטול והחזרים</a><a href="#privacy">פרטיות</a><a href="#access">נגישות</a><a href="#install">התקנה</a><a href="#contact">צור קשר</a>
+      <a class="cancel-link" href="#cancel">ביטול עסקה</a><a href="#terms">תקנון</a><a href="#privacy">פרטיות</a><a href="#access">נגישות</a><a href="#install">התקנה</a><a href="#contact">צור קשר</a>
     </nav>
     <small>© 2026 בקצב שלי. כל הזכויות שמורות.</small>
   </div>
 </footer>
+<a class="wa-float" id="wa-float" data-wa="ask" href="#contact" aria-label="יש שאלה? כתבו לנו בוואטסאפ"><span aria-hidden="true">💬</span><span class="wa-t">שאלה? כתבו לנו</span></a>
 </div>
 
 <script>
@@ -1162,15 +1319,45 @@ SITE.login = SITE.login || '';
     $('#l-msg').textContent = SITE.login ? 'אם המייל רשום אצלנו, הקישור והקוד בדרך אליו. כדאי לבדוק גם בתיקיית הספאם.'
       : 'כתבו לנו בוואטסאפ או במייל (בעמוד צור קשר), ונשלח שוב את הקישור והקוד.'; }); })();
 
+// ---------- a cancellation notice from the site: it reaches the manager's page, and she gets a short mail (no names in it) ----------
+(function(){ const f = document.getElementById('cx-form'); if(!f) return;
+  const WHAT = {sub:'המנוי', board:'לוח ההתארגנות', all:'המנוי ולוח ההתארגנות'};
+  const text = () => 'הודעת ביטול – בקצב שלי\nשם: ' + $('#cx-name').value.trim() + '\nטלפון: ' + $('#cx-phone').value.trim() + '\nמבטלים את: ' + WHAT[$('#cx-what').value] + ($('#cx-note').value.trim() ? '\nהערה: ' + $('#cx-note').value.trim() : '');
+  f.addEventListener('submit', async e => { e.preventDefault();
+    const name = $('#cx-name').value.trim(), phone = $('#cx-phone').value.trim(), digits = phone.replace(/\D/g, ''), er = $('#cx-err');
+    er.hidden = true; if(name.length < 2){ er.textContent = 'כותבים שם מלא.'; er.hidden = false; $('#cx-name').focus(); return; }
+    if(digits.length < 9){ er.textContent = 'כותבים את מספר הטלפון שנרשמתם איתו.'; er.hidden = false; $('#cx-phone').focus(); return; }
+    const btn = $('#cx-send'); btn.disabled = true; $('#cx-msg').textContent = 'שולחים…';
+    const str = (v, n) => ({stringValue:String(v || '').slice(0, n)});
+    const fields = {name:str(name, 60), phone:str(phone, 20), what:str($('#cx-what').value, 6), note:str($('#cx-note').value.trim(), 300), created:{integerValue:String(Date.now())}, src:str('site', 10)};
+    let ok = false; const F = window.BK_FB;
+    if(F && F.apiKey && F.projectId) try{ const r = await fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(F.projectId) + '/databases/(default)/documents/cancels?key=' + encodeURIComponent(F.apiKey),
+      {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({fields})}); ok = r.ok; }catch(x){}
+    if(ok){
+      $('#cx-msg').textContent = '✓ הודעת הביטול התקבלה. נחזור אליכם לאישור, וההחזר יגיע בביט לפי המדיניות.'; f.querySelectorAll('input,select,textarea').forEach(x => { x.disabled = true; });
+      if(SITE.notify) try{ fetch(SITE.notify, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, keepalive:true,
+        body:JSON.stringify({_subject:'בקצב שלי: הודעת ביטול חדשה', _template:'table', _captcha:'false', 'מה מבטלים':WHAT[$('#cx-what').value], 'מה עכשיו':'הפרטים בדף הניהול: ' + location.origin + '/admin/'})}).catch(() => {}); }catch(x){}
+    } else {
+      btn.disabled = false; $('#cx-msg').textContent = ''; const t = text();
+      if(SITE.wa) $('#cx-wa').href = 'https://wa.me/' + SITE.wa + '?text=' + encodeURIComponent(t);
+      if(SITE.mail) $('#cx-mail').href = 'mailto:' + SITE.mail + '?subject=' + encodeURIComponent('הודעת ביטול') + '&body=' + encodeURIComponent(t);
+      $('#cx-alt').hidden = false;
+    }
+  }); })();
+
+// ---------- questions before signing up: straight to WhatsApp, with a first line ready ----------
+if(SITE.wa) $$('[data-wa="ask"]').forEach(a => { a.href = 'https://wa.me/' + SITE.wa + '?text=' + encodeURIComponent('שלום, יש לי שאלה על "בקצב שלי":'); a.target = '_blank'; a.rel = 'noopener'; });
+
 // ---------- pages by the hash: the main page and its sections, or one of the inner pages ----------
-const VIEWS = ['register', 'login', 'contact', 'install', 'terms', 'cancel', 'privacy', 'access'];
+const VIEWS = ['register', 'login', 'contact', 'install', 'terms', 'cancel', 'privacy', 'access', 'about', 'adv', 'subjects', 'heart', 'tests', 'board', 'parents', 'videos', 'get'];
 function route(){
   let h = ''; try{ h = decodeURIComponent(location.hash.slice(1)); }catch(e){}
-  const v = VIEWS.indexOf(h) >= 0 ? h : 'home';
+  let v = VIEWS.indexOf(h) >= 0 ? h : 'home', t = null;
+  if(v === 'home' && h && h !== 'top'){ t = document.getElementById(h); const host = t && t.closest('[data-view]'); if(host) v = host.dataset.view; }
   $$('[data-view]').forEach(el => { el.hidden = el.dataset.view !== v; });
   $('#nav').classList.remove('open'); $('#menu-btn').setAttribute('aria-expanded', 'false');
-  if(v === 'home'){ const t = h && h !== 'top' ? document.getElementById(h) : null;
-    if(t) requestAnimationFrame(() => t.scrollIntoView({behavior:REDUCE ? 'auto' : 'smooth', block:'start'})); else window.scrollTo(0, 0); }
+  const wf = document.getElementById('wa-float'); if(wf) wf.hidden = v === 'register' || v === 'contact';
+  if(t && VIEWS.indexOf(h) < 0) requestAnimationFrame(() => t.scrollIntoView({behavior:REDUCE ? 'auto' : 'smooth', block:'start'}));
   else window.scrollTo(0, 0);
   if(v === 'register') regShow();
 }
