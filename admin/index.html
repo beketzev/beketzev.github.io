@@ -2,11 +2,12 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>(function(){var l=location;if(l.protocol==="http:"&&!/^(localhost|127\.|\[)/.test(l.hostname))fetch("https://"+l.host+"/CNAME?"+Date.now(),{mode:"no-cors",cache:"no-store"}).then(function(){l.replace("https://"+l.host+l.pathname+l.search+l.hash);},function(){});})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#2b1f6e">
 <link rel="icon" type="image/png" href="../app/icons/icon-192.png">
-<title>בקצב שלי – ניהול</title>
+<title>בקצב שלי לומדים – ניהול</title>
 <style>
   :root{--bg:#f4f1fb;--card:#fff;--ink:#2b2540;--ink2:#5e577d;--acc:#7c5cff;--go:#2fbf68;--bad:#c62f3a;--line:#e6e0f3;--warn:#a35f00}
   *{box-sizing:border-box}
@@ -110,7 +111,7 @@
     <!-- the security rules changed since they were pasted -->
     <section class="card" id="rulescard" hidden>
       <h2>צריך לעדכן את כללי האבטחה</h2>
-      <p>נוספו חלקים חדשים: ההרשמות והודעות הביטול מהאתר מגיעות לכאן. מעתיקים את הכללים המעודכנים ומדביקים ב־Firebase, כמו בפעם הראשונה:</p>
+      <p>נוספו חלקים חדשים: ההרשמות, הודעות הביטול וההודעות מהאתר ומהאפליקציה מגיעות לכאן. מעתיקים את הכללים המעודכנים ומדביקים ב־Firebase, כמו בפעם הראשונה:</p>
       <ol class="steps"><li>לוחצים כאן על <b>העתקת הכללים</b>.</li><li>במסוף של Firebase: <b>Firestore Database</b>, ואז הלשונית <b>Rules</b>.</li><li>מוחקים את כל מה שכתוב שם, מדביקים, ולוחצים <b>Publish</b>.</li><li>חוזרים לכאן ומרעננים את הדף.</li></ol>
       <div class="tools"><button class="pri" id="copyrules2">העתקת הכללים</button></div>
       <p class="msg" id="rmsg" role="status"></p>
@@ -324,7 +325,7 @@ function drawPend(){
 function lateP(p){ return +p.total > 0 && Date.now() - (+p.created || Date.now()) > DAY; }
 function ago(t){ var h = Math.floor((Date.now() - t) / 36e5); return h < 48 ? 'כבר ' + h + ' שעות' : 'כבר ' + Math.floor(h / 24) + ' ימים'; }
 function waOf(phone, text){ var ph = String(phone || '').replace(/\D/g, ''); if(ph.charAt(0) === '0') ph = '972' + ph.slice(1); if(ph.length < 11) return ''; return 'https://wa.me/' + ph + (text ? '?text=' + encodeURIComponent(text) : ''); }
-function nudge(p){ return 'שלום ' + p.name + ', כאן "בקצב שלי" 😊 ראינו שנרשמתם, ותודה! כדי להפעיל את המנוי נשאר רק להעביר בביט ' + (+p.total) + ' ₪ למספר ' + BIT + ', ובהערה את השם שלכם. מיד אחרי התשלום נשלח לכם את הקישור ואת קוד ההפעלה. יש שאלה? אפשר לענות כאן.'; }
+function nudge(p){ return 'שלום ' + p.name + ', כאן "בקצב שלי לומדים" 😊 ראינו שנרשמתם, ותודה! כדי להפעיל את המנוי נשאר רק להעביר בביט ' + (+p.total) + ' ₪ למספר ' + BIT + ', ובהערה את השם שלכם. מיד אחרי התשלום נשלח לכם את הקישור ואת קוד ההפעלה. יש שאלה? אפשר לענות כאן.'; }
 
 // ---------- cancellation notices from the site ----------
 var CX = [], CXALL = [], CXWHAT = {sub:'המנוי', board:'לוח ההתארגנות', all:'המנוי ולוח ההתארגנות'};
@@ -414,8 +415,8 @@ $('#list').addEventListener('click', async function(e){ var b = e.target.closest
 
 // ---------- messages from parents (the site and the app) ----------
 var MSG = [], MSGALL = [], MSRC = {site:'מהאתר', app:'מהאפליקציה'};
-function replyLinks(m){ var b = String(m.back || '').trim(), t = 'שלום ' + m.name + ', תודה על ההודעה ל"בקצב שלי" 💜\n';
-  if(/@/.test(b)) return '<a class="btn2" href="' + esc('mailto:' + b + '?subject=' + encodeURIComponent('תשובה מ"בקצב שלי"') + '&body=' + encodeURIComponent(t)) + '">📧 לענות במייל</a>';
+function replyLinks(m){ var b = String(m.back || '').trim(), t = 'שלום ' + m.name + ', תודה על ההודעה ל"בקצב שלי לומדים" 💜\n';
+  if(/@/.test(b)) return '<a class="btn2" href="' + esc('mailto:' + b + '?subject=' + encodeURIComponent('תשובה מ"בקצב שלי לומדים"') + '&body=' + encodeURIComponent(t)) + '">📧 לענות במייל</a>';
   return waOf(b) ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(waOf(b, t)) + '">💬 לענות בוואטסאפ</a>' : ''; }
 function drawMsg(){
   $('#msgn').textContent = MSG.length ? MSG.length + ' חדשות' : ''; $('#qmsg').textContent = MSG.length ? '(' + MSG.length + ')' : '';
@@ -453,7 +454,7 @@ function days(t){ return Math.max(0, Math.round((Date.now() - t) / DAY)); }
 function useOf(c, k){ var u = USE[c.id] && USE[c.id].m && USE[c.id].m[k]; return u || null; }
 function tally(list, f){ var o = {}; list.forEach(function(x){ var k = f(x); if(k == null || k === '') return; o[k] = (o[k] || 0) + 1; }); return o; }
 function famByPhone(ph){ var d = String(ph || '').replace(/\D/g, ''); return d ? ALL.filter(function(c){ return String(c.phone || '').replace(/\D/g, '') === d; })[0] : null; }
-function renewText(c){ return 'שלום ' + c.name + ', כאן "בקצב שלי" 😊 המנוי שלכם ' + (+c.until < Date.now() ? 'הסתיים ב־' : 'מסתיים ב־') + fmt(+c.until) + '. כדי להמשיך בלי הפסקה אפשר לחדש עכשיו. שנמשיך? 💜'; }
+function renewText(c){ return 'שלום ' + c.name + ', כאן "בקצב שלי לומדים" 😊 המנוי שלכם ' + (+c.until < Date.now() ? 'הסתיים ב־' : 'מסתיים ב־') + fmt(+c.until) + '. כדי להמשיך בלי הפסקה אפשר לחדש עכשיו. שנמשיך? 💜'; }
 function data(){
   var now = Date.now(), mo = month(), real = ALL.filter(function(c){ return c.plan !== 't'; });          // test codes stay out of the numbers
   var act = real.filter(function(c){ var s = state(c); return s === 'ok' || s === 'soon'; }), subs = act.filter(function(c){ return c.plan === 'y' || c.plan === 'm'; });
@@ -507,7 +508,7 @@ function drawRep(){
     + '<p class="note">סבבים בכל משחק החודש:</p>' + bars(D.games);
   h += '<h3>לא נכנסו שבועיים</h3><p class="note">מנויים פעילים שלא פתחו את האפליקציה 14 יום. שווה לשאול אם הכול בסדר.</p>'
     + tbl(['משפחה', 'נכנסו לאחרונה', 'לפני ימים', 'טלפון', ''], D.quiet.map(function(c){ return [c.name, +c.seen ? fmt(+c.seen) : 'עוד לא נכנסו', +c.seen ? days(+c.seen) : '', c.phone || '',
-      wa(c, 'שלום ' + c.name + ', כאן "בקצב שלי" 😊 רצינו לשאול אם הכול בסדר עם האפליקציה, ואם אפשר לעזור במשהו 💜')]; }), [2]);
+      wa(c, 'שלום ' + c.name + ', כאן "בקצב שלי לומדים" 😊 רצינו לשאול אם הכול בסדר עם האפליקציה, ואם אפשר לעזור במשהו 💜')]; }), [2]);
   h += '<h3>איך שמעו עלינו</h3>' + bars(D.heard) + '<h3>קופונים</h3>' + bars(D.coupons) + '<h3>המליצו עלינו (טלפון של הממליץ)</h3>' + bars(D.refs);
   h += '<h3>ביטולים</h3>' + tbl(['תאריך', 'משפחה', 'טלפון', 'מה מבטלים', 'הערה', 'מצב'], CXALL.map(function(c){ return [fmt(+c.created), c.name, c.phone || '', CXWHAT[c.what] || c.what, c.note || '', +c.done === 1 ? 'טופל' : 'חדש']; }))
     + '<p class="note">ועוד ' + D.real.filter(function(c){ return +c.on !== 1; }).length + ' קודים מושבתים.</p>';
@@ -541,7 +542,7 @@ function sheets(){
   var srcRows = function(title, o){ return [[title, 'כמה']].concat(Object.keys(o).sort(function(a, b){ return o[b] - o[a]; }).map(function(k){ return [k, o[k]]; })).concat([['', '']]); };
   var src = srcRows('איך שמעו עלינו', D.heard).concat(srcRows('קופון', D.coupons)).concat(srcRows('המליץ (טלפון)', D.refs));
   var M0 = D.months[0] || {};
-  var sum = [['בקצב שלי: סיכום', ''], ['נכון ל־', new Date()], ['', ''],
+  var sum = [['בקצב שלי לומדים: סיכום', ''], ['נכון ל־', new Date()], ['', ''],
     ['מנויים פעילים', D.subs.length], ['מהם שנתיים', D.subs.filter(function(c){ return c.plan === 'y'; }).length], ['מהם חודשיים', D.subs.filter(function(c){ return c.plan === 'm'; }).length],
     ['מנויי מתנה פעילים', D.act.filter(function(c){ return c.plan === 'g'; }).length], ['לוחות התארגנות', D.boardsOnly.length + D.withBoard.filter(function(c){ return c.plan !== 'b'; }).length],
     ['ילדים במנויים', D.kidsIn], ['ילדים בפועל (פרופילים באפליקציה)', D.kidsReal], ['הכנסה חודשית משוערת מהמנויים (₪)', Math.round(D.mrr)], ['', ''],
@@ -570,7 +571,7 @@ $$('#repcard [data-x]').forEach(function(b){ b.addEventListener('click', async f
 // ---------- the welcome message ----------
 function welcome(c){
   if(c.plan === 'b' && +c.until < Date.now()) return welcomeBoard(c);
-  var t = 'שלום ' + c.name + '! ברוכים הבאים ל"בקצב שלי" 🎉\n\n'
+  var t = 'שלום ' + c.name + '! ברוכים הבאים ל"בקצב שלי לומדים" 🎉\n\n'
     + 'הקישור לאפליקציה:\n' + APP + '\n\n'
     + 'קוד ההפעלה שלכם: ' + showCode(c.code) + '\n'
     + 'אפשר להיכנס עם הקוד בעד ' + (+c.max || 4) + ' מכשירים, וההתקדמות של הילדים עוברת בין כולם.\n\n'
@@ -580,7 +581,7 @@ function welcome(c){
     + 'אחרי הכניסה הראשונה האפליקציה עובדת גם בלי אינטרנט.\n'
     + (+c.b === 1 ? '\nלוח ההתארגנות (אפליקציה נפרדת, עם אותו קוד):\n' + BOARD + '\n' : '')
     + '\nהמנוי בתוקף עד ' + fmt(+c.until) + '.' + (CONTACT ? '\nלשאלות: ' + CONTACT : '') + '\nבהצלחה! 💜';
-  show(c, t, 'ברוכים הבאים ל"בקצב שלי": הקישור וקוד ההפעלה');
+  show(c, t, 'ברוכים הבאים ל"בקצב שלי לומדים": הקישור וקוד ההפעלה');
 }
 function show(c, t, subject){
   $('#wtxt').value = t; msg($('#wmsg'), '');
@@ -590,7 +591,7 @@ function show(c, t, subject){
   try{ $('#welcome').showModal(); }catch(e){ $('#welcome').setAttribute('open', ''); }
 }
 function welcomeBoard(c){
-  var t = 'שלום ' + c.name + '! ברוכים הבאים ללוח ההתארגנות של "בקצב שלי" 🎉\n\n'
+  var t = 'שלום ' + c.name + '! ברוכים הבאים ללוח ההתארגנות של "בקצב שלי לומדים" 🎉\n\n'
     + 'הקישור ללוח:\n' + BOARD + '\n\n'
     + 'קוד ההפעלה שלכם: ' + showCode(c.code) + '\n'
     + 'אפשר להיכנס עם הקוד בעד ' + (+c.max || 4) + ' מכשירים. הלוח שלכם, בלי הגבלת זמן.\n\n'
@@ -599,7 +600,7 @@ function welcomeBoard(c){
     + '• באייפון ובאייפד: פותחים את הקישור בספארי, לוחצים על כפתור השיתוף (או על ⋯ ואז "שיתוף"), בוחרים "הוספה למסך הבית", ורק אחר כך פותחים מהאייקון ומקלידים את הקוד.\n'
     + 'אחרי הכניסה הראשונה הלוח עובד גם בלי אינטרנט.\n'
     + (CONTACT ? '\nלשאלות: ' + CONTACT : '') + '\nבהצלחה! 💜';
-  show(c, t, 'ברוכים הבאים ללוח ההתארגנות של "בקצב שלי"');
+  show(c, t, 'ברוכים הבאים ללוח ההתארגנות של "בקצב שלי לומדים"');
 }
 $('#wclose').addEventListener('click', function(){ try{ $('#welcome').close(); }catch(e){ $('#welcome').removeAttribute('open'); } });
 $('#wcopy').addEventListener('click', function(){ copy($('#wtxt').value, $('#wmsg'), $('#wtxt')); });

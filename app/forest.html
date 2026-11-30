@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>(function(){var l=location;if(l.protocol==="http:"&&!/^(localhost|127\.|\[)/.test(l.hostname))fetch("https://"+l.host+"/CNAME?"+Date.now(),{mode:"no-cors",cache:"no-store"}).then(function(){l.replace("https://"+l.host+l.pathname+l.search+l.hash);},function(){});})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#9edcf5">
@@ -64,7 +65,7 @@
 var CFG = {"apiKey": "AIzaSyCqGi4z1gneRLUPcIYKQ0S91ZZvJn5A0F4", "authDomain": "beketzev-c1fb0.firebaseapp.com", "projectId": "beketzev-c1fb0", "storageBucket": "beketzev-c1fb0.firebasestorage.app", "messagingSenderId": "102010492846", "appId": "1:102010492846:web:0a79c91ac71f1fe131da3f"}, P = {"bin": "forest-3cc604ab3a.bin", "key": "cfg/key", "store": "bk.k", "need": "sub", "sub": "יער הגחליליות", "bit": "053-2280352"}, CONTACT = "וואטסאפ 053-2280352";
 var IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:', STK = 'https://securetoken.googleapis.com/v1/token';
 var FSB = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(CFG.projectId) + '/databases/(default)/documents/';
-var K = {acct:'lm.acct', key:P.store, until:'bk.u', board:'bk.b', plan:'bk.p', dev:'bk.d', ok:'bk.ok', saf:'bk.saf', sam:'bk.sam', rem:'bk.rm'}, DAY = 864e5;
+var K = {acct:'lm.acct', key:P.store, until:'bk.u', board:'bk.b', plan:'bk.p', dev:'bk.d', ok:'bk.ok', saf:'bk.saf', sam:'bk.sam', edge:'bk.edge', rem:'bk.rm'}, DAY = 864e5;
 var $g = document.getElementById('g');
 // the install prompt may come before the app is open: keep it for the app (window.__bip)
 try{ window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__bip = e; }); }catch(e){}
@@ -150,7 +151,7 @@ var OPENED = false;
 
 // ---------- screens (only while this page is showing) ----------
 var HEAD = '<h1 class="logo">בקצב <span>שלי</span></h1><div class="sub">' + esc(P.sub) + '</div>';
-var FOOT = '<footer>© 2026 בקצב שלי. כל הזכויות שמורות.</footer>';
+var FOOT = '<footer>© 2026 בקצב שלי לומדים. כל הזכויות שמורות.</footer>';
 function show(h){ if(OPENED) return false; $g.innerHTML = HEAD + h + FOOT; var f = $g.querySelector('input,button'); if(f) try{ f.focus({preventScroll:true}); }catch(e){} return true; }
 function on(id, ev, fn){ var el = document.getElementById(id); if(el) el.addEventListener(ev, fn); }
 function busy(t){ show('<div class="spin" aria-hidden="true"></div><p>' + esc(t || 'רגע, פותחים…') + '</p>'); }
@@ -158,6 +159,7 @@ function contactLine(){ return CONTACT ? '<p class="note">לשאלות: ' + esc(
 function askCode(err){
   if(IOS && !STANDALONE && !lsGet(K.saf, 0) && !err){ iosFirst(); return; }
   if(SAMSUNG && !STANDALONE && !lsGet(K.sam, 0) && !err){ samsungFirst(); return; }
+  if(WINNOEDGE && !STANDALONE && !lsGet(K.edge, 0) && !err){ edgeFirst(); return; }
   if(!show('<form id="f" novalidate><h2>כניסה עם קוד ההפעלה</h2><p class="note">את קוד ההפעלה קיבלתם אחרי ההרשמה. אפשר להיכנס איתו בעד 4 מכשירים.</p>'
     + '<label for="c">קוד ההפעלה</label><input id="c" name="c" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" required>'
     + (CANPASTE ? '<button class="ghost" type="button" id="paste">📋 הדבקת הקוד</button>' : '')
@@ -177,6 +179,15 @@ function copyText(t){
 // on an iPhone or iPad, the app on the home screen keeps its own storage: install first, then enter the code there (one device, one slot)
 // Samsung's browser does not always install the app; Chrome does. Offer Chrome before the code is typed, so no device slot is spent here.
 var SAMSUNG = /SamsungBrowser/i.test(UA);
+// a Windows computer outside Edge reads Hebrew aloud with the old Windows voice, which sounds distorted; Edge has natural Hebrew voices.
+// Offer Edge before the code is typed, so no device slot is spent here.
+var WINNOEDGE = /Windows/.test(UA) && !/Edg\//.test(UA);
+function edgeFirst(){
+  if(!show('<h2>במחשב, הכי טוב באדג׳</h2><p>בכרום ובשאר הדפדפנים במחשב עם Windows יש רק קול עברי ישן, וההקראה נשמעת מעוותת. בדפדפן Microsoft Edge, שמגיע עם Windows, הקול טבעי ונעים. פותחים באדג׳ ומקלידים שם את קוד ההפעלה.</p>'
+    + '<a class="go" id="edge" style="text-decoration:none" href="' + esc('microsoft-edge:' + location.href) + '">פתיחה ב־Edge</a>'
+    + '<button class="ghost" id="noedge">להמשיך כאן</button>' + contactLine())) return;
+  on('noedge', 'click', function(){ lsSet(K.edge, 1); askCode(''); });
+}
 function samsungFirst(){
   var here = location.href.split('#')[0];
   var intent = 'intent://' + location.host + location.pathname + location.search + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(here) + ';end';
