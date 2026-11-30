@@ -1079,6 +1079,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
         <label class="fl" for="r-name">שם מלא<input class="in" id="r-name" autocomplete="name" maxlength="60"></label>
         <label class="fl" for="r-phone">טלפון נייד<input class="in" id="r-phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="20"><small>לשירות, ולחבר מביא חבר.</small></label>
         <label class="fl" for="r-email">מייל<input class="in" id="r-email" type="email" dir="ltr" autocomplete="email" maxlength="80"><small>לשם נשלחים הקבלה, הקישור לאפליקציה וקוד ההפעלה.</small></label>
+        <label class="fl" for="r-city">עיר<input class="in" id="r-city" autocomplete="address-level2" maxlength="40"><small>רק העיר, בלי רחוב. כך נדע איפה יש משפחות.</small></label>
       </fieldset>
       <fieldset data-step="3" hidden>
         <legend>הילדים</legend>
@@ -1546,6 +1547,7 @@ function regCheck(n){
   if(n === 1){ REG.plan = planOf(); REG.board = $('#r-board').checked && boardOk(); kidPrice(); return true; }
   if(n === 2){ if($('#r-name').value.trim().length < 2) return bad('כותבים שם מלא.', $('#r-name'));
     if(!PHONE($('#r-phone').value)) return bad('מספר טלפון נייד, למשל 050-1234567.', $('#r-phone'));
+    if($('#r-city').value.trim().length < 2) return bad('כותבים את שם העיר.', $('#r-city'));
     if(!EMAIL($('#r-email').value)) return bad('כתובת מייל מלאה, למשל name@gmail.com.', $('#r-email')); return true; }
   if(n === 3){ for(let i = 0; i < REG.kids; i++){ const el = $('#k-n' + i); if(!el.value.trim()) return bad('כותבים שם פרטי או כינוי לכל ילד.', el); } return true; }
   if(!REG.heard) return bad('בוחרים איך הגעתם אלינו.', $('#heard .chip'));
@@ -1579,7 +1581,7 @@ $('#reg').addEventListener('submit', async e => { e.preventDefault();
   if(!regCheck(REG.step)) return; if(REG.step < 4){ regStep(REG.step + 1); return; } regDone(); });
 // the registration as text: sent to the owner in WhatsApp or by mail, or copied
 function regText(C){ const kids = []; for(let i = 0; i < REG.kids; i++){ const n = (($('#k-n' + i) || {}).value || '').trim(), g = ($('#k-g' + i) || {}).value; kids.push((n || 'ילד ' + (i + 1)) + ' (' + GRADES[+g || 0][1] + ')'); }
-  const ref = $('#r-ref').value.trim(), L = ['הרשמה ל"בקצב שלי לומדים"', 'שם: ' + $('#r-name').value.trim(), 'טלפון: ' + $('#r-phone').value.trim(), 'מייל: ' + $('#r-email').value.trim(),
+  const ref = $('#r-ref').value.trim(), L = ['הרשמה ל"בקצב שלי לומדים"', 'שם: ' + $('#r-name').value.trim(), 'טלפון: ' + $('#r-phone').value.trim(), 'עיר: ' + $('#r-city').value.trim(), 'מייל: ' + $('#r-email').value.trim(),
     'מסלול: ' + (C.gift ? 'קוד קופון, ' + forTxt(C.c.m) : C.solo ? 'לוח התארגנות בלבד' : REG.plan === 'y' ? 'שנתי' : 'חודשי') + ', ' + C.n + (C.n === 1 ? ' ילד' : ' ילדים'), 'ילדים: ' + kids.join(', ')];
   if(C.c) L.push('קוד קופון: ' + $('#r-code').value.trim().toUpperCase() + (C.gift || C.cOff ? '' : REG.plan === 'y' ? ' (לא חל: מחיר ההשקה נמוך יותר)' : ' (לא חל: רק במנוי השנתי)'));
   L.push('לוח התארגנות: ' + (C.solo || C.board || (C.gift && C.c.b) ? 'כן' : 'לא'), 'לתשלום: ' + payTxt(C) + (payLinks(C) ? ' (בקישור לתשלום)' : ' (בביט)'));
@@ -1592,7 +1594,7 @@ async function regSend(C){
   const kids = []; for(let i = 0; i < REG.kids; i++){ const n = (($('#k-n' + i) || {}).value || '').trim(), g = ($('#k-g' + i) || {}).value; kids.push((n || 'ילד ' + (i + 1)) + ' (' + GRADES[+g || 0][1] + ')'); }
   const str = (v, n) => ({stringValue:String(v || '').slice(0, n)}), int = v => ({integerValue:String(Math.round(+v || 0))});
   const plan = C.gift ? 'g' : C.solo ? 'b' : REG.plan === 'm' ? 'm' : 'y';
-  const f = {name:str($('#r-name').value.trim(), 60), phone:str($('#r-phone').value.trim(), 20), email:str($('#r-email').value.trim(), 100), plan:str(plan, 2),
+  const f = {name:str($('#r-name').value.trim(), 60), city:str($('#r-city').value.trim(), 40), phone:str($('#r-phone').value.trim(), 20), email:str($('#r-email').value.trim(), 100), plan:str(plan, 2),
     kids:int(C.n), kidsTxt:str(kids.join(', '), 400), board:int(C.solo || C.board || (C.gift && C.c.b) ? 1 : 0), coupon:str(C.c ? $('#r-code').value.trim().toUpperCase() : '', 40),
     gm:int(C.gift ? (C.c.m || 0) : 0), total:int(C.total), heard:str(REG.heard, 40), ref:str(REG.heard === 'חבר או חברה' ? $('#r-ref').value.trim() : '', 20),
     news:int($('#r-news').checked ? 1 : 0), created:int(Date.now()), src:str('site', 10)};
