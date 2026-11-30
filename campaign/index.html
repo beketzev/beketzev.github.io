@@ -4,37 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>בקצב שלי לומדים: הרשמה</title>
-<meta name="description" content="אפליקציה לילדים מגן עד כיתה ד׳, שלומדים בקצב שלהם, בלי לחץ ובכיף. 14 יום להתנסות.">
+<meta name="description" content="אפליקציה לילדים מגן עד כיתה ד׳, שלומדים בקצב שלהם, בלי לחץ ובכיף. נפתחת ביום רביעי 2.12. 14 יום להתנסות.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap">
 <style>
-:root{--bg:#fff7e8;--ink:#2a1a5e;--accent:#6a4bea;--yellow:#ffd66b;--mint:#b9e7d4;--pink:#f7b6c9;--card:#fff}
+:root{--bg:#fff7e8;--ink:#2a1a5e;--accent:#6a4bea;--accent-dark:#3c2aa6;--yellow:#ffd66b;--mint:#b9e7d4;--pink:#f7b6c9;--card:#fff;--muted:#4a3a7a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,system-ui,Arial,sans-serif;line-height:1.6}
-.wrap{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px)) 0 max(18px,env(safe-area-inset-right,0px));}
-header{padding-top:40px;text-align:center;position:relative;overflow:hidden}
-.pill{display:inline-block;font-weight:900;color:#fff;background:var(--accent);padding:8px 24px;border-radius:999px;font-size:18px}
-h1{font-size:clamp(40px,8vw,64px);line-height:1.1;margin:18px 0 12px;font-weight:900}
-.lead{font-size:clamp(18px,3.5vw,22px);font-weight:700;max-width:580px;margin:0 auto}
-.cta{display:inline-block;margin-top:26px;background:var(--accent);color:#fff;text-decoration:none;font-weight:900;font-size:22px;padding:16px 40px;border-radius:18px;border-bottom:5px solid #3c2aa6}
-.cta:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
-.note{font-size:16px;margin-top:12px;color:#4a3a7a}
+.wrap{max-width:780px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+header{padding:44px 0 10px;text-align:center;position:relative;overflow:hidden}
 .blob{position:absolute;border-radius:50%;z-index:-1}
-.b1{width:260px;height:260px;background:var(--yellow);top:-100px;left:-90px}
-.b2{width:240px;height:240px;background:var(--mint);top:40px;right:-100px}
-section{margin-top:44px}
-h2{font-size:28px;margin:0 0 14px;font-weight:900}
+.b1{width:280px;height:280px;background:var(--yellow);top:-120px;left:-110px}
+.b2{width:250px;height:250px;background:var(--mint);top:30px;right:-110px}
+.b3{width:140px;height:140px;background:var(--pink);top:300px;left:-50px}
+.pill{display:inline-block;font-weight:900;color:#fff;background:var(--accent);padding:8px 24px;border-radius:999px;font-size:18px}
+h1{font-size:clamp(44px,9vw,72px);line-height:1.08;margin:18px 0 10px;font-weight:900}
+.lead{font-size:clamp(19px,3.6vw,24px);font-weight:700;max-width:600px;margin:0 auto}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;font-weight:900;font-size:21px;padding:15px 36px;border-radius:18px;border:3px solid var(--ink)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent-dark);border-bottom:5px solid var(--accent-dark)}
+.btn.ghost{background:#fff;color:var(--ink);border-bottom:5px solid var(--ink)}
+.btn:focus-visible{outline:4px solid var(--yellow);outline-offset:3px}
+.note{font-size:16px;margin-top:14px;color:var(--muted)}
+section{margin-top:46px}
+h2{font-size:30px;margin:0 0 14px;font-weight:900;text-align:center}
+.price{background:var(--card);border:4px solid var(--ink);border-radius:28px;padding:28px 24px;text-align:center}
+.price .big{font-size:clamp(54px,11vw,74px);font-weight:900;color:#c2482a;line-height:1}
+.price .sub{font-size:20px;font-weight:700;margin-top:8px}
+.price .small{font-size:17px;color:var(--muted);margin-top:10px}
 .grid{display:grid;gap:14px;grid-template-columns:1fr}
-@media(min-width:600px){.grid{grid-template-columns:1fr 1fr 1fr}}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr 1fr}}
 .card{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:20px}
+.card .num{display:inline-block;width:40px;height:40px;line-height:40px;text-align:center;border-radius:50%;background:var(--yellow);font-weight:900;border:3px solid var(--ink);margin-bottom:8px}
 .card h3{margin:0 0 6px;font-size:20px;font-weight:900}
 .card p{margin:0;font-size:17px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .chip{background:var(--card);border:3px solid var(--ink);border-radius:999px;padding:8px 18px;font-weight:700;font-size:17px}
+.board{background:var(--mint);border:3px solid var(--ink);border-radius:22px;padding:20px 22px;margin-top:14px}
+.board p{margin:0;font-size:18px}
 .box{background:var(--card);border:4px solid var(--ink);border-radius:28px;padding:28px;text-align:center}
 .box img{width:200px;height:200px;max-width:100%}
 .url{display:inline-block;direction:ltr;font-weight:900;font-size:24px;background:var(--yellow);padding:6px 18px;border-radius:14px;margin-top:10px}
-footer{margin:52px 0 30px;text-align:center;font-size:15px}
-footer a{color:var(--ink)}
+.trust{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.trust span{font-size:16px;font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px}
+details{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px 18px;margin-top:10px}
+summary{font-weight:900;cursor:pointer;font-size:18px}
+details p{margin:8px 0 0;font-size:17px}
+footer{margin:52px 0 34px;text-align:center;font-size:16px}
+footer a{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -42,12 +58,39 @@ footer a{color:var(--ink)}
   <header>
     <div class="blob b1" aria-hidden="true"></div>
     <div class="blob b2" aria-hidden="true"></div>
-    <span class="pill">הרשמה פתוחה</span>
+    <div class="blob b3" aria-hidden="true"></div>
+    <span class="pill">נפתחת ביום רביעי, 2.12</span>
     <h1>בקצב שלי לומדים</h1>
     <p class="lead">אפליקציה לילדים מגן עד כיתה ד׳, שלומדים בקצב שלהם, בלי לחץ ובכיף.</p>
-    <a class="cta" href="https://beketzevsheli.co.il/#register">להרשמה</a>
+    <div class="ctas">
+      <a class="btn primary" href="https://beketzevsheli.co.il/#register">להרשמה</a>
+      <a class="btn ghost" href="#how">איך זה עובד</a>
+    </div>
     <p class="note">14 יום להתנסות. לא מתאים? כל הכסף חוזר.</p>
   </header>
+
+  <section aria-labelledby="h-price">
+    <h2 id="h-price">מחיר</h2>
+    <div class="price">
+      <div class="big">299 ₪</div>
+      <div class="sub">לשנה, עד 2 ילדים. מחיר השקה עד 31.12, ואחר כך 379 ₪</div>
+      <div class="small">או 39 ₪ לחודש, בלי התחייבות. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה.</div>
+    </div>
+    <div class="trust">
+      <span>בלי פרסומות</span>
+      <span>בלי לשתף מידע עם אף אחד</span>
+      <span>עובד גם בלי אינטרנט</span>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="h-how">
+    <h2 id="h-how">איך זה עובד</h2>
+    <div class="grid">
+      <div class="card"><span class="num">1</span><h3>נרשמים באתר</h3><p>ממלאים פרטים קצרים, ובוחרים מסלול. התשלום בביט.</p></div>
+      <div class="card"><span class="num">2</span><h3>מקבלים קוד הפעלה</h3><p>בוואטסאפ או במייל, עם קישור להורדה.</p></div>
+      <div class="card"><span class="num">3</span><h3>מתחילים ללמוד</h3><p>עשר עד עשרים דקות ביום, בפרקים קצרים עם הקראה ועידוד.</p></div>
+    </div>
+  </section>
 
   <section aria-labelledby="h-what">
     <h2 id="h-what">מה יש באפליקציה</h2>
@@ -59,15 +102,27 @@ footer a{color:var(--ink)}
       <span class="chip" role="listitem">אנגלית</span>
       <span class="chip" role="listitem">מבחנים</span>
     </div>
+    <p class="note" style="text-align:center">לגן חובה ולכיתות א׳–ד׳, לפי תוכנית הלימודים.</p>
+    <div class="board">
+      <p><b>לוח התארגנות בקצב שלי:</b> לוח לבוקר, צהריים וערב, שהילדים מסמנים בעצמם. עם המנוי השנתי הוא עולה 75 ₪, תשלום חד־פעמי.</p>
+    </div>
   </section>
 
-  <section aria-labelledby="h-how">
-    <h2 id="h-how">למה ילדים אוהבים את זה</h2>
+  <section aria-labelledby="h-why">
+    <h2 id="h-why">למה ילדים אוהבים את זה</h2>
     <div class="grid">
       <div class="card"><h3>פרקים קצרים</h3><p>עשר עד עשרים דקות ביום, עם הפסקות תנועה והקראה.</p></div>
-      <div class="card"><h3>עידוד אחרי כל תשובה</h3><p>גם אחרי טעות, הילד מקבל רמז ועוד ניסיון, בלי לחץ ובלי השוואות.</p></div>
-      <div class="card"><h3>רמה שמתאימה לילד</h3><p>האפליקציה עולה איתו יחד, מהקל לקשה, ומשלבת את החומר של הכיתה שלו.</p></div>
+      <div class="card"><h3>עידוד אחרי כל תשובה</h3><p>גם אחרי טעות יש רמז ועוד ניסיון, בלי לחץ ובלי השוואות.</p></div>
+      <div class="card"><h3>רמה שמתאימה לילד</h3><p>האפליקציה עולה איתו יחד, מהקל לקשה, לפי החומר של הכיתה שלו.</p></div>
     </div>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <h2 id="h-faq">שאלות נפוצות</h2>
+    <details><summary>הילד עוד לא קורא. זה מתאים?</summary><p>כן. כל שאלה נקראת בקול, עם ניקוד, ובגן התשובות הן תמונות.</p></details>
+    <details><summary>איך מבטלים?</summary><p>בכל עת. ב-14 הימים הראשונים מקבלים החזר מלא. אחר כך, במנוי חודשי לא מעבירים את התשלום של החודש הבא, ובמנוי שנתי מקבלים החזר יחסי.</p></details>
+    <details><summary>צריך אינטרנט?</summary><p>צריך אינטרנט להורדה ולהרשמה. אחר כך האפליקציה עובדת גם בלי אינטרנט.</p></details>
+    <details><summary>על אילו מכשירים זה עובד?</summary><p>טלפון, טאבלט ומחשב, עד 4 מכשירים לכל משפחה.</p></details>
   </section>
 
   <section aria-labelledby="h-reg">
@@ -76,12 +131,13 @@ footer a{color:var(--ink)}
       <p style="margin:0 0 10px;font-size:20px;font-weight:700">נרשמים באתר, או סורקים את הקוד עם המצלמה של הטלפון</p>
       <img src="qr.svg" alt="קוד QR לאתר ההרשמה">
       <div><span class="url">beketzevsheli.co.il</span></div>
-      <p style="margin:18px 0 0"><a class="cta" href="https://beketzevsheli.co.il/#register">להרשמה עכשיו</a></p>
+      <p style="margin:18px 0 0"><a class="btn primary" href="https://beketzevsheli.co.il/#register">להרשמה עכשיו</a></p>
     </div>
   </section>
 
   <footer>
-    <p>שאלות? <a href="https://beketzevsheli.co.il/#contact">צור קשר</a> · <a href="https://beketzevsheli.co.il/">לאתר המלא</a></p>
+    <p>שאלות? וואטסאפ <a dir="ltr" href="https://wa.me/972508433855">050-8433855</a> · <a href="mailto:osnatgag@gmail.com">osnatgag@gmail.com</a></p>
+    <p><a href="https://beketzevsheli.co.il/">לאתר המלא</a></p>
   </footer>
 </div>
 </body>
