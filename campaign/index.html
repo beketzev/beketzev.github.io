@@ -49,6 +49,12 @@ h2{font-size:30px;margin:0 0 14px;font-weight:900;text-align:center}
 details{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px 18px;margin-top:10px}
 summary{font-weight:900;cursor:pointer;font-size:18px}
 details p{margin:8px 0 0;font-size:17px}
+.shots{display:grid;gap:14px;grid-template-columns:1fr;margin-top:26px}
+.shots img{width:100%;height:auto;display:block;background:#fff;border:3px solid var(--ink);border-radius:20px}
+.shots.three{grid-template-columns:1fr}
+@media(min-width:620px){.shots.three{grid-template-columns:repeat(3,1fr)}.shots.two{grid-template-columns:1fr 1fr}.shots.six{grid-template-columns:repeat(3,1fr)}}
+.shots figure{margin:0}
+.shots figcaption{text-align:center;font-weight:700;font-size:16px;margin-top:8px;color:var(--muted)}
 footer{margin:52px 0 34px;text-align:center;font-size:16px}
 footer a{color:var(--ink);font-weight:700}
 </style>
@@ -69,6 +75,11 @@ footer a{color:var(--ink);font-weight:700}
     <p class="note">14 יום להתנסות. לא מתאים? כל הכסף חוזר.</p>
   </header>
 
+  <div class="shots three">
+    <figure><img src="../img/home.webp" alt="מסך הבית של האפליקציה" loading="lazy"></figure>
+    <figure><img src="../img/gan-q.webp" alt="שאלה בגן עם תמונות" loading="lazy"></figure>
+    <figure><img src="../img/rocket.webp" alt="חללית ההתקדמות" loading="lazy"></figure>
+  </div>
   <section aria-labelledby="h-price">
     <h2 id="h-price">מחיר</h2>
     <div class="price">
@@ -92,6 +103,10 @@ footer a{color:var(--ink);font-weight:700}
     </div>
   </section>
 
+  <div class="shots two">
+    <figure><img src="../img/ladder.webp" alt="סולם השלבים" loading="lazy"></figure>
+    <figure><img src="../img/heart.webp" alt="פינת הלב" loading="lazy"></figure>
+  </div>
   <section aria-labelledby="h-what">
     <h2 id="h-what">מה יש באפליקציה</h2>
     <div class="chips" role="list">
@@ -108,6 +123,14 @@ footer a{color:var(--ink);font-weight:700}
     </div>
   </section>
 
+  <div class="shots six">
+    <figure><img src="../img/curriculum.webp" alt="תוכנית הלימודים לפי כיתה" loading="lazy"></figure>
+    <figure><img src="../img/math-map.webp" alt="מפת החשבון" loading="lazy"></figure>
+    <figure><img src="../img/cursive.webp" alt="כתב יד באצבע" loading="lazy"></figure>
+    <figure><img src="../img/write.webp" alt="כתיבה לפי סוגה" loading="lazy"></figure>
+    <figure><img src="../img/eng-story.webp" alt="סיפור באנגלית" loading="lazy"></figure>
+    <figure><img src="../img/science.webp" alt="מדעים" loading="lazy"></figure>
+  </div>
   <section aria-labelledby="h-why">
     <h2 id="h-why">למה ילדים אוהבים את זה</h2>
     <div class="grid">
@@ -117,6 +140,10 @@ footer a{color:var(--ink);font-weight:700}
     </div>
   </section>
 
+  <div class="shots two">
+    <figure><img src="../img/board.webp" alt="לוח ההתארגנות" loading="lazy"></figure>
+    <figure><img src="../img/parents.webp" alt="אזור ההורים" loading="lazy"></figure>
+  </div>
   <section aria-labelledby="h-faq">
     <h2 id="h-faq">שאלות נפוצות</h2>
     <details><summary>הילד עוד לא קורא. זה מתאים?</summary><p>כן. כל שאלה נקראת בקול, עם ניקוד, ובגן התשובות הן תמונות.</p></details>
@@ -125,6 +152,11 @@ footer a{color:var(--ink);font-weight:700}
     <details><summary>על אילו מכשירים זה עובד?</summary><p>טלפון, טאבלט ומחשב, עד 4 מכשירים לכל משפחה.</p></details>
   </section>
 
+  <div class="shots three">
+    <figure><img src="../img/tests.webp" alt="מבחנים" loading="lazy"></figure>
+    <figure><img src="../img/q-pairs.webp" alt="שאלות התאמה" loading="lazy"></figure>
+    <figure><img src="../img/q-line.webp" alt="שאלה בשורה" loading="lazy"></figure>
+  </div>
   <section aria-labelledby="h-reg">
     <h2 id="h-reg">להרשמה</h2>
     <div class="box">
