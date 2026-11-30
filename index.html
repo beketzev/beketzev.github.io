@@ -103,6 +103,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .core .ic{font-size:1.7rem;display:block;margin-bottom:6px}.core h3{margin:0 0 6px;font-size:1.12rem}.core p{margin:0;color:var(--ink2,inherit)}
 @media (max-width:960px){.core-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.core-grid{grid-template-columns:1fr;gap:10px}.core{padding:14px 16px}}
+/* the numbers of what is inside: one row on a wide screen, two columns on a phone (the first across) */
+.nums{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.nums li{background:var(--lav);border-radius:14px;padding:12px 10px;text-align:center;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nums b{font-family:var(--f-display);font-weight:400;font-size:1.55rem;line-height:1.1;color:var(--grape-ink)}
+.nums span{font-size:.9rem;line-height:1.35;color:var(--muted)}
+@media (max-width:720px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums li:first-child{grid-column:1/-1}}
 .more-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .more{display:flex;flex-direction:column;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px;text-decoration:none;color:var(--ink);min-width:0;transition:border-color .15s,transform .15s}
 .more:hover{border-color:var(--grape);transform:translateY(-2px)}
@@ -549,7 +555,14 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
         <article class="core"><span class="ic" aria-hidden="true">📝</span><h3>מבחנים לבית הספר</h3><p>מדביקים את ההודעה של המורה, ומקבלים מבחן מותאם בחמישה מקצועות. <a href="#tests">איך זה עובד</a></p></article>
         <article class="core"><span class="ic" aria-hidden="true">🎯</span><h3>בנוי לילדים שקשה להם להתרכז</h3><p>פרקים קצרים, כל שאלה נקראת בקול, רמז לפני תשובה, והפסקות תנועה. <a href="#adv">כל היתרונות</a></p></article>
       </div>
-      <p class="sub also">ועוד: אנגלית ומדעים לפי כיתה, ובגן יער של עולמות. <a href="#subjects">כל המקצועות לפי כיתה</a></p>
+      <ul class="nums" aria-label="כמה יש באפליקציה">
+        <li><b>150,000+</b><span>שאלות בחשבון ובהנדסה</span></li>
+        <li><b>69,000+</b><span>שאלות בשפה ובקריאה</span></li>
+        <li><b>37</b><span>סיפורי קריאה מדורגים</span></li>
+        <li><b>48</b><span>שיעורי מדעים</span></li>
+        <li><b>31</b><span>איים באנגלית</span></li>
+      </ul>
+      <p class="sub also">ועוד: אנגלית ומדעים לפי כיתה, ובגן יער של עולמות. <a href="#subjects">כל המקצועות לפי כיתה</a> · <a href="#bank">כמה שאלות יש, ואיך נבחרת הרמה</a></p>
     </div>
   </section>
 
@@ -1277,7 +1290,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
     <h2>בשביל מה</h2>
     <p>כדי לתת את השירות, להתאים את השלב לכל ילד, להראות להורים את ההתקדמות, לגבות תשלום ולתת שירות לקוחות. אנחנו לא מוכרים ולא מעבירים מידע לאחרים, חוץ מספקי שירות שעובדים בשבילנו (אחסון) ורק במידה הנדרשת.</p>
     <h2>איפה המידע נשמר</h2>
-    <p>ההתקדמות נשמרת במכשיר. כשנפתח חשבון, היא נשמרת גם בענן אצל <span class="fill">ספק האחסון</span>, כדי לעבור בין מכשירים. המידע נשמר כל עוד החשבון פעיל, ונמחק <span class="fill">תוך X ימים</span> אחרי סגירתו.</p>
+    <p>ההתקדמות נשמרת במכשיר. כשנפתח חשבון, היא נשמרת גם בענן אצל Google, בשירות Firebase, כדי לעבור בין מכשירים. המידע נשמר כל עוד החשבון פעיל, ונמחק <span class="fill">תוך X ימים</span> אחרי סגירתו.</p>
     <h2>הזכויות שלכם</h2>
     <p>אפשר לבקש לראות את המידע, לתקן אותו או למחוק אותו, לפי חוק הגנת הפרטיות. פונים בטופס <a href="#contact">צור קשר</a>, או במייל <span dir="ltr">osnatgag@gmail.com</span>.</p>
     <h2>אבטחה</h2>
@@ -1301,7 +1314,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
     <h2>מגבלות ידועות</h2>
     <p>חלק מהפעילויות, כמו כתיבת אות עם האצבע, מבוססות על מגע. אנחנו עובדים על חלופות.</p>
     <h2>רכז/ת נגישות</h2>
-    <p><span class="fill">שם</span>, <span dir="ltr">053-2280352</span>, <span dir="ltr">osnatgag@gmail.com</span>. אפשר לפנות גם בטופס <a href="#contact">צור קשר</a>.</p>
+    <p>אסנת, <span dir="ltr">053-2280352</span>, <span dir="ltr">osnatgag@gmail.com</span>. אפשר לפנות גם בטופס <a href="#contact">צור קשר</a>.</p>
     <p class="note">עודכן: נובמבר 2026.</p>
   </div>
 </main>
