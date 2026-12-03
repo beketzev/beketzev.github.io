@@ -14,6 +14,8 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys()
     .then(function (keys) { return Promise.all(keys.filter(function (k) { return k.indexOf('bk-') === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); })); })
+    .then(function () { return caches.open(CACHE); })   // drop any voice index or recording an older version kept
+    .then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.filter(function (r) { return /\/audio\//.test(new URL(r.url).pathname); }).map(function (r) { return c.delete(r); })); }); })
     .then(function () { return self.clients.claim(); }));
 });
 function pageOf(url) {
@@ -23,6 +25,7 @@ function pageOf(url) {
 self.addEventListener('fetch', function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (/\/audio\/index[^/]*\.json$/.test(url.pathname)) return;   // the voice index always comes fresh from the network, never from this cache
   var page = pageOf(url);
   e.respondWith(caches.open(CACHE).then(function (c) {
     if (page) {   // a page: the network first (up to 3.5 seconds), else the cached copy
