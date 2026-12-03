@@ -1,9 +1,9 @@
 // בקצב שלי – the app's offline cache. Everything is stored on install. A page (the small entry page of the app, a game or the board)
 // is taken from the network when there is one, so a new version arrives, and from the cache when there is none or it is slow.
 // The encrypted app files are named by their content, so a cached copy is always the right one.
-var VERSION = 'd7aadf530a';
+var VERSION = 'ad3ec82e21';
 var CACHE = 'bk-' + VERSION;
-var FILES = ["./", "index.html", "board.html", "forest.html", "jungle.html", "miaomi.html", "reader.html", "tower.html", "board-f857679d34.bin", "board.webmanifest", "forest-d2d157bf43.bin", "icons/apple-touch-icon.png", "icons/board-192.png", "icons/board-512.png", "icons/board-apple-touch-icon.png", "icons/board-maskable-512.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/sc-forest.png", "icons/sc-jungle.png", "icons/sc-miaomi.png", "icons/sc-reader.png", "icons/sc-tower.png", "index-9a8dd00ca5.bin", "inflate.js", "jungle-6ab64cdd1e.bin", "manifest.webmanifest", "miaomi-8d7470b6fc.bin", "reader-2d3caca940.bin", "tower-3d8c882fb9.bin"];
+var FILES = ["./", "index.html", "board.html", "forest.html", "jungle.html", "miaomi.html", "reader.html", "tower.html", "board-f857679d34.bin", "board.webmanifest", "forest-37fa7859fa.bin", "icons/apple-touch-icon.png", "icons/board-192.png", "icons/board-512.png", "icons/board-apple-touch-icon.png", "icons/board-maskable-512.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/sc-forest.png", "icons/sc-jungle.png", "icons/sc-miaomi.png", "icons/sc-reader.png", "icons/sc-tower.png", "index-8f268f6a73.bin", "inflate.js", "jungle-376f428f8b.bin", "manifest.webmanifest", "miaomi-0dc3bde2e6.bin", "reader-355cb3d028.bin", "tower-8917decc3b.bin"];
 var PAGES = ["index.html", "tower.html", "reader.html", "jungle.html", "miaomi.html", "forest.html", "board.html"];
 
 self.addEventListener('install', function (e) {
