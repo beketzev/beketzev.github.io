@@ -320,14 +320,17 @@ function drawPend(){
   $('#pendcard').hidden = !PEND.length; $('#pendn').textContent = PEND.length ? PEND.length + ' ממתינות' + (late ? ', ' + late + ' בלי תשלום יותר מיום' : '') : '';
   $('#pendlist').innerHTML = PEND.map(function(p){
     var lt = lateP(p);
-    return '<div class="fam ' + (lt ? 'over' : 'soon') + '" data-pid="' + esc(p.id) + '"><div class="t"><b>' + esc(p.name) + '</b><span class="tag">' + esc(PPLAN[p.plan] || p.plan) + '</span>' + (+p.total ? '<span class="tag soon">לתשלום: ' + (+p.total) + ' ₪</span>' : '<span class="tag">בלי תשלום</span>') + (+p.board === 1 ? '<span class="tag brd">לוח התארגנות</span>' : '') + (lt ? '<span class="tag over">לא שולם ' + ago(+p.created) + '</span>' : '') + '</div>'
+    return '<div class="fam ' + (lt ? 'over' : 'soon') + '" data-pid="' + esc(p.id) + '"><div class="t"><b>' + esc(p.name) + '</b><span class="tag">' + esc(PPLAN[p.plan] || p.plan) + '</span>' + (earlyP(p) ? '<span class="tag brd">⭐ הרשמה מוקדמת, עוד בלי תשלום</span><span class="tag">המחיר שבחרו: ' + (+p.total || 0) + ' ₪</span>' : +p.total ? '<span class="tag soon">לתשלום: ' + (+p.total) + ' ₪</span>' : '<span class="tag">בלי תשלום</span>') + (+p.board === 1 ? '<span class="tag brd">לוח התארגנות</span>' : '') + (lt ? '<span class="tag over">לא שולם ' + ago(+p.created) + '</span>' : '') + '</div>'
       + '<div class="meta">' + esc(p.phone) + (p.city ? ' · ' + esc(p.city) : '') + (p.email ? ' · ' + esc(p.email) : '') + ' · נרשמו ' + fmt(+p.created) + '<br>ילדים: ' + esc(p.kidsTxt || (+p.kids || 1)) + (p.coupon ? ' · קופון: ' + esc(p.coupon) : '') + (p.heard ? ' · הגיעו דרך: ' + esc(p.heard) : '') + (p.ref ? ' (המליץ: ' + esc(p.ref) + ')' : '') + '</div>'
-      + '<div class="tools"><button class="go" data-p="ok">' + (+p.total ? 'התשלום הגיע ✓ ליצור קוד' : 'ליצור קוד') + '</button>' + (+p.total && waOf(p.phone) ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(waOf(p.phone, nudge(p))) + '">💬 תזכורת בוואטסאפ</a>' : '') + '<button class="bad" data-p="del">מחיקה</button></div></div>'; }).join('');
+      + '<div class="tools"><button class="go" data-p="ok">' + (earlyP(p) ? 'ליצור קוד (בלי תשלום)' : +p.total ? 'התשלום הגיע ✓ ליצור קוד' : 'ליצור קוד') + '</button>' + (earlyP(p) && waOf(p.phone) ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(waOf(p.phone, hello(p))) + '">💬 לכתוב להם בוואטסאפ</a>' : +p.total && waOf(p.phone) ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(waOf(p.phone, nudge(p))) + '">💬 תזכורת בוואטסאפ</a>' : '') + '<button class="bad" data-p="del">מחיקה</button></div></div>'; }).join('');
 }
 // a registration that waits for the payment more than a day: marked, with a reminder ready for WhatsApp
-function lateP(p){ return +p.total > 0 && Date.now() - (+p.created || Date.now()) > DAY; }
+// an early registration (before the business opens) pays nothing yet: never late, and its WhatsApp line is a hello, not a payment reminder
+function earlyP(p){ return p.src === 'early' || p.coupon === 'הרשמה מוקדמת'; }
+function lateP(p){ return !earlyP(p) && +p.total > 0 && Date.now() - (+p.created || Date.now()) > DAY; }
 function ago(t){ var h = Math.floor((Date.now() - t) / 36e5); return h < 48 ? 'כבר ' + h + ' שעות' : 'כבר ' + Math.floor(h / 24) + ' ימים'; }
 function waOf(phone, text){ var ph = String(phone || '').replace(/\D/g, ''); if(ph.charAt(0) === '0') ph = '972' + ph.slice(1); if(ph.length < 11) return ''; return 'https://wa.me/' + ph + (text ? '?text=' + encodeURIComponent(text) : ''); }
+function hello(p){ return 'שלום ' + p.name + ', כאן "בקצב שלי לומדים" 😊 תודה שנרשמתם להרשמה המוקדמת! '; }
 function nudge(p){ return 'שלום ' + p.name + ', כאן "בקצב שלי לומדים" 😊 ראינו שנרשמתם, ותודה! כדי להפעיל את המנוי נשאר רק להעביר בביט ' + (+p.total) + ' ₪ למספר ' + BIT + ', ובהערה את השם שלכם. מיד אחרי התשלום נשלח לכם את הקישור ואת קוד ההפעלה. יש שאלה? אפשר לענות כאן.'; }
 
 // ---------- cancellation notices from the site ----------
