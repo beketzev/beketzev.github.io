@@ -367,7 +367,8 @@ $('#pendlist').addEventListener('click', async function(e){ var b = e.target.clo
   b.disabled = true; b.textContent = 'יוצרים קוד…';
   try{ await approve(p); }catch(x){ $('#sum').textContent = 'לא עבד: ' + (x.msg || ''); b.disabled = false; b.textContent = 'לנסות שוב'; }
 });
-$('#copyrules2').addEventListener('click', function(){ var a = lsGet('bk.admin', {}); copy(rulesFor(a.uid || ''), $('#rmsg'), null, 'הכללים הועתקו ✓ עכשיו מדביקים אותם ב־Firebase ולוחצים Publish.'); });
+var RULES_V = 'v63-city';   // raise it whenever firestore.rules changes
+$('#copyrules2').addEventListener('click', function(){ var a = lsGet('bk.admin', {}); copy(rulesFor(a.uid || ''), $('#rmsg'), null, 'הכללים הועתקו ✓ עכשיו מדביקים אותם ב־Firebase ולוחצים Publish.'); lsSet('bk.rulesv', RULES_V); });
 
 // ---------- the families ----------
 var ALL = [], USE = {}, FILTER = 'all', CITY = '';
@@ -384,7 +385,7 @@ async function load(){
   try{ MSGALL = (await list('msgs')).sort(newest); }catch(e){ MSGALL = []; denied = denied || !!e.denied; }
   try{ await get('cfg/rules5'); }catch(e){ denied = denied || !!e.denied; }      // the newest rules (the routine board's sync) are in
   PEND = PENDALL.filter(function(p){ return !p.st; }); CX = CXALL.filter(function(c){ return +c.done !== 1; }); MSG = MSGALL.filter(function(m){ return +m.done !== 1; });
-  $('#rulescard').hidden = !denied;
+  $('#rulescard').hidden = !denied && lsGet('bk.rulesv', '') === RULES_V;   // also once after the rules change (the site's new fields are refused until they are pasted)
   drawCx(); drawPend(); drawMsg(); draw(); try{ drawRep(); }catch(e){ $('#rep').innerHTML = '<p class="note">לא הצלחנו לחשב את הדוחות: ' + esc(e.message || e) + '</p>'; }
 }
 function draw(){

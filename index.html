@@ -1617,8 +1617,12 @@ async function regSend(C){
     kids:int(C.n), kidsTxt:str(kids.join(', '), 400), board:int(C.solo || C.board || (C.gift && C.c.b) ? 1 : 0), coupon:str(EARLY_ON() ? 'הרשמה מוקדמת' : C.test ? 'בדיקה: 1 ₪' : C.c ? $('#r-code').value.trim().toUpperCase() : '', 40),
     gm:int(C.gift ? (C.c.m || 0) : 0), total:int(C.total), heard:str(REG.heard, 40), ref:str(REG.heard === 'חבר או חברה' ? $('#r-ref').value.trim() : '', 20),
     news:int($('#r-news').checked ? 1 : 0), created:int(Date.now()), src:str(EARLY_ON() ? 'early' : C.test ? 'test' : 'site', 10)};
-  try{ const r = await fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(F.projectId) + '/databases/(default)/documents/pending?key=' + encodeURIComponent(F.apiKey),
-      {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({fields:f})}); if(r.ok) regNotify(C, plan); return r.ok; }catch(e){ return false; }
+  const put = fields => fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(F.projectId) + '/databases/(default)/documents/pending?key=' + encodeURIComponent(F.apiKey),
+      {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({fields})});
+  try{ let r = await put(f);
+    // rules pasted before the city field was added refuse it: the registration still goes in, with the city at the head of the kids line
+    if(!r.ok && f.city.stringValue){ const g = Object.assign({}, f); delete g.city; g.kidsTxt = str('עיר: ' + f.city.stringValue + ' · ' + f.kidsTxt.stringValue, 400); r = await put(g); }
+    if(r.ok) regNotify(C, plan); return r.ok; }catch(e){ return false; }
 }
 // ---------- a short mail to the owner on every registration, so none waits unseen (no names, phones or mails in it) ----------
 function regNotify(C, plan){
