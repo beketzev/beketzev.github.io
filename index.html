@@ -429,6 +429,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 .vids figcaption{font-weight:700;text-align:center;color:var(--ink)}
 @media (max-width:760px){.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.vids figure{scroll-snap-align:center}}
 [hidden]{display:none!important}
+.test-pay{background:var(--hint);border:2px dashed var(--hint-line);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-weight:600}
 .pay-box{background:var(--hint);border:2px solid var(--hint-line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .link-pay{margin-bottom:10px}.link-pay .row-btns{display:flex;flex-direction:column;gap:8px}.link-pay .row-btns .btn{text-align:center}.pay-or{margin:0 0 2px;font-weight:700}
 .pay-amt{margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
@@ -1055,6 +1056,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
       <li data-s="1">1. מסלול</li><li data-s="2">2. ההורה</li><li data-s="3">3. הילדים</li><li data-s="4">4. סיום</li>
     </ol>
     <form class="form" id="reg" novalidate>
+      <p class="test-pay" id="test-pay" role="status" hidden>🧪 מצב בדיקה: נרשמים כרגיל, ומשלמים רק 1 ₪ כדי לבדוק שהתשלום, המסמך והקישורים עובדים. זאת לא הרשמה אמיתית.</p>
       <fieldset data-step="1">
         <legend>איזה מסלול?</legend>
         <div class="choice" id="plan-choice">
@@ -1345,6 +1347,7 @@ const SITE = {
     'm:44': 'https://mrng.to/HyBg2hPMeg',
     'm:49': 'https://mrng.to/BCjfDkgJJx',
     'b:150': 'https://mrng.to/lyyS6U76xW',
+    't:1': '',          // the owner's test page in Morning (1 ₪): opened only by beketzevsheli.co.il/?test=1
     'y:379': 'https://mrng.to/s94qese0Go',
     'y:454': 'https://mrng.to/nMiUuOlThO',
     'y:429': 'https://mrng.to/70M29mBVlf',
@@ -1464,6 +1467,9 @@ dqDraw();
 
 // ---------- registration: four short steps ----------
 const REG = {step:1, plan:'y', heard:'', kids:1, board:false, code:null};
+// a hidden test of the whole way, for the owner: the page opened with ?test=1 pays 1 ₪ in its own link ('t:1'), and is marked as a test everywhere
+const TEST = /(^|[?&])test=1(&|$)/.test(location.search.slice(1));
+if(TEST) $('#test-pay').hidden = false;
 const LAUNCH = Date.now() < Date.parse('2027-01-01T00:00:00+02:00');                  // the launch price: the first year of the yearly plan, for families joining until 31.12.2026
 const PRICE = {m:39, y:LAUNCH ? 299 : 379, b:0}, PRICE_REG = {m:39, y:379, b:0}, EXTRA = {m:5, y:50, b:0}, BOARD = 75, BOARD_SOLO = 150;   // the board: 75 with the yearly plan, 150 on its own (plan b), never with the monthly plan
 const planPrice = (plan, kids, base) => (base || PRICE)[plan] + Math.max(0, kids - 2) * EXTRA[plan];
@@ -1483,7 +1489,8 @@ const dateTxt = d => d.split('-').reverse().join('.');
 const codeTxt = c => c.t === 'g' ? 'הקופון הופעל: המנוי בלי תשלום ' + forTxt(c.m) + ', לכל הילדים במשפחה' + (c.b ? ', וגם לוח ההתארגנות' : '')
   : launchWins(c) ? 'הקופון תקין, אבל מחיר ההשקה כבר נמוך ממנו: ' + PRICE.y + ' ₪ לשנה במקום ' + PRICE_REG.y + ' ₪. לכן הוא לא מוריד עוד' + (REG.plan === 'y' ? '.' : ', והוא חל רק על המנוי השנתי.')
   : 'קופון: ' + c.p + '% הנחה על המנוי השנתי' + (c.u ? ' (בתוקף עד ' + dateTxt(c.u) + ')' : '') + (REG.plan === 'y' ? '' : '. הוא חל רק על המנוי השנתי.');
-function charge(){ const n = REG.kids, c = REG.code, gift = !!(c && c.t === 'g'), pp = planPrice(REG.plan, n);
+function charge(){ const C = charge0(); return TEST ? Object.assign(C, {test:true, c:null, cOff:false, gift:false, solo:false, sub:1, board:0, total:1}) : C; }
+function charge0(){ const n = REG.kids, c = REG.code, gift = !!(c && c.t === 'g'), pp = planPrice(REG.plan, n);
   if(!gift && REG.plan === 'b') return {n, c:null, gift:false, pp:0, sub:0, board:BOARD_SOLO, total:BOARD_SOLO, solo:true};
   const cp = !gift && c && REG.plan === 'y' ? couponPrice(c, n) : null, cOff = cp != null && cp < pp;
   const sub = gift ? 0 : cOff ? cp : pp, board = REG.board && boardOk() && !(gift && c.b) ? (REG.plan === 'm' ? BOARD_SOLO : BOARD) : 0;
@@ -1556,10 +1563,11 @@ function regCheck(n){
   return true;
 }
 // what is paid: yearly or the board once; monthly every month (and the board once, on its own link)
-const payTxt = C => C.solo ? C.total + ' ₪, תשלום חד־פעמי' : REG.plan === 'm' ? C.sub + ' ₪ בחודש' + (C.board ? ', ועוד ' + C.board + ' ₪ פעם אחת על הלוח' : '') : C.total + ' ₪';
+const payTxt = C => C.test ? '1 ₪, תשלום בדיקה' : C.solo ? C.total + ' ₪, תשלום חד־פעמי' : REG.plan === 'm' ? C.sub + ' ₪ בחודש' + (C.board ? ', ועוד ' + C.board + ' ₪ פעם אחת על הלוח' : '') : C.total + ' ₪';
 // the parts to pay and their links; null when one of them has no link (then the family pays in Bit)
 function payLinks(C){
   if(!C.total || C.gift) return null;
+  if(C.test){ const u = String((SITE.pay || {})['t:1'] || ''); return /^https:\/\//.test(u) ? [{k:'t:1', t:'תשלום בדיקה', a:'1 ₪', u}] : null; }
   const P = C.solo ? [{k:'b:' + C.total, t:'לוח ההתארגנות', a:C.total + ' ₪'}] : REG.plan === 'y' ? [{k:'y:' + C.total, t:C.board ? 'מנוי שנתי ולוח התארגנות' : 'מנוי שנתי', a:C.total + ' ₪'}]
     : [{k:'m:' + C.sub, t:'מנוי חודשי', a:C.sub + ' ₪ בחודש'}].concat(C.board ? [{k:'b:' + C.board, t:'לוח ההתארגנות', a:C.board + ' ₪'}] : []);
   P.forEach(p => { p.u = String((SITE.pay || {})[p.k] || ''); });
@@ -1585,6 +1593,7 @@ function regText(C){ const kids = []; for(let i = 0; i < REG.kids; i++){ const n
     'מסלול: ' + (C.gift ? 'קוד קופון, ' + forTxt(C.c.m) : C.solo ? 'לוח התארגנות בלבד' : REG.plan === 'y' ? 'שנתי' : 'חודשי') + ', ' + C.n + (C.n === 1 ? ' ילד' : ' ילדים'), 'ילדים: ' + kids.join(', ')];
   if(C.c) L.push('קוד קופון: ' + $('#r-code').value.trim().toUpperCase() + (C.gift || C.cOff ? '' : REG.plan === 'y' ? ' (לא חל: מחיר ההשקה נמוך יותר)' : ' (לא חל: רק במנוי השנתי)'));
   L.push('לוח התארגנות: ' + (C.solo || C.board || (C.gift && C.c.b) ? 'כן' : 'לא'), 'לתשלום: ' + payTxt(C) + (payLinks(C) ? ' (בקישור לתשלום)' : ' (בביט)'));
+  if(C.test) L.push('🧪 זאת הרשמת בדיקה: תשלום של 1 ₪, לא הרשמה אמיתית');
   if(REG.heard) L.push('איך הגעתם: ' + REG.heard + (REG.heard === 'חבר או חברה' && ref ? ' (המליץ: ' + ref + ')' : ''));
   if($('#r-news').checked) L.push('מסכימים לקבל עדכונים וטיפים במייל');
   return L.join('\n'); }
@@ -1595,9 +1604,9 @@ async function regSend(C){
   const str = (v, n) => ({stringValue:String(v || '').slice(0, n)}), int = v => ({integerValue:String(Math.round(+v || 0))});
   const plan = C.gift ? 'g' : C.solo ? 'b' : REG.plan === 'm' ? 'm' : 'y';
   const f = {name:str($('#r-name').value.trim(), 60), city:str($('#r-city').value.trim(), 40), phone:str($('#r-phone').value.trim(), 20), email:str($('#r-email').value.trim(), 100), plan:str(plan, 2),
-    kids:int(C.n), kidsTxt:str(kids.join(', '), 400), board:int(C.solo || C.board || (C.gift && C.c.b) ? 1 : 0), coupon:str(C.c ? $('#r-code').value.trim().toUpperCase() : '', 40),
+    kids:int(C.n), kidsTxt:str(kids.join(', '), 400), board:int(C.solo || C.board || (C.gift && C.c.b) ? 1 : 0), coupon:str(C.test ? 'בדיקה: 1 ₪' : C.c ? $('#r-code').value.trim().toUpperCase() : '', 40),
     gm:int(C.gift ? (C.c.m || 0) : 0), total:int(C.total), heard:str(REG.heard, 40), ref:str(REG.heard === 'חבר או חברה' ? $('#r-ref').value.trim() : '', 20),
-    news:int($('#r-news').checked ? 1 : 0), created:int(Date.now()), src:str('site', 10)};
+    news:int($('#r-news').checked ? 1 : 0), created:int(Date.now()), src:str(C.test ? 'test' : 'site', 10)};
   try{ const r = await fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(F.projectId) + '/databases/(default)/documents/pending?key=' + encodeURIComponent(F.apiKey),
       {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({fields:f})}); if(r.ok) regNotify(C, plan); return r.ok; }catch(e){ return false; }
 }
@@ -1606,7 +1615,7 @@ function regNotify(C, plan){
   if(!SITE.notify) return;
   const P = {y:'מנוי שנתי', m:'מנוי חודשי', b:'לוח התארגנות לבד', g:'קוד מתנה'};
   const what = (P[plan] || plan) + (!C.solo && (C.board || (C.gift && C.c && C.c.b)) ? ' + לוח התארגנות' : '');
-  const body = {_subject:'בקצב שלי לומדים: הרשמה חדשה (' + what + ')', _template:'table', _captcha:'false',
+  const body = {_subject:(C.test ? '🧪 בדיקה · ' : '') + 'בקצב שלי לומדים: הרשמה חדשה (' + what + ')', _template:'table', _captcha:'false',
     'מה נרשם':what, 'סכום':C.total ? C.total + ' ₪' : 'בלי תשלום (' + (C.gift ? 'קוד מתנה' : 'קופון') + ')', 'ילדים':String(C.n),
     'קופון':C.c && !C.gift ? 'כן' : 'לא', 'שמעו עלינו':REG.heard || '-', 'מה עכשיו':'לבדוק שהתשלום הגיע, ולאשר בדף הניהול: ' + location.origin + '/admin/'};
   try{ fetch(SITE.notify, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(body)}).catch(() => {}); }catch(e){}   // no keepalive: the page stays open, and some phones refuse keepalive with a JSON body
