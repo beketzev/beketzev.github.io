@@ -493,7 +493,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 <main data-view="home">
   <div class="hanuka" id="hanuka" hidden>
     <div class="wrap hanuka-in">
-      <p><b>🕎 הטבת חנוכה: בקרוב עולים לאוויר, אל תפספסו!</b> נרשמים עכשיו בהרשמה מוקדמת, בלי לשלם כלום, ומקבלים <b>10% הנחה</b> על המנוי, למשפחות עם עד 2 ילדים. <b>רק עד מוצאי שבת, 12.12</b>. קוד ההטבה: <b class="hcode">חנוכה10</b></p>
+      <p><b>🕎 הטבת חנוכה: בקרוב עולים לאוויר, אל תפספסו!</b> נרשמים עכשיו בהרשמה מוקדמת, בלי לשלם כלום, ומקבלים <b>10% הנחה על המנוי השנתי</b>, למשפחות עם עד 2 ילדים. <b>רק עד מוצאי שבת, 12.12</b>. קוד ההטבה: <b class="hcode">חנוכה10</b></p>
       <a class="btn primary" href="#register" id="hanuka-go">להרשמה המוקדמת עם ההטבה</a>
     </div>
   </div>
@@ -1487,7 +1487,7 @@ const PRICE = {m:39, y:LAUNCH ? 299 : 379, b:0}, PRICE_REG = {m:39, y:379, b:0},
 const planPrice = (plan, kids, base) => (base || PRICE)[plan] + Math.max(0, kids - 2) * EXTRA[plan];
 // a discount coupon and the launch price never add up: the coupon is taken off the regular price, and the lower of the two is charged
 const couponPrice = (c, kids) => Math.round(planPrice('y', kids, PRICE_REG) * (100 - c.p) / 100);
-const earlyOk = c => !!(c && c.t === 'e' && EARLY_ON() && REG.kids <= (c.k || 2) && (REG.plan === 'y' || REG.plan === 'm'));
+const earlyOk = c => !!(c && c.t === 'e' && EARLY_ON() && REG.kids <= (c.k || 2) && REG.plan === 'y');   // the yearly plan only
 const launchWins = c => !!(c && c.t === 'c' && couponPrice(c, REG.kids) >= planPrice('y', REG.kids));
 if(!LAUNCH){ $$('[data-reg]').forEach(el => { el.innerHTML = el.getAttribute('data-reg'); }); $$('.launch-only').forEach(el => { el.hidden = true; }); }
 else $$('.after-launch').forEach(el => { el.hidden = true; });
@@ -1507,7 +1507,7 @@ const codeNorm = s => String(s || '').normalize('NFKC').toUpperCase().replace(/[
 async function codeHash(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('bkz:' + codeNorm(s))); return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join(''); }
 const forTxt = m => !m ? 'לתמיד' : m === 1 ? 'לחודש' : m === 12 ? 'לשנה' : m % 12 === 0 ? 'ל־' + (m / 12) + ' שנים' : 'ל־' + m + ' חודשים';
 const dateTxt = d => d.split('-').reverse().join('.');
-const codeTxt = c => c.t === 'e' ? (!EARLY_ON() ? 'הקופון הזה היה בתוקף רק בהרשמה המוקדמת.' : REG.kids > (c.k || 2) ? 'הקופון הזה למשפחות עם עד ' + (c.k || 2) + ' ילדים.' : REG.plan === 'b' ? 'הקופון חל על המנוי, השנתי או החודשי.' : '🕎 הטבת חנוכה להרשמה המוקדמת: ' + c.p + '% הנחה על המנוי, והמחיר נשמר לכם.')
+const codeTxt = c => c.t === 'e' ? (!EARLY_ON() ? 'הקופון הזה היה בתוקף רק בהרשמה המוקדמת.' : REG.kids > (c.k || 2) ? 'הקופון הזה למשפחות עם עד ' + (c.k || 2) + ' ילדים.' : REG.plan !== 'y' ? 'הטבת חנוכה חלה רק על המנוי השנתי.' : '🕎 הטבת חנוכה להרשמה המוקדמת: ' + c.p + '% הנחה על המנוי השנתי, והמחיר נשמר לכם.')
   : c.t === 'g' ? 'הקופון הופעל: המנוי בלי תשלום ' + forTxt(c.m) + ', לכל הילדים במשפחה' + (c.b ? ', וגם לוח ההתארגנות' : '')
   : launchWins(c) ? 'הקופון תקין, אבל מחיר ההשקה כבר נמוך ממנו: ' + PRICE.y + ' ₪ לשנה במקום ' + PRICE_REG.y + ' ₪. לכן הוא לא מוריד עוד' + (REG.plan === 'y' ? '.' : ', והוא חל רק על המנוי השנתי.')
   : 'קופון: ' + c.p + '% הנחה על המנוי השנתי' + (c.u ? ' (בתוקף עד ' + dateTxt(c.u) + ')' : '') + (REG.plan === 'y' ? '' : '. הוא חל רק על המנוי השנתי.');
