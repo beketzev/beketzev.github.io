@@ -129,6 +129,7 @@
     <section class="card" id="msgcard">
       <h2>💌 הודעות מהורים <span class="tag soon" id="msgn"></span></h2>
       <p class="note">הודעות ששלחו הורים מהאתר ומהאפליקציה. עונים בוואטסאפ או במייל, ומסמנים "נקרא". הכול נשמר גם בדוחות.</p>
+      <div class="tools"><button type="button" class="btn2" id="cqnew">📝 מבחן מותאם חדש</button></div>
       <div class="list" id="msglist"></div>
     </section>
 
@@ -488,7 +489,7 @@ function cqOpen(m){
 function cqPrompt(){
   var t = String(CQ.m && CQ.m.text || ''), g = /^(?:\[uid:[^\]]*\] )?([^·\n]*)/.exec(t), miss = /חסר: ([^\n]*)/.exec(t), msg = t.split('ההודעה של המורה:\n')[1] || '';
   return 'הכן מבחן תרגול ל"בקצב שלי לומדים", לילד או לילדה ב' + (g ? g[1].trim() : 'כיתה') + '.\n'
-    + 'החומר שחסר באפליקציה: ' + (miss ? miss[1] : '') + '\n' + (msg ? 'ההודעה של המורה:\n' + msg + '\n' : '')
+    + (miss ? 'החומר שחסר באפליקציה: ' + miss[1] + '\n' : '') + (msg ? 'ההודעה של המורה:\n' + msg + '\n' : t ? '' : 'החומר למבחן: [כאן מדביקים את ההודעה של המורה או את רשימת החומר]\n')
     + '\nכללים: 12 עד 20 שאלות, רק על החומר שבהודעה. 3 תשובות לכל שאלה, ורק אחת נכונה. עברית ברורה לגיל, בלי ניקוד, בלי שאלות שצריך בשבילן תמונה. לכל שאלה רמז קצר שלא מגלה את התשובה, והסבר קצר לתשובה הנכונה. מהקל אל הקשה.\n'
     + 'החזר רק JSON, בדיוק בפורמט הזה:\n{"title":"מבחן ב...: ...","qs":[{"q":"השאלה","o":["תשובה","תשובה","תשובה"],"a":0,"h":"רמז","ex":"הסבר"}]}';
 }
@@ -503,6 +504,7 @@ function cqParse(){
 }
 $('#cqjson').addEventListener('input', function(){ var r = cqParse(); $('#cqprev').textContent = r.err || (r.o ? '✓ ' + (r.o.qs.length === 1 ? 'שאלה אחת: ' : r.o.qs.length + ' שאלות. הראשונה: ') + r.o.qs[0].q : ''); if(r.o && r.o.title && !$('#cqtitle').value) $('#cqtitle').value = r.o.title; });
 $('#cqcopy').addEventListener('click', function(){ copy(cqPrompt(), $('#cqmsg'), null, 'ההוראה הועתקה ✓ מדביקים אותה בצ\'אט עם Claude.'); });
+$('#cqnew').addEventListener('click', function(){ cqOpen(null); });
 $('#cqclose').addEventListener('click', function(){ $('#cqcard').hidden = true; });
 $('#cqsend').addEventListener('click', async function(){
   var r = cqParse(), uid = $('#cqfam').value, b = this; if(!r.o){ $('#cqmsg').textContent = r.err || 'מדביקים קודם את מה ש־Claude החזיר.'; return; } if(!uid){ $('#cqmsg').textContent = 'בוחרים משפחה.'; return; }
