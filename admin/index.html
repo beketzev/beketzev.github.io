@@ -326,7 +326,7 @@ function drawPend(){
 }
 // a registration that waits for the payment more than a day: marked, with a reminder ready for WhatsApp
 // an early registration (before the business opens) pays nothing yet: never late, and its WhatsApp line is a hello, not a payment reminder
-function earlyP(p){ return p.src === 'early' || p.coupon === 'הרשמה מוקדמת'; }
+function earlyP(p){ return p.src === 'early' || String(p.coupon || '').indexOf('הרשמה מוקדמת') === 0; }
 function lateP(p){ return !earlyP(p) && +p.total > 0 && Date.now() - (+p.created || Date.now()) > DAY; }
 function ago(t){ var h = Math.floor((Date.now() - t) / 36e5); return h < 48 ? 'כבר ' + h + ' שעות' : 'כבר ' + Math.floor(h / 24) + ' ימים'; }
 function waOf(phone, text){ var ph = String(phone || '').replace(/\D/g, ''); if(ph.charAt(0) === '0') ph = '972' + ph.slice(1); if(ph.length < 11) return ''; return 'https://wa.me/' + ph + (text ? '?text=' + encodeURIComponent(text) : ''); }

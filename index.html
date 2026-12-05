@@ -429,6 +429,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 .vids figcaption{font-weight:700;text-align:center;color:var(--ink)}
 @media (max-width:760px){.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.vids figure{scroll-snap-align:center}}
 [hidden]{display:none!important}
+.hanuka{background:linear-gradient(90deg,#1e3a8a,#3b5bdb);color:#fff;padding-block:12px}.hanuka-in{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.hanuka p{margin:0;flex:1 1 280px;line-height:1.6}.hanuka .hcode{background:#ffd43b;color:#1e293b;border-radius:8px;padding:1px 8px;white-space:nowrap}.hanuka .btn{white-space:nowrap}
 .test-pay{background:var(--hint);border:2px dashed var(--hint-line);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-weight:600}
 .pay-box{background:var(--hint);border:2px solid var(--hint-line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .link-pay{margin-bottom:10px}.link-pay .row-btns{display:flex;flex-direction:column;gap:8px}.link-pay .row-btns .btn{text-align:center}.pay-or{margin:0 0 2px;font-weight:700}
@@ -490,6 +491,12 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 
 <!-- ============ the main page ============ -->
 <main data-view="home">
+  <div class="hanuka" id="hanuka" hidden>
+    <div class="wrap hanuka-in">
+      <p><b>🕎 הטבת חנוכה: בקרוב עולים לאוויר, אל תפספסו!</b> נרשמים עכשיו בהרשמה מוקדמת, בלי לשלם כלום, ומקבלים <b>10% הנחה</b> על המנוי, למשפחות עם עד 2 ילדים. קוד ההטבה: <b class="hcode">חנוכה10</b></p>
+      <a class="btn primary" href="#register" id="hanuka-go">להרשמה המוקדמת עם ההטבה</a>
+    </div>
+  </div>
   <section class="hero grid-paper" id="top">
     <div class="wrap hero-in">
       <div class="hero-txt">
@@ -1363,7 +1370,7 @@ const SITE = {
   notify: 'https://formsubmit.co/ajax/osnatgag@gmail.com',          // a short mail to the owner on every new registration (no names, phones or mails in it), through FormSubmit
   form: {url: '', name: '', back: '', kind: '', text: ''},           // the Google Form for messages (entry.NNN of each field)
   // codes: a fingerprint of each code (SHA-256 of "bkz:" + the code in capitals, without spaces or dashes), never the code itself
-  codes: [{"h": "8514009ba424d48eae104099e1e092eafdae0fc957bacc3fe9cb8a1ae545463c", "t": "g", "m": 1, "b": 1, "u": "2026-12-31"}, {"h": "7941fb58757e4ece00d1563883569e62237f9a39d7493abec88b5220e8836e75", "t": "c", "p": 10, "u": "2026-12-31"}, {"h": "56fab7be28f6347cbe5d7b9f89f97aa216a86c1af2f3453efde1d4f8c4c2aa45", "t": "c", "p": 10, "u": "2026-12-06"}, {"h": "9201828da306038fd520a53d13fad0c2cb48b130479ea8afd585299e9ce551e3", "t": "g", "m": 12, "b": 1, "u": "2027-12-31"}]
+  codes: [{"h": "8514009ba424d48eae104099e1e092eafdae0fc957bacc3fe9cb8a1ae545463c", "t": "g", "m": 1, "b": 1, "u": "2026-12-31"}, {"h": "7941fb58757e4ece00d1563883569e62237f9a39d7493abec88b5220e8836e75", "t": "c", "p": 10, "u": "2026-12-31"}, {"h": "56fab7be28f6347cbe5d7b9f89f97aa216a86c1af2f3453efde1d4f8c4c2aa45", "t": "c", "p": 10, "u": "2026-12-06"}, {"h": "9201828da306038fd520a53d13fad0c2cb48b130479ea8afd585299e9ce551e3", "t": "g", "m": 12, "b": 1, "u": "2027-12-31"}, {"h": "8c69e933eefc63e971f825800bea48554916e2dc170cb36e67ed9b8517de672f", "t": "e", "p": 10, "k": 2, "u": "2027-01-31"}]
 };
 const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
 const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1480,13 +1487,17 @@ const PRICE = {m:39, y:LAUNCH ? 299 : 379, b:0}, PRICE_REG = {m:39, y:379, b:0},
 const planPrice = (plan, kids, base) => (base || PRICE)[plan] + Math.max(0, kids - 2) * EXTRA[plan];
 // a discount coupon and the launch price never add up: the coupon is taken off the regular price, and the lower of the two is charged
 const couponPrice = (c, kids) => Math.round(planPrice('y', kids, PRICE_REG) * (100 - c.p) / 100);
+const earlyOk = c => !!(c && c.t === 'e' && EARLY_ON() && REG.kids <= (c.k || 2) && (REG.plan === 'y' || REG.plan === 'm'));
 const launchWins = c => !!(c && c.t === 'c' && couponPrice(c, REG.kids) >= planPrice('y', REG.kids));
 if(!LAUNCH){ $$('[data-reg]').forEach(el => { el.innerHTML = el.getAttribute('data-reg'); }); $$('.launch-only').forEach(el => { el.hidden = true; }); }
 else $$('.after-launch').forEach(el => { el.hidden = true; });
 if(Object.keys(SITE.pay || {}).some(k => /^https:\/\//.test(SITE.pay[k]))){ if(!EARLY_ON()) $('#reg-sub').textContent = 'תשלום באשראי או בביט בסוף ההרשמה. אפשר לבטל בכל עת.';
   $$('[data-card]').forEach(el => { el.textContent = el.getAttribute('data-card'); }); }   // with the card links in, the price cards say so too   // the links are in   // during the launch no coupon is offered: the launch price is the offer
 // early registration: the price list says it too (the prices stay; nothing is paid now)
-if(EARLY_ON()){ $$('.one-charge').forEach(el => { el.textContent = '⭐ עכשיו בהרשמה מוקדמת: נרשמים בלי לשלם, וניצור איתכם קשר עם קישור להצטרפות. המחיר שבוחרים נשמר.'; });
+if(EARLY_ON()){ $('#hanuka').hidden = false;
+  // the strip's button brings the code along: it waits in the coupon box, already checked
+  $('#hanuka-go').addEventListener('click', () => { const box = $('#code-box'); if(box) box.open = true; $('#r-code').value = 'חנוכה10'; codeTry(); });
+  $$('.one-charge').forEach(el => { el.textContent = '⭐ עכשיו בהרשמה מוקדמת: נרשמים בלי לשלם, וניצור איתכם קשר עם קישור להצטרפות. המחיר שבוחרים נשמר.'; });
   $$('[data-card^="בוחרים מסלול"]').forEach(el => { el.textContent = 'בוחרים מסלול וממלאים פרטים. בינתיים בלי תשלום: ניצור איתכם קשר.'; }); }
 // ---------- a code: only a fingerprint of each code is in this page. Until the payment is connected, a code changes the price shown here;
 // once it is, the check moves to the server. ----------
@@ -1494,13 +1505,14 @@ const codeNorm = s => String(s || '').normalize('NFKC').toUpperCase().replace(/[
 async function codeHash(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('bkz:' + codeNorm(s))); return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join(''); }
 const forTxt = m => !m ? 'לתמיד' : m === 1 ? 'לחודש' : m === 12 ? 'לשנה' : m % 12 === 0 ? 'ל־' + (m / 12) + ' שנים' : 'ל־' + m + ' חודשים';
 const dateTxt = d => d.split('-').reverse().join('.');
-const codeTxt = c => c.t === 'g' ? 'הקופון הופעל: המנוי בלי תשלום ' + forTxt(c.m) + ', לכל הילדים במשפחה' + (c.b ? ', וגם לוח ההתארגנות' : '')
+const codeTxt = c => c.t === 'e' ? (!EARLY_ON() ? 'הקופון הזה היה בתוקף רק בהרשמה המוקדמת.' : REG.kids > (c.k || 2) ? 'הקופון הזה למשפחות עם עד ' + (c.k || 2) + ' ילדים.' : REG.plan === 'b' ? 'הקופון חל על המנוי, השנתי או החודשי.' : '🕎 הטבת חנוכה להרשמה המוקדמת: ' + c.p + '% הנחה על המנוי, והמחיר נשמר לכם.')
+  : c.t === 'g' ? 'הקופון הופעל: המנוי בלי תשלום ' + forTxt(c.m) + ', לכל הילדים במשפחה' + (c.b ? ', וגם לוח ההתארגנות' : '')
   : launchWins(c) ? 'הקופון תקין, אבל מחיר ההשקה כבר נמוך ממנו: ' + PRICE.y + ' ₪ לשנה במקום ' + PRICE_REG.y + ' ₪. לכן הוא לא מוריד עוד' + (REG.plan === 'y' ? '.' : ', והוא חל רק על המנוי השנתי.')
   : 'קופון: ' + c.p + '% הנחה על המנוי השנתי' + (c.u ? ' (בתוקף עד ' + dateTxt(c.u) + ')' : '') + (REG.plan === 'y' ? '' : '. הוא חל רק על המנוי השנתי.');
 function charge(){ const C = charge0(); return TEST ? Object.assign(C, {test:true, c:null, cOff:false, gift:false, solo:false, sub:1, board:0, total:1}) : C; }
 function charge0(){ const n = REG.kids, c = REG.code, gift = !!(c && c.t === 'g'), pp = planPrice(REG.plan, n);
   if(!gift && REG.plan === 'b') return {n, c:null, gift:false, pp:0, sub:0, board:BOARD_SOLO, total:BOARD_SOLO, solo:true};
-  const cp = !gift && c && REG.plan === 'y' ? couponPrice(c, n) : null, cOff = cp != null && cp < pp;
+  const cp = c && c.t === 'e' ? (earlyOk(c) ? Math.round(pp * (100 - c.p) / 100) : null) : !gift && c && REG.plan === 'y' ? couponPrice(c, n) : null, cOff = cp != null && cp < pp;
   const sub = gift ? 0 : cOff ? cp : pp, board = REG.board && boardOk() && !(gift && c.b) ? (REG.plan === 'm' ? BOARD_SOLO : BOARD) : 0;
   return {n, c, cOff, gift, pp, sub, board, total:sub + board}; }
 async function codeTry(){ const v = $('#r-code').value, msg = $('#code-msg'); msg.className = 'code-msg'; msg.textContent = '';
@@ -1586,7 +1598,7 @@ function regSum(){ const kids = []; for(let i = 0; i < REG.kids; i++){ const n =
   const C = charge(), n = C.n, kn = n + (n === 1 ? ' ילד' : ' ילדים'), unit = REG.plan === 'y' ? 'לשנה' : 'לחודש';
   const rows = C.solo ? [['מסלול', 'לוח התארגנות בלבד, ' + kn], ['לתשלום בביט', C.total + ' ₪, תשלום חד־פעמי']] : C.gift ? [['מסלול', 'בלי תשלום ' + forTxt(C.c.m) + ', ' + kn], ['לוח התארגנות', C.c.b ? 'כלול בקופון' : REG.board ? BOARD + ' ₪, תשלום חד־פעמי' : 'לא נבחר'],
       ['תשלום', C.total ? C.total + ' ₪ בביט, רק על לוח ההתארגנות' : 'בלי תשלום']]
-    : [['מסלול', (REG.plan === 'y' ? 'שנתי' : 'חודשי') + ', ' + kn + ': ' + C.pp + ' ₪ ' + unit]].concat(C.c ? [['קופון', C.cOff ? C.c.p + '% הנחה: ' + C.sub + ' ₪ במקום ' + C.pp + ' ₪' : REG.plan === 'y' ? 'לא מוריד עוד: מחיר ההשקה נמוך ממנו' : 'חל רק על המנוי השנתי']] : [],
+    : [['מסלול', (REG.plan === 'y' ? 'שנתי' : 'חודשי') + ', ' + kn + ': ' + C.pp + ' ₪ ' + unit]].concat(C.c ? [['קופון', C.cOff ? C.c.p + '% הנחה: ' + C.sub + ' ₪ במקום ' + C.pp + ' ₪' : C.c.t === 'e' ? codeTxt(C.c) : REG.plan === 'y' ? 'לא מוריד עוד: מחיר ההשקה נמוך ממנו' : 'חל רק על המנוי השנתי']] : [],
       [['לוח התארגנות', C.board ? C.board + ' ₪, תשלום חד־פעמי' : 'לא נבחר'], ['לתשלום', payTxt(C)]]);
   if(EARLY_ON() && C.total) rows.push(['עכשיו', 'לא משלמים: זאת הרשמה מוקדמת. ניצור איתכם קשר עם קישור להצטרפות.']);
   rows.concat([['הורה', $('#r-name').value.trim()], ['ילדים', kids.join(', ')]])
@@ -1614,7 +1626,7 @@ async function regSend(C){
   const str = (v, n) => ({stringValue:String(v || '').slice(0, n)}), int = v => ({integerValue:String(Math.round(+v || 0))});
   const plan = C.gift ? 'g' : C.solo ? 'b' : REG.plan === 'm' ? 'm' : 'y';
   const f = {name:str($('#r-name').value.trim(), 60), city:str($('#r-city').value.trim(), 40), phone:str($('#r-phone').value.trim(), 20), email:str($('#r-email').value.trim(), 100), plan:str(plan, 2),
-    kids:int(C.n), kidsTxt:str(kids.join(', '), 400), board:int(C.solo || C.board || (C.gift && C.c.b) ? 1 : 0), coupon:str(EARLY_ON() ? 'הרשמה מוקדמת' : C.test ? 'בדיקה: 1 ₪' : C.c ? $('#r-code').value.trim().toUpperCase() : '', 40),
+    kids:int(C.n), kidsTxt:str(kids.join(', '), 400), board:int(C.solo || C.board || (C.gift && C.c.b) ? 1 : 0), coupon:str(EARLY_ON() ? 'הרשמה מוקדמת' + (C.cOff ? ' + ' + codeNorm($('#r-code').value) : '') : C.test ? 'בדיקה: 1 ₪' : C.c ? $('#r-code').value.trim().toUpperCase() : '', 40),
     gm:int(C.gift ? (C.c.m || 0) : 0), total:int(C.total), heard:str(REG.heard, 40), ref:str(REG.heard === 'חבר או חברה' ? $('#r-ref').value.trim() : '', 20),
     news:int($('#r-news').checked ? 1 : 0), created:int(Date.now()), src:str(EARLY_ON() ? 'early' : C.test ? 'test' : 'site', 10)};
   const put = fields => fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(F.projectId) + '/databases/(default)/documents/pending?key=' + encodeURIComponent(F.apiKey),
