@@ -399,6 +399,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 .summary dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
 .summary dt{color:var(--muted)}
 .summary dd{margin:0;font-weight:600}
+dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 18px 50px rgba(42,34,56,.3)}dialog.leave::backdrop{background:rgba(42,34,56,.45)}dialog.leave h2{margin:0 0 8px}dialog.leave p{margin:0 0 14px;line-height:1.6}dialog.leave .row-btns{display:flex;flex-direction:column;gap:8px}
 .done-box{background:var(--card);border:2.5px solid var(--mint);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .install-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .install-grid article{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
@@ -1128,6 +1129,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
         <button class="btn primary" type="submit" id="r-next">הבא</button>
       </div>
     </form>
+    <dialog class="leave" id="leave-dlg" aria-labelledby="leave-h"><h2 id="leave-h">רגע, עוד לא סיימתם ✋</h2><p>ההרשמה נשמרה, אבל המנוי מתחיל רק אחרי התשלום. נשאר שלב אחד, וזה לוקח דקה.</p><p class="note">🤝 ביטול והחזר מלא עד 14 יום, בלי שאלות.</p><div class="row-btns"><a class="btn primary" id="leave-pay" href="#" target="_blank" rel="noopener">💳 להשלמת התשלום</a><button class="btn" type="button" id="leave-go">לצאת בכל זאת</button></div></dialog>
     <div class="done-box" id="reg-done" hidden tabindex="-1">
       <h2>כמעט סיימנו</h2>
       <p class="note sent-ok" id="reg-sent" role="status" hidden></p>
@@ -1433,7 +1435,13 @@ if(SITE.wa) $$('[data-wa="ask"]').forEach(a => { a.href = 'https://wa.me/' + SIT
 
 // ---------- pages by the hash: the main page and its sections, or one of the inner pages ----------
 const VIEWS = ['register', 'login', 'contact', 'install', 'terms', 'cancel', 'privacy', 'access', 'about', 'adv', 'subjects', 'heart', 'tests', 'board', 'parents', 'videos', 'get'];
+// v77: a family that registered but has not opened the payment yet is asked once before leaving the last step
+let PAYWAIT = null, LEAVE_TO = '';
+function leaveAsk(to){ const d = $('#leave-dlg'); if(!PAYWAIT || !d) return false; LEAVE_TO = to; $('#leave-pay').href = PAYWAIT;
+  try{ d.showModal(); }catch(e){ d.setAttribute('open', ''); } return true; }
+function leaveClose(){ const d = $('#leave-dlg'); try{ d.close(); }catch(e){ d.removeAttribute('open'); } }
 function route(){
+  if(PAYWAIT && location.hash !== '#register'){ const to = location.hash; try{ history.pushState(null, '', '#register'); }catch(e){} if(leaveAsk(to)) return; }
   let h = ''; try{ h = decodeURIComponent(location.hash.slice(1)); }catch(e){}
   let v = VIEWS.indexOf(h) >= 0 ? h : 'home', t = null;
   if(v === 'home' && h && h !== 'top'){ t = document.getElementById(h); const host = t && t.closest('[data-view]'); if(host) v = host.dataset.view; }
@@ -1445,6 +1453,10 @@ function route(){
   if(v === 'register') regShow();
 }
 window.addEventListener('hashchange', route);
+window.addEventListener('popstate', () => { if(PAYWAIT && location.hash === '#register' && !(history.state && history.state.bkpay)){ try{ history.pushState({bkpay:1}, '', '#register'); }catch(e){} leaveAsk(''); } });
+window.addEventListener('beforeunload', e => { if(PAYWAIT){ e.preventDefault(); e.returnValue = ''; } });   // closing the tab: the browser asks its own question
+$('#leave-pay').addEventListener('click', e => { leaveClose(); if($('#leave-pay').getAttribute('href') === '#'){ e.preventDefault(); $('#link-pay').scrollIntoView({block:'center'}); } else PAYWAIT = null; });
+$('#leave-go').addEventListener('click', () => { PAYWAIT = null; leaveClose(); if(LEAVE_TO) location.hash = LEAVE_TO; else history.go(-2); });
 $('#menu-btn').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#menu-btn').setAttribute('aria-expanded', String(o)); });
 
 // ---------- tabs ----------
@@ -1677,6 +1689,8 @@ function regDone(){
   const PL = payLinks(C), box = $('#link-pay'), btns = $('#link-btns'); btns.textContent = '';
   if(PL) PL.forEach(p => { const a = document.createElement('a'); a.className = 'btn primary'; a.href = p.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '💳 לתשלום' + (PL.length > 1 ? ' על ' + p.t : '') + ': ' + p.a; btns.appendChild(a); });
   box.hidden = !PL; $('#link-two').hidden = !(PL && PL.length > 1);
+  PAYWAIT = PL && C.total && !EARLY_ON() ? (PL.length === 1 ? PL[0].u : '#') : null; btns.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { PAYWAIT = null; }));
+  if(PAYWAIT) try{ history.pushState({bkpay:1}, '', '#register'); }catch(e){}   // so the phone's back button stays here first, even for a family that came straight to #register
   $('#done-txt').textContent = !C.total ? 'הקופון תקין, ואין מה לשלם.' : PL ? 'נשאר לשלם: ' + payTxt(C) + '.' : bit ? 'נשאר להעביר בביט ' + C.total + ' ₪.' : 'תוך יום נשלח לכם קישור לתשלום מאובטח, על סך ' + C.total + ' ₪.';
   $('#pay-box').hidden = !(C.total && bit); $('#pay-amt').textContent = C.total + ' ₪'; $('#pay-num').textContent = bit; $('#pay-or').hidden = !PL;
   $('#send-h').textContent = C.total && bit ? 'ואז שולחים לנו את פרטי ההרשמה:' : 'שולחים לנו את פרטי ההרשמה:';
