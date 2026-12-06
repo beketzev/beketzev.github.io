@@ -1498,14 +1498,15 @@ const PRICE = {m:39, y:LAUNCH ? 299 : 379, b:0}, PRICE_REG = {m:39, y:379, b:0},
 const planPrice = (plan, kids, base) => (base || PRICE)[plan] + Math.max(0, kids - 2) * EXTRA[plan];
 // a discount coupon and the launch price never add up: the coupon is taken off the regular price, and the lower of the two is charged
 const couponPrice = (c, kids) => Math.round(planPrice('y', kids, PRICE_REG) * (100 - c.p) / 100);
-const earlyOk = c => !!(c && c.t === 'e' && EARLY_ON() && (!c.k || REG.kids <= c.k) && REG.plan === 'y');   // every family size: 10% of its own price   // the yearly plan only
+const earlyOk = c => !!(c && c.t === 'e' && !TEST && (!c.k || REG.kids <= c.k) && REG.plan === 'y');   // v70: the Hanukkah offer stays for buyers too, until its date   // every family size: 10% of its own price   // the yearly plan only
 const launchWins = c => !!(c && c.t === 'c' && couponPrice(c, REG.kids) >= planPrice('y', REG.kids));
 if(!LAUNCH){ $$('[data-reg]').forEach(el => { el.innerHTML = el.getAttribute('data-reg'); }); $$('.launch-only').forEach(el => { el.hidden = true; }); }
 else $$('.after-launch').forEach(el => { el.hidden = true; });
 if(Object.keys(SITE.pay || {}).some(k => /^https:\/\//.test(SITE.pay[k]))){ if(!EARLY_ON()) $('#reg-sub').textContent = 'תשלום באשראי או בביט בסוף ההרשמה. אפשר לבטל בכל עת.';
   $$('[data-card]').forEach(el => { el.textContent = el.getAttribute('data-card'); }); }   // with the card links in, the price cards say so too   // the links are in   // during the launch no coupon is offered: the launch price is the offer
 // early registration: the price list says it too (the prices stay; nothing is paid now)
-if(EARLY_ON() && Date.now() <= new Date('2026-12-12T23:59:59+02:00').getTime()){ $('#hanuka').hidden = false;   // the Hanukkah offer: one week
+if(!TEST && Date.now() <= new Date('2026-12-12T23:59:59+02:00').getTime()){ $('#hanuka').hidden = false;   // the Hanukkah offer: one week (v70: for buyers too, once sales open)
+  if(!EARLY_ON()){ $('#hanuka p').innerHTML = '<b>🕎 הטבת חנוכה: 10% הנחה על המנוי השנתי!</b> רוכשים עכשיו ומתחילים ללמוד עוד היום. <b>רק עד מוצאי שבת, 12.12</b>. קוד ההטבה: <b class="hcode">חנוכה10</b>'; $('#hanuka-go').textContent = 'לרכישה עם ההטבה'; }
   // the strip's button brings the code along: it waits in the coupon box, already checked
   $('#hanuka-go').addEventListener('click', () => { const box = $('#code-box'); if(box) box.open = true; $('#r-code').value = 'חנוכה10'; codeTry(); });
 }
@@ -1518,7 +1519,7 @@ const codeNorm = s => String(s || '').normalize('NFKC').toUpperCase().replace(/[
 async function codeHash(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('bkz:' + codeNorm(s))); return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join(''); }
 const forTxt = m => !m ? 'לתמיד' : m === 1 ? 'לחודש' : m === 12 ? 'לשנה' : m % 12 === 0 ? 'ל־' + (m / 12) + ' שנים' : 'ל־' + m + ' חודשים';
 const dateTxt = d => d.split('-').reverse().join('.');
-const codeTxt = c => c.t === 'e' ? (!EARLY_ON() ? 'הקופון הזה היה בתוקף רק בהרשמה המוקדמת.' : c.k && REG.kids > c.k ? 'הקופון הזה למשפחות עם עד ' + c.k + ' ילדים.' : REG.plan !== 'y' ? 'הטבת חנוכה חלה רק על המנוי השנתי.' : '🕎 הטבת חנוכה להרשמה המוקדמת: ' + c.p + '% הנחה על המנוי השנתי, והמחיר נשמר לכם.')
+const codeTxt = c => c.t === 'e' ? (TEST ? 'הקופון הזה לא חל על תשלום הבדיקה.' : c.k && REG.kids > c.k ? 'הקופון הזה למשפחות עם עד ' + c.k + ' ילדים.' : REG.plan !== 'y' ? 'הטבת חנוכה חלה רק על המנוי השנתי.' : (EARLY_ON() ? '🕎 הטבת חנוכה להרשמה המוקדמת: ' + c.p + '% הנחה על המנוי השנתי, והמחיר נשמר לכם.' : '🕎 הטבת חנוכה: ' + c.p + '% הנחה על המנוי השנתי.'))
   : c.t === 'g' ? 'הקופון הופעל: המנוי בלי תשלום ' + forTxt(c.m) + ', לכל הילדים במשפחה' + (c.b ? ', וגם לוח ההתארגנות' : '')
   : launchWins(c) ? 'הקופון תקין, אבל מחיר ההשקה כבר נמוך ממנו: ' + PRICE.y + ' ₪ לשנה במקום ' + PRICE_REG.y + ' ₪. לכן הוא לא מוריד עוד' + (REG.plan === 'y' ? '.' : ', והוא חל רק על המנוי השנתי.')
   : 'קופון: ' + c.p + '% הנחה על המנוי השנתי' + (c.u ? ' (בתוקף עד ' + dateTxt(c.u) + ')' : '') + (REG.plan === 'y' ? '' : '. הוא חל רק על המנוי השנתי.');
