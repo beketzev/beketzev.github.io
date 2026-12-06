@@ -248,7 +248,7 @@ async function check(fresh){
   if(P.need === 'board'){
     if(+c.b !== 1){ if(fresh) blocked('לוח ההתארגנות לא כלול', 'לוח ההתארגנות לא נרכש עם הקוד הזה. אפשר להוסיף אותו בכל עת בהודעה אלינו.'); return 'noboard'; }
   } else if(!(+c.until > Date.now()) && c.plan === 'b'){ lsDel(K.ok); if(fresh) blocked('הקוד הזה ללוח ההתארגנות', 'הקוד פותח את לוח ההתארגנות. לאפליקציית הלימוד צריך מנוי.', ['board.html', 'ללוח ההתארגנות']); return 'boardonly';
-  } else if(!(+c.until > Date.now())){ lsDel(K.ok); if(fresh) blocked('המנוי הסתיים', 'המנוי הסתיים ב־' + fmtDate(+c.until) + '. לחידוש: העברה בביט ל־' + P.bit + ', ובהערה השם שלכם. אחרי שהתשלום מגיע נכנסים עם אותו הקוד, וכל ההתקדמות מחכה.', null, true); return 'over'; }
+  } else if(!(+c.until > Date.now())){ lsDel(K.ok); if(fresh) blocked('המנוי הסתיים', 'המנוי הסתיים ב־' + fmtDate(+c.until) + '. לחידוש: כותבים לנו בוואטסאפ ל־' + P.bit + ', ונשלח קישור לתשלום מאובטח. אחרי שהתשלום מגיע נכנסים עם אותו הקוד, וכל ההתקדמות מחכה.', null, true); return 'over'; }
   if(!mine(c)){
     var free = SLOTS.filter(function(k){ return !c[k]; }).slice(0, Math.max(0, (+c.max || 4) - used(c)))[0];
     if(!free){ lsDel(K.ok); CUR = c; if(fresh) full(c); return 'full'; }
@@ -270,7 +270,7 @@ function remind(){
   setTimeout(function(){ try{
     var d = document.createElement('div'), days = Math.max(1, Math.ceil(left / DAY)); d.setAttribute('role', 'status'); d.dir = 'rtl'; d.id = 'bk-remind';
     d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483600;max-width:560px;margin:0 auto;background:#FFF6E6;color:#2A2238;border:2px solid #F6DDB0;border-radius:16px;padding:12px 14px;font:600 15px/1.45 Rubik,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;gap:10px;align-items:flex-start';
-    d.innerHTML = '<span style="flex:1">המנוי מסתיים ' + (days === 1 ? 'מחר' : 'בעוד ' + days + ' ימים') + ' (' + fmtDate(u) + '). לחידוש: העברה בביט ל־<b dir="ltr">' + esc(P.bit) + '</b>, ובהערה השם שלכם.</span><button type="button" aria-label="סגירה" style="border:0;background:none;font:800 18px sans-serif;cursor:pointer;color:#2A2238">✕</button>';
+    d.innerHTML = '<span style="flex:1">המנוי מסתיים ' + (days === 1 ? 'מחר' : 'בעוד ' + days + ' ימים') + ' (' + fmtDate(u) + '). לחידוש: כותבים לנו בוואטסאפ ל־<b dir="ltr">' + esc(P.bit) + '</b>, ונשלח קישור לתשלום מאובטח.</span><button type="button" aria-label="סגירה" style="border:0;background:none;font:800 18px sans-serif;cursor:pointer;color:#2A2238">✕</button>';
     d.querySelector('button').addEventListener('click', function(){ d.remove(); });
     (document.body || document.documentElement).appendChild(d);
   }catch(e){} }, 2500);

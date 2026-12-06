@@ -121,7 +121,7 @@
     <!-- cancellation notices from the site -->
     <section class="card" id="cxcard" hidden>
       <h2>הודעות ביטול <span class="tag over" id="cxn"></span></h2>
-      <p class="note">הורים ששלחו הודעת ביטול באתר. מאשרים להם בוואטסאפ, מחזירים בביט לפי המדיניות, ומסמנים "טופל".</p>
+      <p class="note">הורים ששלחו הודעת ביטול באתר. מאשרים להם בוואטסאפ, מחזירים במורנינג לפי המדיניות, ומסמנים "טופל".</p>
       <div class="list" id="cxlist"></div>
     </section>
 
@@ -149,7 +149,7 @@
     <!-- registrations from the site, waiting for the Bit payment -->
     <section class="card" id="pendcard" hidden>
       <h2>הרשמות חדשות <span class="tag soon" id="pendn"></span></h2>
-      <p class="note">הורים שנרשמו באתר. כשהתשלום בביט מגיע, לוחצים "התשלום הגיע": הקוד נוצר לבד, וההודעה נפתחת מוכנה לשליחה. הרשמה שמחכה לתשלום יותר מיום מסומנת באדום, עם כפתור לתזכורת בוואטסאפ.</p>
+      <p class="note">הורים שנרשמו באתר. כשהתשלום מגיע במורנינג, לוחצים "התשלום הגיע": הקוד נוצר לבד, וההודעה נפתחת מוכנה לשליחה. הרשמה שמחכה לתשלום יותר מיום מסומנת באדום, עם כפתור לתזכורת בוואטסאפ.</p>
       <div class="list" id="pendlist"></div>
     </section>
 
@@ -170,7 +170,7 @@
     <!-- a new code -->
     <section class="card">
       <h2>קוד הפעלה חדש</h2>
-      <p class="note">אחרי שהתשלום הגיע בביט. נשמרים רק שם, טלפון, מייל, המסלול ותאריך הסיום.</p>
+      <p class="note">אחרי שהתשלום הגיע. נשמרים רק שם, טלפון, מייל, המסלול ותאריך הסיום.</p>
       <form id="nf" novalidate>
         <div class="row"><div><label for="nn">שם המשפחה</label><input id="nn" maxlength="40" placeholder="למשל: משפחת כהן" required></div>
           <div><label for="nph">טלפון</label><input id="nph" inputmode="tel" maxlength="20" dir="ltr"></div></div>
@@ -359,7 +359,7 @@ function lateP(p){ return !earlyP(p) && +p.total > 0 && Date.now() - (+p.created
 function ago(t){ var h = Math.floor((Date.now() - t) / 36e5); return h < 48 ? 'כבר ' + h + ' שעות' : 'כבר ' + Math.floor(h / 24) + ' ימים'; }
 function waOf(phone, text){ var ph = String(phone || '').replace(/\D/g, ''); if(ph.charAt(0) === '0') ph = '972' + ph.slice(1); if(ph.length < 11) return ''; return 'https://wa.me/' + ph + (text ? '?text=' + encodeURIComponent(text) : ''); }
 function hello(p){ return 'שלום ' + p.name + ', כאן "בקצב שלי לומדים" 😊 תודה שנרשמתם להרשמה המוקדמת! '; }
-function nudge(p){ return 'שלום ' + p.name + ', כאן "בקצב שלי לומדים" 😊 ראינו שנרשמתם, ותודה! כדי להפעיל את המנוי נשאר רק להעביר בביט ' + (+p.total) + ' ₪ למספר ' + BIT + ', ובהערה את השם שלכם. מיד אחרי התשלום נשלח לכם את הקישור ואת קוד ההפעלה. יש שאלה? אפשר לענות כאן.'; }
+function nudge(p){ return 'שלום ' + p.name + ', כאן "בקצב שלי לומדים" 😊 ראינו שנרשמתם, ותודה! כדי להפעיל את המנוי נשאר רק לשלם ' + (+p.total) + ' ₪ בקישור לתשלום המאובטח שהופיע בסוף ההרשמה. צריך את הקישור שוב? עונים כאן ונשלח. מיד אחרי התשלום נשלח לכם את הקישור ואת קוד ההפעלה. יש שאלה? אפשר לענות כאן.'; }
 
 // ---------- cancellation notices from the site ----------
 var CX = [], CXALL = [], CXWHAT = {sub:'המנוי', board:'לוח ההתארגנות', all:'המנוי ולוח ההתארגנות'};
@@ -367,7 +367,7 @@ function drawCx(){
   $('#cxcard').hidden = !CX.length; $('#cxn').textContent = CX.length ? CX.length + ' חדשות' : '';
   $('#cxlist').innerHTML = CX.map(function(c){
     var fam = ALL.filter(function(x){ return String(x.phone || '').replace(/\D/g, '') === String(c.phone || '').replace(/\D/g, ''); })[0];
-    var t = 'שלום ' + c.name + ', קיבלנו את הודעת הביטול של ' + (CXWHAT[c.what] || 'המנוי') + '. נעדכן אתכם כשההחזר יוצא בביט. תודה שהייתם איתנו 💜';
+    var t = 'שלום ' + c.name + ', קיבלנו את הודעת הביטול של ' + (CXWHAT[c.what] || 'המנוי') + '. נעדכן אתכם כשההחזר יוצא, באותו אמצעי תשלום. תודה שהייתם איתנו 💜';
     return '<div class="fam over" data-cid="' + esc(c.id) + '"><div class="t"><b>' + esc(c.name) + '</b><span class="tag over">מבטלים: ' + esc(CXWHAT[c.what] || c.what) + '</span>' + (fam ? '<span class="tag">' + esc(PPLAN[fam.plan] || fam.plan || '') + ', עד ' + fmt(+fam.until) + '</span>' : '<span class="tag">לא נמצאה משפחה עם הטלפון הזה</span>') + '</div>'
       + '<div class="meta">' + esc(c.phone) + ' · נשלח ' + fmt(+c.created) + (c.note ? '<br>הערה: ' + esc(c.note) : '') + '</div>'
       + '<div class="tools">' + (waOf(c.phone) ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(waOf(c.phone, t)) + '">💬 אישור בוואטסאפ</a>' : '') + '<button class="go" data-c="done">טופל ✓</button></div></div>'; }).join('');
