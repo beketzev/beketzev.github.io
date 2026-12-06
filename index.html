@@ -1130,11 +1130,13 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
     </form>
     <div class="done-box" id="reg-done" hidden tabindex="-1">
       <h2>כמעט סיימנו</h2>
+      <p class="note sent-ok" id="reg-sent" role="status" hidden></p>
       <p id="done-txt"></p>
       <div class="pay-box link-pay" id="link-pay" hidden>
-        <p class="pay-amt"><span>תשלום באשראי, בדף מאובטח</span></p>
+        <p class="pay-amt"><span>נשאר שלב אחד: תשלום באשראי, בדף מאובטח</span></p>
         <div class="row-btns" id="link-btns"></div>
         <p class="note" id="link-two" hidden>אלה שני תשלומים: המנוי החודשי בהוראת קבע, והלוח פעם אחת.</p>
+        <p class="note">🤝 ביטול והחזר מלא עד 14 יום, בלי שאלות.</p>
         <p class="note">התשלום בדף של מורנינג, וקבלה נשלחת אליכם במייל. כשהתשלום מגיע, נשלח לכם את קוד ההפעלה.</p>
       </div>
       <div class="pay-box" id="pay-box" hidden>
@@ -1143,7 +1145,6 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
         <p class="pay-to"><span>למספר</span><b dir="ltr" id="pay-num"></b><button class="btn sm" type="button" id="pay-copy">להעתיק את המספר</button></p>
         <p class="note">בהערה בביט כותבים את השם שלכם.</p>
       </div>
-      <p class="note sent-ok" id="reg-sent" role="status" hidden></p>
       <div id="send-part">
       <p class="done-step"><b id="send-h">ואז שולחים לנו את פרטי ההרשמה:</b></p>
       <div class="row-btns">
@@ -1672,9 +1673,9 @@ function regDone(){
   $('#reg').hidden = true; $('#stepper').hidden = true; const d = $('#reg-done'); d.hidden = false;
   const C = charge(), bit = SITE.bit || '', txt = regText(C);
   const st = $('#reg-sent'); st.hidden = !window.BK_FB; st.textContent = 'שולחים את ההרשמה…';
-  regSend(C).then(ok => { st.hidden = !ok; if(ok){ if(EARLY_ON()) $('#done-after').hidden = true; st.textContent = '✓ ההרשמה התקבלה אצלנו.' + (EARLY_ON() ? '' : C.total && payLinks(C) ? ' נשאר רק לשלם.' : C.total && bit ? ' נשאר רק להעביר בביט.' : ''); $('#send-part').hidden = true; } });
+  regSend(C).then(ok => { st.hidden = !ok; if(ok){ if(EARLY_ON()) $('#done-after').hidden = true; st.textContent = '✓ הפרטים נשמרו.' + (EARLY_ON() ? '' : C.total && payLinks(C) ? ' המנוי יתחיל אחרי התשלום.' : C.total && bit ? ' נשאר רק להעביר בביט.' : ''); $('#send-part').hidden = true; } });
   const PL = payLinks(C), box = $('#link-pay'), btns = $('#link-btns'); btns.textContent = '';
-  if(PL) PL.forEach(p => { const a = document.createElement('a'); a.className = 'btn primary'; a.href = p.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '💳 ' + p.t + ': ' + p.a; btns.appendChild(a); });
+  if(PL) PL.forEach(p => { const a = document.createElement('a'); a.className = 'btn primary'; a.href = p.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '💳 לתשלום' + (PL.length > 1 ? ' על ' + p.t : '') + ': ' + p.a; btns.appendChild(a); });
   box.hidden = !PL; $('#link-two').hidden = !(PL && PL.length > 1);
   $('#done-txt').textContent = !C.total ? 'הקופון תקין, ואין מה לשלם.' : PL ? 'נשאר לשלם: ' + payTxt(C) + '.' : bit ? 'נשאר להעביר בביט ' + C.total + ' ₪.' : 'תוך יום נשלח לכם קישור לתשלום מאובטח, על סך ' + C.total + ' ₪.';
   $('#pay-box').hidden = !(C.total && bit); $('#pay-amt').textContent = C.total + ' ₪'; $('#pay-num').textContent = bit; $('#pay-or').hidden = !PL;
