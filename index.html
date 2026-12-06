@@ -1722,6 +1722,43 @@ $('#m-copy-btn').addEventListener('click', () => { const c = $('#m-copy'), msg =
   try{ navigator.clipboard.writeText(c.value).then(() => { msg.textContent = '✓ ההודעה הועתקה'; }, fail); }catch(e){ fail(); } });
 
 route();
+
+// v70: visits, for the manager's page. Once a day per browser, and once when the form is first touched. Nothing personal:
+// the day, where the visitor came from (a ?g=<group> link, Facebook, Instagram, WhatsApp, Google…), phone or computer.
+// The owner's own browsers are never counted (the manager page marks them, or open the site once with ?me=1).
+(function(){
+  const F = window.BK_FB; if(!F || !F.apiKey || !F.projectId || TEST || navigator.webdriver) return;
+  const ls = (k, v) => { try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } };
+  const q = new URLSearchParams(location.search);
+  if(q.get('me') === '1') ls('bk.me', '1');
+  if(ls('bk.me') === '1') return;
+  const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  let ref = ''; try{ ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; }catch(e){}
+  if(ref === location.hostname) ref = '';
+  const ua = navigator.userAgent || '', g = (q.get('g') || '').trim().slice(0, 30);
+  let src = (q.get('src') || '').toLowerCase().slice(0, 10);
+  if(!src){
+    if(/FBAN|FBAV|FB_IAB/.test(ua) || q.has('fbclid') || /(^|\.)(facebook\.com|fb\.me|fb\.com)$/.test(ref)) src = 'fb';
+    else if(/Instagram/.test(ua) || q.has('igshid') || /(^|\.)instagram\.com$/.test(ref)) src = 'ig';
+    else if(/(^|\.)(whatsapp\.com|wa\.me)$/.test(ref)) src = 'wa';
+    else if(/(^|\.)google\./.test(ref)) src = 'google';
+    else if(/(^|\.)tiktok\.com$/.test(ref)) src = 'tt';
+    else src = ref ? 'other' : 'direct';
+  }
+  // where they came from is kept for the day, so the form's note says the same
+  if(g || q.get('src') || !ls('bk.vsrc.' + day)) ls('bk.vsrc.' + day, JSON.stringify({src, g, ref: ref.slice(0, 60)}));
+  let from = {src, g, ref: ref.slice(0, 60)}; try{ from = JSON.parse(ls('bk.vsrc.' + day)) || from; }catch(e){}
+  const note = k => {
+    if(ls('bk.v.' + k + '.' + day)) return; ls('bk.v.' + k + '.' + day, '1');
+    const str = (v, n) => ({stringValue: String(v || '').slice(0, n)});
+    const fields = {d: str(day, 10), k: str(k, 2), src: str(from.src, 10), g: str(from.g, 30), ref: str(from.ref, 60), dev: str(/Mobi|Android|iPhone|iPad/.test(ua) ? 'm' : 'd', 2), created: {integerValue: String(Date.now())}};
+    fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(F.projectId) + '/databases/(default)/documents/visits?key=' + encodeURIComponent(F.apiKey),
+      {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({fields}), keepalive: true}).catch(() => {});
+  };
+  setTimeout(() => note('v'), 1200);
+  const reg = document.getElementById('reg');
+  if(reg){ const f = () => note('f'); reg.addEventListener('focusin', f, {once: true}); reg.addEventListener('click', f, {once: true}); }
+})();
 </script>
 
 </body>
