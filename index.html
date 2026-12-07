@@ -399,6 +399,7 @@ legend{font-family:var(--f-display);font-size:1.35rem;margin-bottom:6px;padding:
 .summary dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
 .summary dt{color:var(--muted)}
 .summary dd{margin:0;font-weight:600}
+.trial-opt{border-color:var(--mint)!important}.trial-done{background:var(--lav);border:2px solid var(--grid);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}.trial-code{font-size:1.15em;margin:0}.trial-code b{white-space:nowrap;display:inline-block;font-size:1.3em;letter-spacing:.08em;color:var(--grape)}
 dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 18px 50px rgba(42,34,56,.3)}dialog.leave::backdrop{background:rgba(42,34,56,.45)}dialog.leave h2{margin:0 0 8px}dialog.leave p{margin:0 0 14px;line-height:1.6}dialog.leave .row-btns{display:flex;flex-direction:column;gap:8px}
 .done-box{background:var(--card);border:2.5px solid var(--mint);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .install-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -520,7 +521,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
         </div>
         <p class="lead">קריאה, שפה, חשבון ומבחנים לבית הספר, ועוד אנגלית ומדעים. פרקים קצרים, כל שאלה נקראת בקול, רמז לפני תשובה, והפסקת תנועה אחרי כ־10 דקות.</p>
         <div class="cta-row">
-          <a class="btn primary" href="#register">להרשמה</a>
+          <a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a>
           <a class="btn" href="#try">לנסות שאלה עכשיו</a>
         </div>
         <p class="promise"><b>ביטול והחזר מלא עד 14 יום מהתשלום הראשון.</b> פרטים בתנאי השימוש.</p>
@@ -612,7 +613,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
 
   <section id="price">
     <div class="wrap">
-      <div class="sec-head"><h2>מחיר למשפחה</h2><p class="launch launch-only">✨ מחיר השקה למצטרפים עד 31.12.26</p><p class="sub">המנוי כולל שני ילדים. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה. תשלום באשראי, ואפשר לבטל בכל עת.</p></div>
+      <div class="sec-head"><h2>מחיר למשפחה</h2><p class="launch launch-only">✨ מחיר השקה למצטרפים עד 31.12.26</p><p class="sub"><b>🎁 מתחילים בשבוע ניסיון חינם, בלי כרטיס אשראי.</b> המנוי כולל שני ילדים. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה. תשלום באשראי, ואפשר לבטל בכל עת.</p></div>
       <p class="guarantee"><span aria-hidden="true">🤝</span><span><b>ביטול והחזר מלא עד 14 יום מהתשלום הראשון.</b> פרטים בתנאי השימוש.</span></p>
       <div class="plans">
         <article class="plan">
@@ -703,7 +704,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
     <div class="wrap">
       <h2>מתחילים ללמוד, בקצב שלכם</h2>
       <p class="sub">ביטול והחזר מלא עד 14 יום מהתשלום הראשון. פרטים בתנאי השימוש.</p>
-      <a class="btn primary" href="#register">להרשמה</a>
+      <a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a>
     </div>
   </section>
 </main>
@@ -737,7 +738,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       </article>
     </div>
   </section>
-  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+  <div class="wrap view-cta"><a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a><a class="btn" href="#top">לדף הראשי</a></div>
 </main>
 
 <main data-view="adv" class="page subpage" hidden>
@@ -783,7 +784,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <p class="disclaim">האפליקציה היא כלי לימודי. היא לא טיפול, ולא מחליפה אבחון או ליווי מקצועי.</p>
     </div>
   </section>
-  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+  <div class="wrap view-cta"><a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a><a class="btn" href="#top">לדף הראשי</a></div>
 </main>
 
 <main data-view="subjects" class="page subpage" hidden>
@@ -913,7 +914,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       </div>
     </div>
   </section>
-  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+  <div class="wrap view-cta"><a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a><a class="btn" href="#top">לדף הראשי</a></div>
 </main>
 
 <main data-view="heart" class="page subpage" hidden>
@@ -938,7 +939,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <figure class="phone"><img src="img/heart.webp" width="500" height="1082" loading="lazy" alt="פינת הלב: איך אתה מרגיש עכשיו, עם חמישה פרצופים, וכפתורים לקלפי שיחה, המשפט שלי, אני הגיבור ונשימת בלון"></figure>
     </div>
   </section>
-  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+  <div class="wrap view-cta"><a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a><a class="btn" href="#top">לדף הראשי</a></div>
 </main>
 
 <main data-view="tests" class="page subpage" hidden>
@@ -963,7 +964,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <figure class="phone"><img src="img/tests.webp" width="500" height="1082" loading="lazy" alt="אזור ההורים, לשונית מבחנים: הדביקו את ההודעה של המורה, והאפליקציה מצאה שישה נושאים בחשבון, בהנדסה ובמדעים"></figure>
     </div>
   </section>
-  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+  <div class="wrap view-cta"><a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a><a class="btn" href="#top">לדף הראשי</a></div>
 </main>
 
 <main data-view="board" class="page subpage" hidden>
@@ -986,7 +987,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <figure class="phone"><img src="img/board.webp" width="500" height="1082" loading="lazy" alt="לוח ההתארגנות: בוקר, צהריים וערב, ולכל ילד עמודה עם המשימות שלו, כמו לסדר את המיטה ולהתלבש, עם וי על מה שכבר עשה"></figure>
     </div>
   </section>
-  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+  <div class="wrap view-cta"><a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a><a class="btn" href="#top">לדף הראשי</a></div>
 </main>
 
 <main data-view="parents" class="page subpage" hidden>
@@ -1009,7 +1010,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <figure class="phone"><img src="img/parents.webp" width="500" height="1082" loading="lazy" alt="אזור ההורים: סיכום של הילד עם נקודות, ימי פעילות ודקות"></figure>
     </div>
   </section>
-  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+  <div class="wrap view-cta"><a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a><a class="btn" href="#top">לדף הראשי</a></div>
 </main>
 
 <main data-view="videos" class="page subpage" hidden>
@@ -1044,7 +1045,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <figure><div class="phone"><img src="img/curriculum.webp" width="500" height="1082" loading="lazy" alt="תוכנית הלימודים לפי כיתה"></div><figcaption>תוכנית הלימודים</figcaption></figure>
     </div>
   </section>
-  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+  <div class="wrap view-cta"><a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a><a class="btn" href="#top">לדף הראשי</a></div>
 </main>
 
 <main data-view="get" class="page subpage" hidden>
@@ -1061,7 +1062,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <div class="lost"><b>הקישור נאבד?</b><span>כותבים לנו בוואטסאפ או במייל, ונשלח שוב את הקישור והקוד.</span><a class="btn sm" href="#contact">צור קשר</a></div>
     </div>
   </section>
-  <div class="wrap view-cta"><a class="btn primary" href="#register">להרשמה</a><a class="btn" href="#top">לדף הראשי</a></div>
+  <div class="wrap view-cta"><a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a><a class="btn" href="#top">לדף הראשי</a></div>
 </main>
 
 
@@ -1070,7 +1071,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
   <div class="wrap narrow">
     <a class="back" href="#top">→ לדף הראשי</a>
     <h1>הרשמה</h1>
-    <p class="sub" id="reg-sub">תשלום באשראי בסוף ההרשמה. אפשר לבטל בכל עת.</p>
+    <p class="sub" id="reg-sub">מתחילים בשבוע ניסיון חינם, בלי כרטיס אשראי. או בוחרים מנוי, עם תשלום באשראי בסוף ההרשמה.</p>
     <ol class="stepper" id="stepper" aria-label="שלבי ההרשמה">
       <li data-s="1">1. מסלול</li><li data-s="2">2. ההורה</li><li data-s="3">3. הילדים</li><li data-s="4">4. סיום</li>
     </ol>
@@ -1080,8 +1081,9 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <fieldset data-step="1">
         <legend>איזה מסלול?</legend>
         <div class="choice" id="plan-choice">
+          <label for="plan-n" class="trial-opt"><input type="radio" name="plan" id="plan-n" value="n" checked><b>🎁 שבוע ניסיון חינם</b><span>7 ימים עם כל האפליקציה, בלי כרטיס אשראי. בסוף השבוע בוחרים אם להמשיך.</span></label>
           <label for="plan-m"><input type="radio" name="plan" id="plan-m" value="m"><b>חודשי</b><span>39 ₪ לחודש, עד 2 ילדים, בלי התחייבות</span></label>
-          <label for="plan-y"><input type="radio" name="plan" id="plan-y" value="y" checked><b>שנתי</b><span data-reg="379 ₪ לשנה, עד 2 ילדים: חוסכים 89 ₪">299 ₪ לשנה הראשונה (מחיר השקה), עד 2 ילדים: חוסכים 169 ₪</span></label>
+          <label for="plan-y"><input type="radio" name="plan" id="plan-y" value="y"><b>שנתי</b><span data-reg="379 ₪ לשנה, עד 2 ילדים: חוסכים 89 ₪">299 ₪ לשנה הראשונה (מחיר השקה), עד 2 ילדים: חוסכים 169 ₪</span></label>
           <label for="plan-b"><input type="radio" name="plan" id="plan-b" value="b"><b>לוח התארגנות בלבד</b><span>150 ₪, תשלום חד־פעמי, בלי מנוי</span></label>
         </div>
         <label class="addon" for="r-board"><input type="checkbox" id="r-board"><span><b>להוסיף לוח התארגנות</b><small id="board-txt">75 ₪ במקום 150 ₪ עם המנוי השנתי, תשלום חד־פעמי.</small></span></label>
@@ -1134,6 +1136,14 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <h2>כמעט סיימנו</h2>
       <p class="note sent-ok" id="reg-sent" role="status" hidden></p>
       <p id="done-txt"></p>
+      <div class="trial-done" id="trial-done" hidden>
+        <p class="trial-code">קוד ההפעלה שלכם: <b dir="ltr" id="trial-code"></b></p>
+        <div class="row-btns"><a class="btn primary" id="trial-open" href="#" target="_blank" rel="noopener">▶ לפתוח את האפליקציה</a><button class="btn sm" type="button" id="trial-copy">📋 להעתיק את הקוד</button></div>
+        <p class="note" id="trial-copy-msg" role="status"></p>
+        <p class="note">📸 כדאי לצלם את המסך או לשמור את הקוד: איתו נכנסים, בשבוע הניסיון מעד 2 מכשירים.</p>
+        <p class="note">השבוע נגמר ב־<b id="trial-end"></b>. אין שום חיוב אוטומטי: אם נהניתם, בוחרים מנוי באפליקציה, וממשיכים עם אותו הקוד וכל ההתקדמות.</p>
+      </div>
+      <div class="row-btns" id="trial-act" hidden></div>
       <div class="pay-box link-pay" id="link-pay" hidden>
         <p class="pay-amt"><span>נשאר שלב אחד: תשלום באשראי, בדף מאובטח</span></p>
         <div class="row-btns" id="link-btns"></div>
@@ -1506,7 +1516,7 @@ function speak(t){ try{ const S = window.speechSynthesis; if(!S) return; S.cance
 dqDraw();
 
 // ---------- registration: four short steps ----------
-const REG = {step:1, plan:'y', heard:'', kids:1, board:false, code:null};
+const REG = {step:1, plan:'n', heard:'', kids:1, board:false, code:null};   // v78: the trial week comes first
 // a hidden test of the whole way, for the owner: the page opened with ?test=1 pays 1 ₪ in its own link ('t:1'), and is marked as a test everywhere
 const TEST = /(^|[?&])test=1(&|$)/.test(location.search.slice(1));
 // early registration, before the business opens: details only, no payment and no receipt; the owner writes back with a link (SITE.early)
@@ -1514,7 +1524,7 @@ const EARLY_ON = () => !TEST && !!SITE.early;
 if(TEST) $('#test-pay').hidden = false;
 if(EARLY_ON()){ $('#early-pay').hidden = false; $('#reg-sub').textContent = 'הרשמה מוקדמת: משאירים פרטים, ובינתיים בלי תשלום.'; }
 const LAUNCH = Date.now() < Date.parse('2027-01-01T00:00:00+02:00');                  // the launch price: the first year of the yearly plan, for families joining until 31.12.2026
-const PRICE = {m:39, y:LAUNCH ? 299 : 379, b:0}, PRICE_REG = {m:39, y:379, b:0}, EXTRA = {m:5, y:50, b:0}, BOARD = 75, BOARD_SOLO = 150;   // the board: 75 with the yearly plan, 150 on its own (plan b), never with the monthly plan
+const PRICE = {m:39, y:LAUNCH ? 299 : 379, b:0, n:0}, PRICE_REG = {m:39, y:379, b:0, n:0}, EXTRA = {m:5, y:50, b:0, n:0}, BOARD = 75, BOARD_SOLO = 150;   // the board: 75 with the yearly plan, 150 on its own (plan b), never with the monthly plan
 const planPrice = (plan, kids, base) => (base || PRICE)[plan] + Math.max(0, kids - 2) * EXTRA[plan];
 // a discount coupon and the launch price never add up: the coupon is taken off the regular price, and the lower of the two is charged
 const couponPrice = (c, kids) => Math.round(planPrice('y', kids, PRICE_REG) * (100 - c.p) / 100);
@@ -1522,13 +1532,13 @@ const earlyOk = c => !!(c && c.t === 'e' && !TEST && (!c.k || REG.kids <= c.k) &
 const launchWins = c => !!(c && c.t === 'c' && couponPrice(c, REG.kids) >= planPrice('y', REG.kids));
 if(!LAUNCH){ $$('[data-reg]').forEach(el => { el.innerHTML = el.getAttribute('data-reg'); }); $$('.launch-only').forEach(el => { el.hidden = true; }); }
 else $$('.after-launch').forEach(el => { el.hidden = true; });
-if(Object.keys(SITE.pay || {}).some(k => /^https:\/\//.test(SITE.pay[k]))){ if(!EARLY_ON()) $('#reg-sub').textContent = 'תשלום באשראי בסוף ההרשמה. אפשר לבטל בכל עת.';
+if(Object.keys(SITE.pay || {}).some(k => /^https:\/\//.test(SITE.pay[k]))){ if(!EARLY_ON()) $('#reg-sub').textContent = 'מתחילים בשבוע ניסיון חינם, בלי כרטיס אשראי. או בוחרים מנוי, עם תשלום באשראי בסוף ההרשמה.';
   $$('[data-card]').forEach(el => { el.textContent = el.getAttribute('data-card'); }); }   // with the card links in, the price cards say so too   // the links are in   // during the launch no coupon is offered: the launch price is the offer
 // early registration: the price list says it too (the prices stay; nothing is paid now)
 if(!TEST && Date.now() <= new Date('2026-12-12T23:59:59+02:00').getTime()){ $('#hanuka').hidden = false;   // the Hanukkah offer: one week (v70: for buyers too, once sales open)
   if(!EARLY_ON()){ $('#hanuka p').innerHTML = '<b>🕎 הטבת חנוכה: 10% הנחה על המנוי השנתי!</b> רוכשים עכשיו ומתחילים ללמוד עוד היום. <b>רק עד מוצאי שבת, 12.12</b>. קוד ההטבה: <b class="hcode">חנוכה10</b>'; $('#hanuka-go').textContent = 'לרכישה עם ההטבה'; }
   // the strip's button brings the code along: it waits in the coupon box, already checked
-  $('#hanuka-go').addEventListener('click', () => { const box = $('#code-box'); if(box) box.open = true; $('#r-code').value = 'חנוכה10'; codeTry(); });
+  $('#hanuka-go').addEventListener('click', () => { REG.plan = 'y'; const py = $('#plan-y'); if(py) py.checked = true; const box = $('#code-box'); if(box) box.open = true; $('#r-code').value = 'חנוכה10'; codeTry(); });
 }
 if(EARLY_ON()){
   $$('.one-charge').forEach(el => { el.textContent = '⭐ עכשיו בהרשמה מוקדמת: נרשמים בלי לשלם, וניצור איתכם קשר עם קישור להצטרפות. המחיר שבוחרים נשמר.'; });
@@ -1543,8 +1553,9 @@ const codeTxt = c => c.t === 'e' ? (TEST ? 'הקופון הזה לא חל על �
   : c.t === 'g' ? 'הקופון הופעל: המנוי בלי תשלום ' + forTxt(c.m) + ', לכל הילדים במשפחה' + (c.b ? ', וגם לוח ההתארגנות' : '')
   : launchWins(c) ? 'הקופון תקין, אבל מחיר ההשקה כבר נמוך ממנו: ' + PRICE.y + ' ₪ לשנה במקום ' + PRICE_REG.y + ' ₪. לכן הוא לא מוריד עוד' + (REG.plan === 'y' ? '.' : ', והוא חל רק על המנוי השנתי.')
   : 'קופון: ' + c.p + '% הנחה על המנוי השנתי' + (c.u ? ' (בתוקף עד ' + dateTxt(c.u) + ')' : '') + (REG.plan === 'y' ? '' : '. הוא חל רק על המנוי השנתי.');
-function charge(){ const C = charge0(); return TEST ? Object.assign(C, {test:true, c:null, cOff:false, gift:false, solo:false, sub:1, board:0, total:1}) : C; }
+function charge(){ const C = charge0(); return C.trial ? C : TEST ? Object.assign(C, {test:true, c:null, cOff:false, gift:false, solo:false, sub:1, board:0, total:1}) : C; }
 function charge0(){ const n = REG.kids, c = REG.code, gift = !!(c && c.t === 'g'), pp = planPrice(REG.plan, n);
+  if(!gift && REG.plan === 'n') return {n, c:null, gift:false, pp:0, sub:0, board:0, total:0, trial:true};   // v78: the trial week: nothing to pay
   if(!gift && REG.plan === 'b') return {n, c:null, gift:false, pp:0, sub:0, board:BOARD_SOLO, total:BOARD_SOLO, solo:true};
   const cp = c && c.t === 'e' ? (earlyOk(c) ? Math.round(pp * (100 - c.p) / 100) : null) : !gift && c && REG.plan === 'y' ? couponPrice(c, n) : null, cOff = cp != null && cp < pp;
   const sub = gift ? 0 : cOff ? cp : pp, board = REG.board && boardOk() && !(gift && c.b) ? (REG.plan === 'm' ? BOARD_SOLO : BOARD) : 0;
@@ -1557,12 +1568,13 @@ async function codeTry(){ const v = $('#r-code').value, msg = $('#code-msg'); ms
     else { msg.classList.add('bad'); msg.textContent = over ? 'תוקף הקופון הסתיים ב־' + dateTxt(c.u) + '.' : h ? 'הקופון לא נמצא. כדאי לבדוק שהוא הועתק נכון.' : 'בדפדפן הזה אי אפשר לבדוק קופונים. אפשר להמשיך בלי קופון.'; } }
   codeShow(); }
 function codeShow(){ const c = REG.code, gift = !!(c && c.t === 'g'), gn = $('#gift-note'); if(c) $('#code-msg').textContent = '✓ ' + codeTxt(c);   // the plan may have changed what the coupon does
-  $('#plan-choice').hidden = gift; gn.hidden = !gift;
+  $('#plan-choice').hidden = gift; gn.hidden = !gift; if(gift && REG.plan === 'n'){ REG.plan = 'y'; $('#plan-y').checked = true; }
   gn.textContent = gift ? 'עם הקופון הזה לא בוחרים מסלול ולא משלמים על המנוי. ' + (c.m ? 'בסוף התקופה המנוי פשוט נגמר, ואפשר להמשיך במנוי רגיל.' : 'הוא בלי הגבלת זמן.') : '';
   boardAvail(); kidPrice(); }
 function kidPrice(){ const el = $('#kid-price'); if(!el) return; const n = KIDS.length, ex = Math.max(0, n - 2);
   if(REG.code && REG.code.t === 'g'){ el.textContent = 'הקופון כולל את כל הילדים במשפחה.'; return; }
   if(REG.plan === 'b'){ el.textContent = 'לוח ההתארגנות הוא לכל הילדים במשפחה, בלי תוספת.'; return; }
+  if(REG.plan === 'n'){ el.textContent = 'בשבוע הניסיון כל הילדים במשפחה בפנים, בלי תוספת.'; return; }
   el.textContent = ex ? n + ' ילדים: ' + planPrice(REG.plan, n) + ' ₪ ' + (REG.plan === 'y' ? 'לשנה' : 'לחודש') + ' (המנוי ועוד ' + ex + ' ' + (ex === 1 ? 'ילד נוסף' : 'ילדים נוספים') + ').' : 'המנוי כולל שני ילדים. מהילד השלישי: 5 ₪ לחודש לכל ילד, או 50 ₪ לשנה.'; }
 const HEARD = ['פייסבוק', 'אינסטגרם', 'חבר או חברה', 'גן או בית ספר', 'מטפלת או קלינאית', 'חיפוש בגוגל', 'אחר'];
 const GRADES = [['0', 'גן, גיל 4–6'], ['1', 'כיתה א׳'], ['2', 'כיתה ב׳'], ['3', 'כיתה ג׳'], ['4', 'כיתה ד׳']];
@@ -1571,9 +1583,9 @@ $$('[data-board]').forEach(a => a.addEventListener('click', () => { REG.board = 
 $('#r-board').addEventListener('change', e => { REG.board = e.target.checked; });
 // the board is sold with the yearly plan only: with the monthly plan (or a gift code without it) the box is off, with a line saying why
 function boardOk(){ const c = REG.code, gift = !!(c && c.t === 'g'); return !gift && (REG.plan === 'y' || REG.plan === 'm'); }   // yearly: 75; monthly: 150, once
-function planOf(){ return $('#plan-m').checked ? 'm' : $('#plan-b').checked ? 'b' : 'y'; }
+function planOf(){ return $('#plan-n').checked ? 'n' : $('#plan-m').checked ? 'm' : $('#plan-b').checked ? 'b' : 'y'; }
 function boardAvail(){ const ok = boardOk(), box = $('#r-board'), t = $('#board-txt'), c = REG.code, gift = !!(c && c.t === 'g'); if(!box) return;
-  const solo = !gift && REG.plan === 'b'; box.closest('label').hidden = solo; if(solo){ REG.board = false; box.checked = false; return; }
+  const solo = !gift && (REG.plan === 'b' || REG.plan === 'n'); box.closest('label').hidden = solo; if(solo){ REG.board = false; box.checked = false; return; }
   box.disabled = !ok; if(!ok){ box.checked = false; REG.board = false; } box.closest('label').classList.toggle('off', !ok);
   t.textContent = ok ? (REG.plan === 'y' ? '75 ₪ במקום 150 ₪ עם המנוי השנתי, תשלום חד־פעמי.' : '150 ₪, תשלום חד־פעמי. עם המנוי השנתי הוא רק 75 ₪.') : gift && c.b ? 'כלול בקופון.' : 'עם הקופון הזה אפשר לקנות אותו לבד: "לוח התארגנות בלבד" (150 ₪).'; }
 $$('#plan-choice input[name="plan"]').forEach(r => r.addEventListener('change', () => { REG.plan = planOf(); boardAvail(); kidPrice(); if(REG.code) codeShow(); }));
@@ -1599,7 +1611,7 @@ kidRows();
 function regShow(){ $('#plan-' + REG.plan).checked = true; $('#r-board').checked = REG.board; boardAvail(); regStep(REG.step); }
 function regStep(n){ REG.step = n; $$('#reg fieldset').forEach(f => { f.hidden = +f.dataset.step !== n; });
   $$('#stepper li').forEach(li => { const s = +li.dataset.s; li.className = s === n ? 'on' : s < n ? 'done' : ''; if(s === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
-  $('#r-prev').hidden = n === 1; $('#r-next').textContent = n === 4 ? (EARLY_ON() ? 'להרשמה המוקדמת' : 'סיום ההרשמה') : 'הבא'; $('#reg-err').hidden = true;
+  $('#r-prev').hidden = n === 1; $('#r-next').textContent = n === 4 ? (EARLY_ON() ? 'להרשמה המוקדמת' : REG.plan === 'n' && !(REG.code && REG.code.t === 'g') ? 'להתחלת שבוע הניסיון ▶' : 'סיום ההרשמה') : 'הבא'; $('#reg-err').hidden = true;
   if(n === 4){ friendNote(); regSum(); }
   const f = $('#reg fieldset[data-step="' + n + '"] input, #reg fieldset[data-step="' + n + '"] select'); if(f && n > 1) f.focus(); }
 function bad(msg, el){ const e = $('#reg-err'); e.textContent = msg; e.hidden = false; if(el){ el.classList.add('bad'); el.focus(); el.addEventListener('input', () => el.classList.remove('bad'), {once:true}); } return false; }
@@ -1630,7 +1642,7 @@ function payLinks(C){
 function regSum(){ const kids = []; for(let i = 0; i < REG.kids; i++){ const n = ($('#k-n' + i) || {}).value, g = ($('#k-g' + i) || {}).value; kids.push((n || 'ילד ' + (i + 1)) + ' (' + GRADES[+g || 0][1] + ')'); }
   const dl = document.createElement('dl');
   const C = charge(), n = C.n, kn = n + (n === 1 ? ' ילד' : ' ילדים'), unit = REG.plan === 'y' ? 'לשנה' : 'לחודש';
-  const rows = C.solo ? [['מסלול', 'לוח התארגנות בלבד, ' + kn], ['לתשלום', C.total + ' ₪, תשלום חד־פעמי']] : C.gift ? [['מסלול', 'בלי תשלום ' + forTxt(C.c.m) + ', ' + kn], ['לוח התארגנות', C.c.b ? 'כלול בקופון' : REG.board ? BOARD + ' ₪, תשלום חד־פעמי' : 'לא נבחר'],
+  const rows = C.trial ? [['מסלול', 'שבוע ניסיון חינם, ' + kn], ['תשלום', 'בלי תשלום ובלי כרטיס אשראי. בסוף השבוע בוחרים אם להמשיך.']] : C.solo ? [['מסלול', 'לוח התארגנות בלבד, ' + kn], ['לתשלום', C.total + ' ₪, תשלום חד־פעמי']] : C.gift ? [['מסלול', 'בלי תשלום ' + forTxt(C.c.m) + ', ' + kn], ['לוח התארגנות', C.c.b ? 'כלול בקופון' : REG.board ? BOARD + ' ₪, תשלום חד־פעמי' : 'לא נבחר'],
       ['תשלום', C.total ? C.total + ' ₪, רק על לוח ההתארגנות' : 'בלי תשלום']]
     : [['מסלול', (REG.plan === 'y' ? 'שנתי' : 'חודשי') + ', ' + kn + ': ' + C.pp + ' ₪ ' + unit]].concat(C.c ? [['קופון', C.cOff ? C.c.p + '% הנחה: ' + C.sub + ' ₪ במקום ' + C.pp + ' ₪' : C.c.t === 'e' ? codeTxt(C.c) : REG.plan === 'y' ? 'לא מוריד עוד: מחיר ההשקה נמוך ממנו' : 'חל רק על המנוי השנתי']] : [],
       [['לוח התארגנות', C.board ? C.board + ' ₪, תשלום חד־פעמי' : 'לא נבחר'], ['לתשלום', payTxt(C)]]);
@@ -1645,7 +1657,7 @@ $('#reg').addEventListener('submit', async e => { e.preventDefault();
 // the registration as text: sent to the owner in WhatsApp or by mail, or copied
 function regText(C){ const kids = []; for(let i = 0; i < REG.kids; i++){ const n = (($('#k-n' + i) || {}).value || '').trim(), g = ($('#k-g' + i) || {}).value; kids.push((n || 'ילד ' + (i + 1)) + ' (' + GRADES[+g || 0][1] + ')'); }
   const ref = $('#r-ref').value.trim(), L = ['הרשמה ל"בקצב שלי לומדים"', 'שם: ' + $('#r-name').value.trim(), 'טלפון: ' + $('#r-phone').value.trim(), 'עיר: ' + $('#r-city').value.trim(), 'מייל: ' + $('#r-email').value.trim(),
-    'מסלול: ' + (C.gift ? 'קוד קופון, ' + forTxt(C.c.m) : C.solo ? 'לוח התארגנות בלבד' : REG.plan === 'y' ? 'שנתי' : 'חודשי') + ', ' + C.n + (C.n === 1 ? ' ילד' : ' ילדים'), 'ילדים: ' + kids.join(', ')];
+    'מסלול: ' + (C.trial ? 'שבוע ניסיון' : C.gift ? 'קוד קופון, ' + forTxt(C.c.m) : C.solo ? 'לוח התארגנות בלבד' : REG.plan === 'y' ? 'שנתי' : 'חודשי') + ', ' + C.n + (C.n === 1 ? ' ילד' : ' ילדים'), 'ילדים: ' + kids.join(', ')];
   if(C.c) L.push('קוד קופון: ' + $('#r-code').value.trim().toUpperCase() + (C.gift || C.cOff ? '' : REG.plan === 'y' ? ' (לא חל: מחיר ההשקה נמוך יותר)' : ' (לא חל: רק במנוי השנתי)'));
   L.push('לוח התארגנות: ' + (C.solo || C.board || (C.gift && C.c.b) ? 'כן' : 'לא'), 'לתשלום: ' + payTxt(C) + (payLinks(C) ? ' (בקישור לתשלום)' : ' (לשלוח להם קישור לתשלום)'));
   if(C.test) L.push('🧪 זאת הרשמת בדיקה: תשלום של 1 ₪, לא הרשמה אמיתית');
@@ -1673,16 +1685,60 @@ async function regSend(C){
 // ---------- a short mail to the owner on every registration, so none waits unseen (no names, phones or mails in it) ----------
 function regNotify(C, plan){
   if(!SITE.notify) return;
-  const P = {y:'מנוי שנתי', m:'מנוי חודשי', b:'לוח התארגנות לבד', g:'קוד מתנה'};
+  const P = {y:'מנוי שנתי', m:'מנוי חודשי', b:'לוח התארגנות לבד', g:'קוד מתנה', n:'שבוע ניסיון'};
   const what = (P[plan] || plan) + (!C.solo && (C.board || (C.gift && C.c && C.c.b)) ? ' + לוח התארגנות' : '');
   const body = {_subject:(C.test ? '🧪 בדיקה · ' : EARLY_ON() ? '⭐ הרשמה מוקדמת · ' : '') + 'בקצב שלי לומדים: הרשמה חדשה (' + what + ')', _template:'table', _captcha:'false',
     'מה נרשם':what, 'סכום':C.total ? C.total + ' ₪' : 'בלי תשלום (' + (C.gift ? 'קוד מתנה' : 'קופון') + ')', 'ילדים':String(C.n),
     'קופון':C.c && !C.gift ? 'כן' : 'לא', 'שמעו עלינו':REG.heard || '-', 'מה עכשיו':EARLY_ON() ? 'הרשמה מוקדמת, בלי תשלום: לחזור אליהם עם קישור. הפרטים בדף הניהול: ' + location.origin + '/admin/' : 'לבדוק שהתשלום הגיע, ולאשר בדף הניהול: ' + location.origin + '/admin/'};
   if(EARLY_ON()) body['סכום'] = 'עוד לא (הרשמה מוקדמת). המחיר שנבחר: ' + (C.total ? C.total + ' ₪' : '-');
+  if(C.trial){ body._subject = '🎁 בקצב שלי לומדים: שבוע ניסיון חדש'; body['סכום'] = 'בלי תשלום (שבוע ניסיון)'; body['מה עכשיו'] = 'הקוד נפתח לבד לשבוע. רואים אותו בדף הניהול, בכרטיס "שבועות ניסיון": ' + location.origin + '/admin/'; }
   try{ fetch(SITE.notify, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(body)}).catch(() => {}); }catch(e){}   // no keepalive: the page stays open, and some phones refuse keepalive with a JSON body
+}
+// ---------- v78: the trial week opens here, at once: a new code (a sign-in and its document), one per phone ----------
+const TALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const tNewCode = () => { const a = new Uint32Array(8); crypto.getRandomValues(a); let s = ''; for(let i = 0; i < 8; i++) s += TALPH[a[i] % TALPH.length]; return s; };
+const tShow = c => c.slice(0, 4) + '-' + c.slice(4);
+async function trialStart(C){
+  const F = window.BK_FB; if(!F || !F.apiKey || !F.projectId) throw {why:'net'};
+  const tp = 'p' + $('#r-phone').value.replace(/\D/g, ''); let code = '', uid = '', tok = '';
+  for(let i = 0; i < 4 && !uid; i++){ code = tNewCode();
+    const r = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + encodeURIComponent(F.apiKey), {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:'f' + code.toLowerCase() + '@lomdim.app', password:'Lm-' + code + '-' + code.split('').reverse().join(''), returnSecureToken:true})});
+    const j = await r.json().catch(() => ({})); if(r.ok && j.localId){ uid = j.localId; tok = j.idToken; } else if(!/EMAIL_EXISTS/.test(JSON.stringify(j))) throw {why:'net'}; }
+  if(!uid) throw {why:'net'};
+  const base = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(F.projectId) + '/databases/(default)/documents/';
+  const put = (path, fields) => fetch(base + path + '?currentDocument.exists=false', {method:'PATCH', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + tok}, body:JSON.stringify({fields})});
+  const S = v => ({stringValue:String(v == null ? '' : v)}), I = v => ({integerValue:String(Math.round(+v || 0))}), now = Date.now();
+  let r = await put('trials/' + tp, {uid:S(uid), created:I(now)});
+  if(!r.ok) throw {why:r.status >= 500 ? 'net' : 'used'};
+  const end = new Date(); end.setDate(end.getDate() + 7); end.setHours(23, 59, 0, 0);
+  const kids = []; for(let i = 0; i < REG.kids; i++){ const n = (($('#k-n' + i) || {}).value || '').trim(), g = ($('#k-g' + i) || {}).value; kids.push((n || 'ילד ' + (i + 1)) + ' (' + GRADES[+g || 0][1] + ')'); }
+  const f = {code:S(code), name:S($('#r-name').value.trim().slice(0, 60)), city:S($('#r-city').value.trim().slice(0, 40)), phone:S($('#r-phone').value.trim().slice(0, 20)), email:S($('#r-email').value.trim().slice(0, 100)),
+    plan:S('n'), note:S(('שבוע ניסיון · ' + kids.join(', ')).slice(0, 300)), until:I(end.getTime()), kids:I(Math.min(8, Math.max(1, C.n))), max:I(2), b:I(0), on:I(1), created:I(now), seen:I(0),
+    d1:S(''), d2:S(''), d3:S(''), d4:S(''), d5:S(''), d6:S(''), d7:S(''), d8:S(''), paid:I(0), heard:S(REG.heard.slice(0, 40)), ref:S(REG.heard === 'חבר או חברה' ? $('#r-ref').value.trim().slice(0, 20) : ''), reg:I(now), src:S('trial'), tp:S(tp)};
+  r = await put('codes/' + uid, f); if(!r.ok) throw {why:'net'};
+  return {code, until:end.getTime()};
+}
+async function trialDone(C){
+  const d = $('#reg-done'), act = $('#trial-act'); ['#link-pay', '#pay-box', '#send-part', '#done-after', '#reg-sent', '#trial-done'].forEach(s => { $(s).hidden = true; }); act.hidden = true; act.textContent = '';
+  $('#reg-done h2').textContent = 'פותחים לכם את שבוע הניסיון…'; $('#done-txt').textContent = ''; d.focus();
+  let t = null, why = 'net'; try{ t = await trialStart(C); }catch(e){ why = (e && e.why) || 'net'; }
+  if(t){ $('#reg-done h2').textContent = 'שבוע הניסיון התחיל! 🎉'; $('#done-txt').textContent = 'הילדים יכולים להתחיל ללמוד כבר עכשיו, עם כל האפליקציה.';
+    $('#trial-code').textContent = tShow(t.code); $('#trial-open').href = SITE.app + '#k=' + t.code; $('#trial-end').textContent = new Date(t.until).toLocaleDateString('he-IL');
+    $('#trial-done').hidden = false; $('#trial-copy').onclick = () => copyOut(tShow(t.code), $('#trial-copy-msg'), '✓ הקוד הועתק'); regNotify(C, 'n'); return; }
+  const b = (txt, fn, cls) => { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn ' + (cls || ''); x.textContent = txt; x.addEventListener('click', fn); act.appendChild(x); };
+  const back = () => { d.hidden = true; $('#reg').hidden = false; $('#stepper').hidden = false; REG.plan = 'y'; $('#plan-y').checked = true; boardAvail(); kidPrice(); regStep(1); };
+  if(why === 'used'){ $('#reg-done h2').textContent = 'לא הצלחנו לפתוח שבוע ניסיון'; $('#done-txt').textContent = 'למספר הטלפון הזה כבר נפתח שבוע ניסיון (שבוע אחד לכל משפחה). אפשר להמשיך במנוי, עם ביטול והחזר מלא עד 14 יום. ואם לא היה לכם שבוע ניסיון, כתבו לנו בוואטסאפ ונסדר.';
+    b('לבחירת מנוי', back, 'primary'); }
+  else { $('#reg-done h2').textContent = 'משהו לא עבד'; $('#done-txt').textContent = 'לא הצלחנו לפתוח את שבוע הניסיון. בודקים את החיבור לאינטרנט ומנסים שוב. אם זה חוזר, כתבו לנו בוואטסאפ.';
+    b('לנסות שוב', () => trialDone(C), 'primary'); }
+  if(SITE.wa){ const a = document.createElement('a'); a.className = 'btn'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '💬 לכתוב לנו בוואטסאפ'; a.href = 'https://wa.me/' + SITE.wa + '?text=' + encodeURIComponent('שלום, ניסיתי לפתוח שבוע ניסיון ב"בקצב שלי לומדים". שם: ' + $('#r-name').value.trim() + ', טלפון: ' + $('#r-phone').value.trim()); act.appendChild(a); }
+  act.hidden = false;
 }
 function regDone(){
   $('#reg').hidden = true; $('#stepper').hidden = true; const d = $('#reg-done'); d.hidden = false;
+  if(charge().trial) return trialDone(charge());
+  $('#trial-done').hidden = true; $('#trial-act').hidden = true;
   const C = charge(), bit = SITE.bit || '', txt = regText(C);
   const st = $('#reg-sent'); st.hidden = !window.BK_FB; st.textContent = 'שולחים את ההרשמה…';
   regSend(C).then(ok => { st.hidden = !ok; if(ok){ if(EARLY_ON()) $('#done-after').hidden = true; st.textContent = '✓ הפרטים נשמרו.' + (EARLY_ON() ? '' : C.total && payLinks(C) ? ' המנוי יתחיל אחרי התשלום.' : C.total && bit ? ' נשאר רק להעביר בביט.' : ''); $('#send-part').hidden = true; } });

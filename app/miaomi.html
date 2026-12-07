@@ -62,10 +62,10 @@
 // end date stay on the device, so it opens without internet too, until the end date. The app's own sync uses the same sign-in (lm.acct).
 (function(){
 'use strict';
-var CFG = {"apiKey": "AIzaSyCqGi4z1gneRLUPcIYKQ0S91ZZvJn5A0F4", "authDomain": "beketzev-c1fb0.firebaseapp.com", "projectId": "beketzev-c1fb0", "storageBucket": "beketzev-c1fb0.firebasestorage.app", "messagingSenderId": "102010492846", "appId": "1:102010492846:web:0a79c91ac71f1fe131da3f"}, P = {"bin": "miaomi-cdd1b8e138.bin", "key": "cfg/key", "store": "bk.k", "need": "sub", "sub": "הכפר של מיאומי", "bit": "050-8433855"}, CONTACT = "וואטסאפ 050-8433855";
+var CFG = {"apiKey": "AIzaSyCqGi4z1gneRLUPcIYKQ0S91ZZvJn5A0F4", "authDomain": "beketzev-c1fb0.firebaseapp.com", "projectId": "beketzev-c1fb0", "storageBucket": "beketzev-c1fb0.firebasestorage.app", "messagingSenderId": "102010492846", "appId": "1:102010492846:web:0a79c91ac71f1fe131da3f"}, P = {"bin": "miaomi-cdd1b8e138.bin", "key": "cfg/key", "store": "bk.k", "need": "sub", "sub": "הכפר של מיאומי", "bit": "050-8433855", "pay": {"y:299": "https://mrng.to/PtmNMtjaFU", "y:374": "https://mrng.to/RVDySysZ14", "y:349": "https://mrng.to/vQLAkOhNvv", "y:424": "https://mrng.to/RsdKglNE9s", "y:399": "https://mrng.to/jnsNse8ZQd", "y:474": "https://mrng.to/spLHkHtjgv", "m:39": "https://mrng.to/jGZ9Q4aD6x", "m:44": "https://mrng.to/HyBg2hPMeg", "m:49": "https://mrng.to/BCjfDkgJJx", "y:269": "https://mrng.to/DFooXRYhgj", "y:344": "https://mrng.to/Lc7yvNnICE", "y:314": "https://mrng.to/5FcArpwgBO", "y:389": "https://mrng.to/Vy2Pb3ODO5", "y:359": "https://mrng.to/eQaPu5EaIW", "y:434": "https://mrng.to/NDWFo0fI5E", "y:379": "https://mrng.to/s94qese0Go", "y:454": "https://mrng.to/nMiUuOlThO", "y:429": "https://mrng.to/70M29mBVlf", "y:504": "https://mrng.to/hPTg6q8Ivf", "y:479": "https://mrng.to/fkbkHCvAgP", "y:554": "https://mrng.to/0XdqFtbyVx"}}, CONTACT = "וואטסאפ 050-8433855";
 var IDT = 'https://identitytoolkit.googleapis.com/v1/accounts:', STK = 'https://securetoken.googleapis.com/v1/token';
 var FSB = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(CFG.projectId) + '/databases/(default)/documents/';
-var K = {acct:'lm.acct', key:P.store, until:'bk.u', board:'bk.b', plan:'bk.p', dev:'bk.d', ok:'bk.ok', saf:'bk.saf', sam:'bk.sam', edge:'bk.edge', rem:'bk.rm'}, DAY = 864e5;
+var K = {acct:'lm.acct', key:P.store, until:'bk.u', board:'bk.b', plan:'bk.p', dev:'bk.d', ok:'bk.ok', saf:'bk.saf', sam:'bk.sam', edge:'bk.edge', rem:'bk.rm', kids:'bk.kid'}, DAY = 864e5;
 var $g = document.getElementById('g');
 // the install prompt may come before the app is open: keep it for the app (window.__bip)
 try{ window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.__bip = e; }); }catch(e){}
@@ -210,7 +210,11 @@ function iosFirst(){
     copyText(showCode(LINK)).then(function(){ b.textContent = 'הקוד הועתק ✓'; }, function(){ b.textContent = 'לא הצלחנו להעתיק. רושמים את הקוד שלמעלה.'; }); });
   on('saf', 'click', function(){ lsSet(K.saf, 1); if(LINK) enter(LINK); else askCode(''); });
 }
-function blocked(title, text, link, retry){ if(!show('<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (link ? '<a class="go" style="text-decoration:none" href="' + link[0] + '">' + esc(link[1]) + '</a>' : '') + (retry ? '<button class="go" id="again">בדיקה שוב</button>' : '') + contactLine() + '<button class="ghost" id="other">כניסה עם קוד אחר</button>')) return;
+// v78: the payment links for a family of this size (the yearly plan at today's price, and the monthly plan), from the site's links
+function payLinks(k){ k = Math.max(2, +k || 2); var L = Date.now() < Date.parse('2027-01-01T00:00:00+02:00'), y = (L ? 299 : 379) + 50 * (k - 2), m = 39 + 5 * (k - 2), out = [], PY = P.pay || {};
+  if(PY['y:' + y]) out.push([PY['y:' + y], 'מנוי שנתי: ' + y + ' ₪ לשנה']); if(PY['m:' + m]) out.push([PY['m:' + m], 'מנוי חודשי: ' + m + ' ₪ לחודש']); return out; }
+function payHtml(k){ var l = payLinks(k); return l.length ? '<div style="display:flex;flex-direction:column;gap:8px;margin:4px 0 10px">' + l.map(function(x){ return '<a class="go" style="text-decoration:none" target="_blank" rel="noopener" href="' + x[0] + '">💳 ' + esc(x[1]) + '</a>'; }).join('') + '</div>' : ''; }
+function blocked(title, text, link, retry, extra){ if(!show('<h2>' + esc(title) + '</h2><p>' + esc(text) + '</p>' + (extra || '') + (link ? '<a class="go" style="text-decoration:none" href="' + link[0] + '">' + esc(link[1]) + '</a>' : '') + (retry ? '<button class="go" id="again">בדיקה שוב</button>' : '') + contactLine() + '<button class="ghost" id="other">כניסה עם קוד אחר</button>')) return;
   on('again', 'click', function(){ busy('בודקים…'); check(true).catch(function(){ askCode('משהו לא עבד. נסו שוב.'); }); });
   on('other', 'click', function(){ [K.acct, 'bk.k', 'bk.kb', K.until, K.board, K.ok].forEach(lsDel); askCode(''); }); }
 function full(c){
@@ -243,11 +247,12 @@ async function check(fresh){
   try{ c = await fsGet('codes/' + a.uid); }
   catch(e){ if(e.net){ if(fresh) askCode('אין חיבור לאינטרנט. נסו שוב בעוד רגע.'); return 'net'; } if(fresh) blocked('הקוד עוד לא מוכן', 'הקוד עדיין לא הופעל. כדאי לנסות שוב מאוחר יותר.'); return 'bad'; }
   if(!c){ if(fresh) blocked('הקוד עוד לא מוכן', 'הקוד עדיין לא הופעל. כדאי לנסות שוב מאוחר יותר.'); return 'bad'; }
-  lsSet(K.until, +c.until || 0); lsSet(K.board, +c.b === 1 ? 1 : 0); lsSet(K.plan, c.plan || '');
+  lsSet(K.until, +c.until || 0); lsSet(K.board, +c.b === 1 ? 1 : 0); lsSet(K.plan, c.plan || ''); lsSet(K.kids, +c.kids || 2);
   if(+c.on !== 1){ lsDel(K.ok); if(fresh) blocked('הקוד הושבת', 'הקוד הזה כבר לא פעיל.', null, true); return 'off'; }
   if(P.need === 'board'){
     if(+c.b !== 1){ if(fresh) blocked('לוח ההתארגנות לא כלול', 'לוח ההתארגנות לא נרכש עם הקוד הזה. אפשר להוסיף אותו בכל עת בהודעה אלינו.'); return 'noboard'; }
   } else if(!(+c.until > Date.now()) && c.plan === 'b'){ lsDel(K.ok); if(fresh) blocked('הקוד הזה ללוח ההתארגנות', 'הקוד פותח את לוח ההתארגנות. לאפליקציית הלימוד צריך מנוי.', ['board.html', 'ללוח ההתארגנות']); return 'boardonly';
+  } else if(!(+c.until > Date.now()) && c.plan === 'n'){ lsDel(K.ok); if(fresh) blocked('שבוע הניסיון נגמר', 'כל מה שהילדים עשו שמור. כדי להמשיך, בוחרים מנוי ומשלמים בדף מאובטח. אחרי שהתשלום מתקבל, לוחצים "בדיקה שוב", וממשיכים בדיוק מאיפה שעצרו.', null, true, payHtml(c.kids)); return 'over';
   } else if(!(+c.until > Date.now())){ lsDel(K.ok); if(fresh) blocked('המנוי הסתיים', 'המנוי הסתיים ב־' + fmtDate(+c.until) + '. לחידוש: כותבים לנו בוואטסאפ ל־' + P.bit + ', ונשלח קישור לתשלום מאובטח. אחרי שהתשלום מגיע נכנסים עם אותו הקוד, וכל ההתקדמות מחכה.', null, true); return 'over'; }
   if(!mine(c)){
     var free = SLOTS.filter(function(k){ return !c[k]; }).slice(0, Math.max(0, (+c.max || 4) - used(c)))[0];
@@ -265,12 +270,15 @@ async function check(fresh){
 }
 function remind(){
   if(P.need !== 'sub') return; var u = +lsGet(K.until, 0), left = u - Date.now();
-  if(!(left > 0 && left < 4 * DAY) || lsGet(K.plan, '') === 'b') return;
+  var trial = lsGet(K.plan, '') === 'n'; if(!(left > 0 && left < (trial ? 3 : 4) * DAY) || lsGet(K.plan, '') === 'b') return;
   var today = new Date().toDateString(); if(lsGet(K.rem, '') === today) return; lsSet(K.rem, today);
   setTimeout(function(){ try{
     var d = document.createElement('div'), days = Math.max(1, Math.ceil(left / DAY)); d.setAttribute('role', 'status'); d.dir = 'rtl'; d.id = 'bk-remind';
     d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483600;max-width:560px;margin:0 auto;background:#FFF6E6;color:#2A2238;border:2px solid #F6DDB0;border-radius:16px;padding:12px 14px;font:600 15px/1.45 Rubik,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;gap:10px;align-items:flex-start';
-    d.innerHTML = '<span style="flex:1">המנוי מסתיים ' + (days === 1 ? 'מחר' : 'בעוד ' + days + ' ימים') + ' (' + fmtDate(u) + '). לחידוש: כותבים לנו בוואטסאפ ל־<b dir="ltr">' + esc(P.bit) + '</b>, ונשלח קישור לתשלום מאובטח.</span><button type="button" aria-label="סגירה" style="border:0;background:none;font:800 18px sans-serif;cursor:pointer;color:#2A2238">✕</button>';
+    var pl = trial ? payLinks(lsGet(K.kids, 2)) : [];
+    d.innerHTML = '<span style="flex:1">' + (trial ? 'שבוע הניסיון נגמר ' + (days === 1 ? 'מחר' : 'בעוד ' + days + ' ימים') + '. נהניתם? אפשר להמשיך בלי הפסקה: '
+      + pl.map(function(x){ return '<a target="_blank" rel="noopener" style="color:#5b47e0;font-weight:800" href="' + x[0] + '">' + esc(x[1]) + '</a>'; }).join(' · ')
+      : 'המנוי מסתיים ' + (days === 1 ? 'מחר' : 'בעוד ' + days + ' ימים') + ' (' + fmtDate(u) + '). לחידוש: כותבים לנו בוואטסאפ ל־<b dir="ltr">' + esc(P.bit) + '</b>, ונשלח קישור לתשלום מאובטח.') + '</span><button type="button" aria-label="סגירה" style="border:0;background:none;font:800 18px sans-serif;cursor:pointer;color:#2A2238">✕</button>';
     d.querySelector('button').addEventListener('click', function(){ d.remove(); });
     (document.body || document.documentElement).appendChild(d);
   }catch(e){} }, 2500);
