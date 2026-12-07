@@ -164,7 +164,10 @@
     <section class="card" id="viscard">
       <h2>📈 כניסות לאתר <span class="tag" id="visn"></span></h2>
       <p class="note">כמה אנשים נכנסו לאתר בכל יום, ומאיפה הגיעו. כל דפדפן נספר פעם אחת ביום, בלי שום פרט אישי. הכניסות שלך לא נספרות (גם בטלפון: פותחים פעם אחת את דף הניהול, או את האתר עם ‎?me=1‎ בסוף הכתובת). "התחילו להירשם" = נגעו בטופס ההרשמה.</p>
+      <div class="filters" id="visdays"><button type="button" data-vd="14" aria-pressed="true">14 ימים</button><button type="button" data-vd="30" aria-pressed="false">30 ימים</button><button type="button" data-vd="all" aria-pressed="false">מההתחלה</button></div>
       <div id="vistbl"></div>
+      <h3>חודש אחרי חודש (הכול נשמר, מההתחלה)</h3>
+      <div id="vismon"></div>
       <h3>מאילו קבוצות הגיעו (30 הימים האחרונים)</h3>
       <div id="visg"></div>
       <h3>קישור לקבוצה</h3>
@@ -215,7 +218,7 @@
       <h3>⬇️ הורדה לאקסל</h3>
       <div class="exp"><button class="pri" data-x="all">📒 קובץ סיכום מלא: כל הגיליונות בקובץ אחד</button></div>
       <p class="note">או קובץ נפרד לכל נושא:</p>
-      <div class="exp"><button data-x="fam">המשפחות</button><button data-x="mon">חודש אחרי חודש</button><button data-x="reg">ההרשמות</button><button data-x="renew">חידושים</button><button data-x="use">שימוש באפליקציה</button><button data-x="cx">הביטולים</button><button data-x="msg">ההודעות</button><button data-x="src">איך הגיעו אלינו</button></div>
+      <div class="exp"><button data-x="fam">המשפחות</button><button data-x="mon">חודש אחרי חודש</button><button data-x="reg">ההרשמות</button><button data-x="renew">חידושים</button><button data-x="use">שימוש באפליקציה</button><button data-x="cx">הביטולים</button><button data-x="msg">ההודעות</button><button data-x="src">איך הגיעו אלינו</button><button data-x="vis">כניסות לאתר</button></div>
       <p class="msg" id="xmsg" role="status"></p>
     </section>
   </div>
@@ -532,17 +535,20 @@ $('#list').addEventListener('click', async function(e){ var b = e.target.closest
 var VIS = [], VSRC = [['fb', 'פייסבוק'], ['ig', 'אינסטגרם'], ['wa', 'וואטסאפ'], ['google', 'גוגל'], ['direct', 'הקלידו או קישור ישיר'], ['other', 'אחר']];
 try{ localStorage.setItem('bk.me', '1'); }catch(e){}   // the manager's own browser is never counted on the site
 function dayKey(t){ var d = new Date(t); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+var VISD = '14';   // v80: how many days the table shows; every visit stays saved, and the months table shows them all
+function visFirst(){ var d = VIS.reduce(function(m, x){ return x.d && x.d < m ? x.d : m; }, dayKey(Date.now())); return Date.parse(d + 'T12:00:00'); }
 function drawVis(){
-  var days = [], now = Date.now(); for(var i = 0; i < 14; i++) days.push(dayKey(now - i * 864e5));
+  var now = Date.now(), nd = VISD === 'all' ? Math.max(1, Math.round((now - visFirst()) / 864e5) + 1) : +VISD, days = []; for(var i = 0; i < nd; i++) days.push(dayKey(now - i * 864e5));
   var v = VIS.filter(function(x){ return x.k === 'v'; }), f = VIS.filter(function(x){ return x.k === 'f'; });
   var srcOf = function(x){ return VSRC.some(function(s){ return s[0] === x.src; }) ? x.src : (x.src === 'tt' ? 'other' : x.src || 'other'); };
   var regs = PENDALL.filter(function(p){ return +p.created; });
   var rows = days.map(function(d){ var dv = v.filter(function(x){ return x.d === d; });
     return [d.slice(8) + '.' + d.slice(5, 7), dv.length].concat(VSRC.map(function(s){ return dv.filter(function(x){ return srcOf(x) === s[0]; }).length; }))
       .concat([f.filter(function(x){ return x.d === d; }).length, regs.filter(function(p){ return dayKey(+p.created) === d; }).length]); });
-  var tot = rows.reduce(function(a, r){ return a.map(function(x, i){ return i ? x + r[i] : x; }); }, ['סה״כ 14 ימים'].concat(rows[0].slice(1).map(function(){ return 0; })));
+  var tot = rows.reduce(function(a, r){ return a.map(function(x, i){ return i ? x + r[i] : x; }); }, [(VISD === 'all' ? 'סה״כ מההתחלה' : 'סה״כ ' + nd + ' ימים')].concat(rows[0].slice(1).map(function(){ return 0; })));
   rows.push(tot.map(function(x, i){ return {h: '<b>' + esc(x) + '</b>'}; }));
-  $('#visn').textContent = tot[1] + ' כניסות ב־14 יום';
+  $('#visn').textContent = tot[1] + (VISD === 'all' ? ' כניסות מההתחלה' : ' כניסות ב־' + nd + ' יום');
+  var M = visMonths(); $('#vismon').innerHTML = M.length ? tbl(['חודש', 'כניסות'].concat(VSRC.map(function(s){ return s[1]; })).concat(['התחילו להירשם', 'נרשמו']), M, [1, 2, 3, 4, 5, 6, 7, 8, 9]) : '<p class="note">עוד אין כניסות.</p>';
   $('#vistbl').innerHTML = tbl(['יום', 'כניסות'].concat(VSRC.map(function(s){ return s[1]; })).concat(['התחילו להירשם', 'נרשמו']), rows, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
   var since = dayKey(now - 29 * 864e5), byG = {};
   v.concat(f).forEach(function(x){ if(!x.g || x.d < since) return; byG[x.g] = byG[x.g] || [0, 0]; byG[x.g][x.k === 'v' ? 0 : 1]++; });
@@ -550,6 +556,20 @@ function drawVis(){
   $('#visg').innerHTML = gk.length ? tbl(['קבוצה', 'כניסות', 'התחילו להירשם'], gk.map(function(k){ return [k, byG[k][0], byG[k][1]]; }), [1, 2])
     : '<p class="note">עוד אין כניסות מקישורי קבוצות. צרי קישור לקבוצה כאן למטה.</p>';
 }
+// v80: the visits month by month, from the first one until now (the same columns as the days table)
+function visMonths(){
+  if(!VIS.length) return [];
+  var srcOf = function(x){ return VSRC.some(function(s){ return s[0] === x.src; }) ? x.src : (x.src === 'tt' ? 'other' : x.src || 'other'); };
+  var mk = function(d){ return d.slice(0, 7); }, regs = PENDALL.filter(function(p){ return +p.created; });
+  var first = new Date(visFirst()), cur = new Date(first.getFullYear(), first.getMonth(), 1), last = new Date(), out = [];
+  while(cur <= last){ var k = cur.getFullYear() + '-' + String(cur.getMonth() + 1).padStart(2, '0'), v = VIS.filter(function(x){ return x.k === 'v' && x.d && mk(x.d) === k; });
+    out.unshift([k.slice(5) + '.' + k.slice(0, 4), v.length].concat(VSRC.map(function(s){ return v.filter(function(x){ return srcOf(x) === s[0]; }).length; }))
+      .concat([VIS.filter(function(x){ return x.k === 'f' && x.d && mk(x.d) === k; }).length, regs.filter(function(p){ return mk(dayKey(+p.created)) === k; }).length]));
+    cur.setMonth(cur.getMonth() + 1); }
+  return out;
+}
+$('#visdays').addEventListener('click', function(e){ var b = e.target.closest('[data-vd]'); if(!b) return; VISD = b.getAttribute('data-vd');
+  $$('#visdays [data-vd]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); drawVis(); });
 function visLink(){ var n = ($('#visgname').value || '').trim().replace(/\s+/g, '-').slice(0, 30);
   $('#vislink').textContent = n ? location.origin + '/?g=' + encodeURIComponent(n) : ''; $('#viscopy').hidden = !n; $('#vismsg').textContent = ''; }
 $('#visgname').addEventListener('input', visLink);
@@ -739,10 +759,18 @@ function sheets(){
     ['החודש: משפחות שהשתמשו', D.usedNow.length], ['החודש: דקות שימוש', M0.mins || 0], ['', ''],
     ['ממתינות לתשלום', PEND.length], ['מסתיימים ב־30 יום', D.soon30.length], ['הסתיימו בחודש האחרון ולא חידשו', D.ended30.length], ['לא נכנסו שבועיים', D.quiet.length],
     ['הודעות שלא נקראו', MSG.length], ['קודים מושבתים', D.real.filter(function(c){ return +c.on !== 1; }).length], ['סך הכול משפחות (בלי קודי בדיקה)', D.real.length]];
-  return {all:[['סיכום', sum], ['חודש אחרי חודש', mon], ['משפחות', fam], ['הרשמות', reg], ['חידושים', renew], ['שימוש', use], ['ביטולים', cx], ['הודעות', msg], ['איך הגיעו', src]],
-    fam:[['משפחות', fam]], mon:[['חודש אחרי חודש', mon]], reg:[['הרשמות', reg]], renew:[['חידושים', renew]], use:[['שימוש', use]], cx:[['ביטולים', cx]], msg:[['הודעות', msg]], src:[['איך הגיעו', src]]};
+  return {all:[['סיכום', sum], ['חודש אחרי חודש', mon], ['משפחות', fam], ['הרשמות', reg], ['חידושים', renew], ['שימוש', use], ['ביטולים', cx], ['הודעות', msg], ['איך הגיעו', src], ['כניסות לאתר', visX()], ['כניסות לפי חודש', visMX()]],
+    vis:[['כניסות לאתר', visX()], ['כניסות לפי חודש', visMX()]], fam:[['משפחות', fam]], mon:[['חודש אחרי חודש', mon]], reg:[['הרשמות', reg]], renew:[['חידושים', renew]], use:[['שימוש', use]], cx:[['ביטולים', cx]], msg:[['הודעות', msg]], src:[['איך הגיעו', src]]};
 }
-var XNAME = {all:'סיכום-מלא', fam:'משפחות', mon:'חודש-אחרי-חודש', reg:'הרשמות', renew:'חידושים', use:'שימוש', cx:'ביטולים', msg:'הודעות', src:'איך-הגיעו'};
+// v80: the visits for the Excel file: every day since the first visit, and month by month
+function visX(){ var keep = VISD; VISD = 'all'; var srcOf = function(x){ return VSRC.some(function(s){ return s[0] === x.src; }) ? x.src : (x.src === 'tt' ? 'other' : x.src || 'other'); };
+  var now = Date.now(), nd = Math.max(1, Math.round((now - visFirst()) / 864e5) + 1), regs = PENDALL.filter(function(p){ return +p.created; }), out = [['יום', 'כניסות'].concat(VSRC.map(function(s){ return s[1]; })).concat(['התחילו להירשם', 'נרשמו'])];
+  for(var i = 0; i < nd && VIS.length; i++){ var d = dayKey(now - i * 864e5), dv = VIS.filter(function(x){ return x.k === 'v' && x.d === d; });
+    out.push([d.slice(8) + '.' + d.slice(5, 7) + '.' + d.slice(0, 4), dv.length].concat(VSRC.map(function(s){ return dv.filter(function(x){ return srcOf(x) === s[0]; }).length; }))
+      .concat([VIS.filter(function(x){ return x.k === 'f' && x.d === d; }).length, regs.filter(function(p){ return dayKey(+p.created) === d; }).length])); }
+  VISD = keep; return out; }
+function visMX(){ return [['חודש', 'כניסות'].concat(VSRC.map(function(s){ return s[1]; })).concat(['התחילו להירשם', 'נרשמו'])].concat(visMonths()); }
+var XNAME = {vis:'כניסות-לאתר', all:'סיכום-מלא', fam:'משפחות', mon:'חודש-אחרי-חודש', reg:'הרשמות', renew:'חידושים', use:'שימוש', cx:'ביטולים', msg:'הודעות', src:'איך-הגיעו'};
 function book(X, list){
   var wb = X.utils.book_new();
   list.forEach(function(sh){ var rows = sh[1], ws = X.utils.aoa_to_sheet(rows, {cellDates:true, dateNF:'dd/mm/yyyy'});
