@@ -365,10 +365,13 @@ function drawTrials(){
     return '<div class="fam ' + (on ? 'soon' : 'over') + '" data-tid="' + esc(c.id) + '"><div class="t"><b>' + esc(c.name) + '</b><span class="tag ' + (on ? 'soon' : 'over') + '">' + (on ? 'בניסיון: עוד ' + d + (d === 1 ? ' יום' : ' ימים') : (-left < DAY ? 'הסתיים היום' : 'הסתיים לפני ' + Math.floor(-left / DAY) + (Math.floor(-left / DAY) === 1 ? ' יום' : ' ימים')) + ', לא שילמו') + '</span></div>'
       + '<div class="meta">' + esc(c.phone || '') + ' · ' + (+c.kids || 1) + ' ילדים' + (c.city ? ' · ' + esc(c.city) : '') + ' · התחיל ' + fmt(+c.created) + ' · קוד ' + esc(showCode(c.code)) + '</div>'
       + '<div class="tools">' + (waOf(c.phone) ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(waOf(c.phone, trialMsg(c))) + '">💬 ' + (now < +c.until - 3 * DAY ? 'איך הולך?' : on ? 'תזכורת עם קישור' : 'למה לא המשכתם?') + '</a>' : '')
-      + '<button class="go" data-t="y">שילמו שנתי ✓ (' + pr.y + ' ₪)</button><button data-t="m">שילמו חודשי ✓ (' + pr.m + ' ₪)</button></div></div>'; }).join('');
+      + '<button class="go" data-t="y">שילמו שנתי ✓ (' + pr.y + ' ₪)</button><button data-t="m">שילמו חודשי ✓ (' + pr.m + ' ₪)</button><button class="bad" data-t="del">מחיקה</button></div></div>'; }).join('');
 }
 $('#triallist').addEventListener('click', async function(e){ var b = e.target.closest('button[data-t]'); if(!b) return; var id = b.closest('[data-tid]').getAttribute('data-tid'), c = ALL.filter(function(x){ return x.id === id; })[0]; if(!c) return;
   var plan = b.getAttribute('data-t'), pr = trialPrices(c);
+  if(plan === 'del'){   // v79: the owner removes a trial week: the code stops opening the app, and the family leaves this list
+    if(b.getAttribute('data-sure') !== '1'){ b.setAttribute('data-sure', '1'); b.textContent = 'בטוח? ללחוץ שוב למחיקה'; return; }
+    b.disabled = true; try{ var r = await fs('DELETE', 'codes/' + id, '', null); if(!r.ok) throw {msg:errOf(r)}; }catch(x){ $('#sum').textContent = 'לא עבד: ' + (x.msg || ''); } await load(); return; }
   if(b.getAttribute('data-sure') !== '1'){ b.setAttribute('data-sure', '1'); b.textContent = 'התשלום הגיע? ללחוץ שוב'; return; }
   b.disabled = true; b.textContent = 'מעדכנים…';
   var d = new Date(); if(plan === 'm') d.setMonth(d.getMonth() + 1); else d.setFullYear(d.getFullYear() + 1); var until = endOf(d);
@@ -382,7 +385,7 @@ function drawPend(){
     var lt = lateP(p);
     return '<div class="fam ' + (lt ? 'over' : 'soon') + '" data-pid="' + esc(p.id) + '"><div class="t"><b>' + esc(p.name) + '</b><span class="tag">' + esc(PPLAN[p.plan] || p.plan) + '</span>' + (earlyP(p) ? '<span class="tag brd">⭐ הרשמה מוקדמת</span><span class="tag">המחיר שבחרו: ' + (+p.total || 0) + ' ₪</span>' : +p.total ? '<span class="tag soon">לתשלום: ' + (+p.total) + ' ₪</span>' : '<span class="tag">בלי תשלום</span>') + (+p.board === 1 ? '<span class="tag brd">לוח התארגנות</span>' : '') + (lt ? '<span class="tag over">לא שולם ' + ago(+p.created) + '</span>' : '') + '</div>'
       + '<div class="meta">' + esc(p.phone) + (p.city ? ' · ' + esc(p.city) : '') + (p.email ? ' · ' + esc(p.email) : '') + ' · נרשמו ' + fmt(+p.created) + '<br>ילדים: ' + esc(p.kidsTxt || (+p.kids || 1)) + (p.coupon ? ' · קופון: ' + esc(p.coupon) : '') + (p.heard ? ' · הגיעו דרך: ' + esc(p.heard) : '') + (p.ref ? ' (המליץ: ' + esc(p.ref) + ')' : '') + '</div>'
-      + '<div class="tools"><button class="go" data-p="ok">' + (earlyP(p) ? (+p.total ? 'שילמו ✓ ליצור קוד' : 'ליצור קוד') : +p.total ? 'התשלום הגיע ✓ ליצור קוד' : 'ליצור קוד') + '</button>' + (earlyP(p) && waOf(p.phone) ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(waOf(p.phone, hello(p))) + '">💬 לשלוח קישור לתשלום</a>' : +p.total && waOf(p.phone) ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(waOf(p.phone, nudge(p))) + '">💬 תזכורת בוואטסאפ</a>' : '') + '<button class="bad" data-p="del">מחיקה</button></div></div>'; }).join('');
+      + '<div class="tools"><button class="go" data-p="ok">' + (earlyP(p) ? (+p.total ? 'שילמו ✓ ליצור קוד' : 'ליצור קוד') : +p.total ? 'התשלום הגיע ✓ ליצור קוד' : 'ליצור קוד') + '</button>' + (earlyP(p) && waOf(p.phone) ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(waOf(p.phone, hello(p))) + '">💬 לשלוח קישור לתשלום</a>' : +p.total && waOf(p.phone) ? '<a class="btn2" target="_blank" rel="noopener" href="' + esc(waOf(p.phone, nudge(p))) + '">💬 תזכורת בוואטסאפ</a>' : '') + '<button data-p="trial">🎁 שבוע ניסיון</button><button class="bad" data-p="del">מחיקה</button></div></div>'; }).join('');
 }
 // a registration that waits for the payment more than a day: marked, with a reminder ready for WhatsApp
 // an early registration (before the business opens) pays nothing yet: never late, and its WhatsApp line is a hello, not a payment reminder
@@ -426,10 +429,24 @@ async function approve(p){
   try{ await patch('pending/' + p.id, {st:'ok', at:Date.now(), uid:made.uid}); }catch(e){}
   await load(); welcome(Object.assign({id:made.uid}, made.doc));
 }
+// v79: a trial week opened by the owner, for a family that already registered: the same code document as a trial from the site
+async function approveTrial(p){
+  var d = new Date(); d.setDate(d.getDate() + 7); var until = endOf(d), tp = 'p' + String(p.phone || '').replace(/\D/g, '');
+  var made = await makeCode({name:p.name, city:p.city || '', phone:p.phone, email:p.email, plan:'n', note:('שבוע ניסיון · ' + (p.kidsTxt || '')).slice(0, 300), until:until, kids:Math.min(8, Math.max(1, +p.kids || 1)), max:2,
+    b:0, on:1, created:Date.now(), seen:0, d1:'', d2:'', d3:'', d4:'', d5:'', d6:'', d7:'', d8:'', paid:0, heard:p.heard || '', coupon:'', ref:p.ref || '', reg:+p.created || 0, src:'trial', tp:tp});
+  if(tp.length > 4){ try{ await put('trials/' + tp, {uid:made.uid, created:Date.now()}); }catch(e){} }   // one trial week per phone, as on the site
+  try{ await patch('pending/' + p.id, {st:'ok', at:Date.now(), uid:made.uid}); }catch(e){}
+  await load(); welcome(Object.assign({id:made.uid}, made.doc));
+}
 $('#pendlist').addEventListener('click', async function(e){ var b = e.target.closest('button[data-p]'); if(!b) return; var id = b.closest('[data-pid]').getAttribute('data-pid'), p = PEND.filter(function(x){ return x.id === id; })[0]; if(!p) return;
   if(b.getAttribute('data-p') === 'del'){
     if(b.getAttribute('data-sure') !== '1'){ b.setAttribute('data-sure', '1'); b.textContent = 'בטוח? ללחוץ שוב למחיקה'; return; }
     b.disabled = true; try{ await patch('pending/' + id, {st:'del', at:Date.now()}); }catch(x){} await load(); return; }
+  if(b.getAttribute('data-p') === 'trial'){   // v79: the owner opens a trial week for a family that registered (7 days, 2 devices, nothing paid)
+    if(b.getAttribute('data-sure') !== '1'){ b.setAttribute('data-sure', '1'); b.textContent = 'לפתוח להם שבוע ניסיון? ללחוץ שוב'; return; }
+    b.disabled = true; b.textContent = 'יוצרים קוד…';
+    try{ await approveTrial(p); }catch(x){ $('#sum').textContent = 'לא עבד: ' + (x.msg || ''); b.disabled = false; b.textContent = 'לנסות שוב'; }
+    return; }
   b.disabled = true; b.textContent = 'יוצרים קוד…';
   try{ await approve(p); }catch(x){ $('#sum').textContent = 'לא עבד: ' + (x.msg || ''); b.disabled = false; b.textContent = 'לנסות שוב'; }
 });
@@ -475,7 +492,7 @@ function draw(){
       + '<div class="tools"><button data-a="welcome">הודעת ברוכים הבאים</button><button data-a="m1">+ חודש</button><button data-a="y1">+ שנה</button>'
       + '<button data-a="dev+" title="עוד מכשיר למשפחה הזאת">+ מכשיר</button>' + (+c.max > 1 ? '<button data-a="dev-" title="מכשיר אחד פחות">− מכשיר</button>' : '')
       + '<button data-a="board">' + (+c.b === 1 ? 'בלי לוח התארגנות' : '+ לוח התארגנות') + '</button>'
-      + (dv.length ? '<button data-a="free">שחרור כל המכשירים</button>' : '') + planSel(c) + (+c.on === 1 ? '<button class="bad" data-a="off">השבתה</button>' : '<button data-a="on">הפעלה מחדש</button>') + '</div></div>'; }).join('')
+      + (dv.length ? '<button data-a="free">שחרור כל המכשירים</button>' : '') + planSel(c) + (+c.on === 1 ? '<button class="bad" data-a="off">השבתה</button>' : '<button data-a="on">הפעלה מחדש</button>') + '<button class="bad" data-a="del">מחיקה</button></div></div>'; }).join('')
     || '<p class="note">אין משפחות להצגה.</p>';
 }
 // the plan can change after the code is made: a gift (no income) or a test (out of all the numbers) writes paid:0, so it never counts as money;
@@ -497,6 +514,7 @@ $('#q').addEventListener('input', draw);
 $('#cityf').addEventListener('change', function(){ CITY = this.value; draw(); });
 $('#list').addEventListener('click', async function(e){ var b = e.target.closest('button[data-a]'); if(!b) return; var id = b.closest('.fam').getAttribute('data-id'), c = ALL.filter(function(x){ return x.id === id; })[0], a = b.getAttribute('data-a'); if(!c) return;
   if(a === 'welcome'){ welcome(c); return; }
+  if(a === 'del' && b.getAttribute('data-sure') !== '1'){ b.setAttribute('data-sure', '1'); b.textContent = 'למחוק את ' + c.name + ' לגמרי? ללחוץ שוב'; return; }   // v79
   b.disabled = true;
   try{
     if(a === 'm1' || a === 'y1'){ var d = new Date(Math.max(+c.until, Date.now())); if(a === 'm1') d.setMonth(d.getMonth() + 1); else d.setFullYear(d.getFullYear() + 1); await patch('codes/' + id, {until:d.getTime()}); }
@@ -504,6 +522,7 @@ $('#list').addEventListener('click', async function(e){ var b = e.target.closest
     if(a === 'free'){ await patch('codes/' + id, NOSLOTS); }
     if(a === 'dev+' || a === 'dev-'){ var mx = Math.max(1, Math.min(8, (+c.max || 4) + (a === 'dev+' ? 1 : -1))); await patch('codes/' + id, {max:mx}); }
     if(a === 'off' || a === 'on'){ await patch('codes/' + id, {on:a === 'on' ? 1 : 0}); }
+    if(a === 'del'){ var r = await fs('DELETE', 'codes/' + id, '', null); if(!r.ok) throw {msg:errOf(r)}; }   // v79: the family is removed, and its code no longer opens the app
     await load();
   }catch(x){ $('#sum').textContent = 'לא עבד: ' + (x.msg || ''); b.disabled = false; }
 });
@@ -749,7 +768,7 @@ function welcome(c){
     + 'אנדרואיד: פותחים בכרום, נכנסים עם הקוד ולוחצים "התקנה כאפליקציה".\n'
     + 'אייפון: פותחים בספארי, לוחצים שיתוף ואז "הוספה למסך הבית", ופותחים מהאייקון ומקלידים את הקוד.\n'
     + (+c.b === 1 ? '\nלוח ההתארגנות (עם אותו קוד):\n' + BOARD + '\n' : '')
-    + '\nהמנוי בתוקף עד ' + fmt(+c.until) + '.' + (CONTACT ? '\nלשאלות: ' + CONTACT : '') + '\nבהצלחה!';
+    + (c.plan === 'n' ? '\nשבוע הניסיון בתוקף עד ' + fmt(+c.until) + ', בלי תשלום ובלי חיוב אוטומטי. בסוף השבוע אפשר לבחור מנוי ולהמשיך עם אותו קוד וכל ההתקדמות.' : '\nהמנוי בתוקף עד ' + fmt(+c.until) + '.') + (CONTACT ? '\nלשאלות: ' + CONTACT : '') + '\nבהצלחה!';
   show(c, t, 'ברוכים הבאים ל"בקצב שלי לומדים": הקישור וקוד ההפעלה');
 }
 function show(c, t, subject){
