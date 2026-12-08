@@ -1,0 +1,37 @@
+# בקצב שלי לומדים
+
+> אפליקציית לימוד בעברית לילדים מגן ועד כיתה ד׳ (גילאי 4 עד 10), לפי תוכנית הלימודים של משרד החינוך. נבנתה במיוחד לילדים שקשה להם להתרכז, ולכל ילד שלומד טוב יותר בצעדים קטנים, עם תנועה ובקצב שלו. אתר: https://beketzevsheli.co.il
+
+## מה זה
+- אפליקציה אחת לכל המקצועות: קריאה, שפה, חשבון, הנדסה, לוח הכפל, אנגלית ומדעים, ובנוסף מבחנים לבית הספר, אימון הכתבה ופינת רגשות ("פינת הלב").
+- בגן: "היער הקסום", עם עולמות של עברית, מספרים, צורות, אנגלית ורגשות, ואימון לקראת כיתה א׳.
+- האפליקציה מתאימה את הרמה לכל ילד: עולים שלב כשרוב התשובות האחרונות נכונות, וכשקשה השלב יורד בשקט, תמיד בתוך החומר של הכיתה.
+- פרקים קצרים של כחמש דקות, כל שאלה נקראת בקול עם ניקוד, רמז לפני תשובה, והפסקת תנועה אחרי כעשר דקות.
+- להורים יש אזור שבו רואים את ההתקדמות, את זמן המסך ומה קשה לילד, ובוחרים אילו מקצועות הילד רואה.
+- עובדת בטלפון, בטאבלט ובמחשב, כאפליקציה שמתקינים מהאתר (בלי חנות אפליקציות), גם בלי אינטרנט, ובלי פרסומות.
+- כלי לימודי בלבד: לא טיפול, ולא מחליף אבחון או ליווי מקצועי.
+
+## מחירים
+- שבוע ניסיון חינם: 7 ימים עם כל האפליקציה, בלי כרטיס אשראי ובלי חיוב אוטומטי.
+- מנוי חודשי: 39 ₪ לחודש, עד 2 ילדים, בלי התחייבות.
+- מנוי שנתי: 299 ₪ לשנה הראשונה (מחיר השקה), עד 2 ילדים.
+- מהילד השלישי: 5 ₪ לחודש לכל ילד, או 50 ₪ לשנה.
+- לוח התארגנות לבוקר: 150 ₪ חד־פעמי, או 75 ₪ עם המנוי השנתי.
+- ביטול והחזר מלא עד 14 יום מהתשלום הראשון. תשלום באשראי.
+
+## מי עומדת מאחורי זה
+אסנת, דוקטורנטית לכימיה המתמחה במיקרוביולוגיה, מורה לכימיה ואמא לשני בנים. הרעיון: כל ילד יכול ללמוד ולהצליח, בקצב שלו, בלי לחץ ובלי השוואות.
+
+## קישורים
+- דף הבית והרשמה לשבוע ניסיון: https://beketzevsheli.co.il/#register
+- המקצועות: https://beketzevsheli.co.il/#subjects
+- הסיפור שמאחורי האפליקציה: https://beketzevsheli.co.il/#about
+- איך מקבלים את האפליקציה: https://beketzevsheli.co.il/#get
+- תנאי שימוש: https://beketzevsheli.co.il/#terms
+- פרטיות: https://beketzevsheli.co.il/#privacy
+
+## יצירת קשר
+וואטסאפ 050-8433855, מייל osnatgag@gmail.com, באר שבע, ישראל.
+
+## English summary
+"Bekétzev Sheli Lomdim" (Learning at My Own Pace) is a Hebrew learning app for children from kindergarten to 4th grade (ages 4 to 10), following the Israeli Ministry of Education curriculum. It is built especially for children who find it hard to focus: short chapters, every question read aloud with vowel marks, a hint before the answer, movement breaks, and a level that adapts to each child. Subjects: reading, Hebrew language, math, geometry, multiplication tables, English and science, plus school test practice, dictation practice and an emotions corner. Parents see progress and screen time. Works on phones, tablets and computers as an installable web app, offline, with no ads. 7-day free trial with no credit card; monthly plan 39 ILS for up to 2 children; yearly plan 299 ILS for the first year (launch price). Made in Israel by Osnat, a chemistry PhD candidate, teacher and mother of two.
