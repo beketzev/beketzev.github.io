@@ -109,6 +109,15 @@
       </div>
     </section>
 
+    <!-- updating the app: open the locked files for Claude, and lock the fixed ones -->
+    <section class="card" id="updcard">
+      <h2>🔧 עדכון האפליקציה</h2>
+      <p class="note">שלב 1: לוחצים "הורדת קבצי האפליקציה" ושולחים ל־Claude את הקובץ שירד. שלב 2: כש־Claude מחזיר קובץ מתוקן, בוחרים אותו כאן, ושולחים ל־Claude את הקובץ הנעול שירד.</p>
+      <div class="tools"><button class="pri" id="updget">⬇️ הורדת קבצי האפליקציה</button></div>
+      <label for="updfile">קובץ מתוקן מ־Claude</label><input type="file" id="updfile" accept=".json,application/json">
+      <p class="msg" id="updmsg" role="status"></p>
+    </section>
+
     <!-- the security rules changed since they were pasted -->
     <section class="card" id="rulescard" hidden>
       <h2>צריך לעדכן את כללי האבטחה</h2>
@@ -320,6 +329,32 @@ $('#ksave').addEventListener('click', async function(){ var v = $('#kin').value.
   if(!/^bk1-[A-Za-z0-9_-]{40,46}$/.test(v)){ msg(m, 'המפתח לא נראה נכון. מדביקים אותו בדיוק כמו שהוא, כולל bk1- בהתחלה.', 'err'); return; }
   try{ var s = v.slice(4), now = Date.now(); await put('cfg/key', {k:await derive(s, 'bk-app'), at:now}); await put('cfg/keyb', {k:await derive(s, 'bk-board'), at:now});
     $('#kin').value = ''; msg(m, 'נשמר ✓', 'ok'); keyState(); }catch(e){ msg(m, 'לא נשמר: ' + (e.msg || ''), 'err'); } });
+
+// ---------- updating the app (the files stay locked on the site; only the manager can open them here) ----------
+var UPD_PAGES = ['index', 'forest', 'jungle', 'miaomi', 'reader', 'tower', 'board'];
+function ub64(s){ s = s.replace(/-/g, '+').replace(/_/g, '/'); while(s.length % 4) s += '='; var b = atob(s), u = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function u8b64(u8){ var s = '', i; for(i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(s); }
+async function updKeys(){ var k = await get('cfg/key'), kb = await get('cfg/keyb'); if(!k || !k.k || !kb || !kb.k) throw {msg:'המפתח לא שמור'};
+  return {app:await crypto.subtle.importKey('raw', ub64(k.k), {name:'AES-GCM'}, false, ['encrypt', 'decrypt']), board:await crypto.subtle.importKey('raw', ub64(kb.k), {name:'AES-GCM'}, false, ['encrypt', 'decrypt'])}; }
+async function zipIO(u8, gz){ var st = new Blob([u8]).stream().pipeThrough(gz ? new CompressionStream('gzip') : new DecompressionStream('gzip')); return new Uint8Array(await new Response(st).arrayBuffer()); }
+function saveFile(name, text){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:'application/json'})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+$('#updget').addEventListener('click', async function(){ var m = $('#updmsg'); msg(m, 'פותחים את הקבצים…');
+  try{ var K = await updKeys(), out = {v:1, at:Date.now(), pages:{}};
+    for(var i = 0; i < UPD_PAGES.length; i++){ var pg = UPD_PAGES[i], h = await (await fetch('../app/' + pg + '.html', {cache:'no-store'})).text(), mm = /"bin":\s*"([^"]+)"/.exec(h); if(!mm) continue;
+      var all = new Uint8Array(await (await fetch('../app/' + mm[1], {cache:'no-store'})).arrayBuffer());
+      var plain = new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv:all.slice(0, 12)}, pg === 'board' ? K.board : K.app, all.slice(12)));
+      out.pages[pg] = {bin:mm[1], html:new TextDecoder().decode(await zipIO(plain, false))}; msg(m, 'פותחים… ' + (i + 1) + '/' + UPD_PAGES.length); }
+    saveFile('beketzev-app-files.json', JSON.stringify(out)); msg(m, '✓ הקובץ ירד. שולחים אותו ל־Claude.', 'ok');
+  }catch(e){ msg(m, 'לא הצלחנו: ' + (e.msg || e.message || ''), 'err'); } });
+$('#updfile').addEventListener('change', async function(){ var m = $('#updmsg'), f = this.files && this.files[0]; if(!f) return; msg(m, 'נועלים…');
+  try{ var inp = JSON.parse(await f.text()), K = await updKeys(), out = {v:1, at:Date.now(), locked:{}};
+    var names = Object.keys(inp.pages || {}); if(!names.length) throw {msg:'זה לא הקובץ המתוקן מ־Claude'};
+    for(var i = 0; i < names.length; i++){ var pg = names[i]; if(UPD_PAGES.indexOf(pg) < 0) continue;
+      var gz = await zipIO(new TextEncoder().encode(inp.pages[pg].html), true), iv = crypto.getRandomValues(new Uint8Array(12));
+      var enc = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, pg === 'board' ? K.board : K.app, gz)), all = new Uint8Array(12 + enc.length); all.set(iv); all.set(enc, 12);
+      out.locked[pg] = u8b64(all); }
+    saveFile('beketzev-locked.json', JSON.stringify(out)); msg(m, '✓ הקובץ הנעול ירד. שולחים אותו ל־Claude.', 'ok'); this.value = '';
+  }catch(e){ msg(m, 'לא הצלחנו: ' + (e.msg || e.message || ''), 'err'); } });
 
 // ---------- a new code ----------
 var PLAN = {y:'שנתי', m:'חודשי', g:'מתנה', t:'בדיקה', b:'לוח התארגנות בלבד', n:'שבוע ניסיון'};
