@@ -116,6 +116,8 @@
       <div class="tools"><button class="pri" id="updget">⬇️ הורדת קבצי האפליקציה</button></div>
       <label for="updfile">קובץ מתוקן מ־Claude</label><input type="file" id="updfile" accept=".json,application/json">
       <p class="msg" id="updmsg" role="status"></p>
+      <label for="keyfile">החלפת מפתח (רק כש־Claude מבקש, עם קובץ המפתח ממנו)</label><input type="file" id="keyfile" accept=".json,application/json">
+      <p class="msg" id="keyfmsg" role="status"></p>
     </section>
 
     <!-- the security rules changed since they were pasted -->
@@ -355,6 +357,13 @@ $('#updfile').addEventListener('change', async function(){ var m = $('#updmsg'),
       out.locked[pg] = u8b64(all); }
     saveFile('beketzev-locked.json', JSON.stringify(out)); msg(m, '✓ הקובץ הנעול ירד. שולחים אותו ל־Claude.', 'ok'); this.value = '';
   }catch(e){ msg(m, 'לא הצלחנו: ' + (e.msg || e.message || ''), 'err'); } });
+
+$('#keyfile').addEventListener('change', async function(){ var m = $('#keyfmsg'), f = this.files && this.files[0]; if(!f) return;
+  try{ var j = JSON.parse(await f.text()), v = String(j.secret || '').trim();
+    if(j.type !== 'beketzev-key' || !/^bk1-[A-Za-z0-9_-]{40,46}$/.test(v)){ msg(m, 'זה לא קובץ המפתח מ־Claude.', 'err'); return; }
+    var s = v.slice(4), now = Date.now(); await put('cfg/key', {k:await derive(s, 'bk-app'), at:now}); await put('cfg/keyb', {k:await derive(s, 'bk-board'), at:now});
+    msg(m, '✓ המפתח החדש נשמר. כותבים ל־Claude "שמרתי".', 'ok'); this.value = ''; keyState();
+  }catch(e){ msg(m, 'לא נשמר: ' + (e.msg || e.message || ''), 'err'); } });
 
 // ---------- a new code ----------
 var PLAN = {y:'שנתי', m:'חודשי', g:'מתנה', t:'בדיקה', b:'לוח התארגנות בלבד', n:'שבוע ניסיון'};
