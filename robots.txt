@@ -1,33 +1,41 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /preview/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /admin/
+Disallow: /preview/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin/
+Disallow: /preview/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin/
+Disallow: /preview/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin/
+Disallow: /preview/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /admin/
+Disallow: /preview/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin/
+Disallow: /preview/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin/
+Disallow: /preview/
 
 Sitemap: https://beketzevsheli.co.il/sitemap.xml
