@@ -141,7 +141,7 @@ p.refer{margin:16px 0 0}
 .wa-float{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#25d366;color:#073b1f;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .wa-float span:first-child{font-size:1.3rem}
 @media (max-width:520px){.wa-float .wa-t{display:none}.wa-float{padding:12px}}
-@media (max-width:600px){.deal .phone{display:none}}
+@media (max-width:600px){.deal{grid-template-columns:1fr}.deal .phone{display:block;width:min(210px,58vw);margin:4px auto 14px;justify-self:center}}
 
 .cx{margin:6px 0 26px;padding:18px;border-radius:20px;background:var(--card);border:2.5px solid var(--grape)}
 .cx h2{margin-top:0}
@@ -157,6 +157,7 @@ p.refer{margin:16px 0 0}
 .hero{padding-block:clamp(32px,6vw,64px) clamp(40px,7vw,80px)}
 .hero-in{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
 .hero-txt{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media (max-width:600px){.hero-txt{gap:12px}}
 .hl{color:var(--grape);white-space:nowrap;background:linear-gradient(transparent 64%, rgba(255,201,51,.6) 64%, rgba(255,201,51,.6) 88%, transparent 88%)}
 .lead{font-size:1.2rem;max-width:40ch}
 .codebox{border:1.5px dashed var(--line);border-radius:14px;padding:10px 14px;background:var(--card)}
@@ -195,6 +196,12 @@ p.refer{margin:16px 0 0}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 .facts{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .facts li{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.92rem;font-weight:500}
+.phone video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.three{list-style:none;padding:4px 18px;margin:0;background:#fff;border-radius:18px;box-shadow:0 2px 12px rgba(42,34,56,.08)}
+.three li{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:17px;line-height:1.35}
+.three li+li{border-top:1px solid #ece8f6}
+.three .ic{font-size:22px;width:28px;text-align:center;flex:none}
+.three b{color:var(--brand,#5b47e0)}
 .hero-phones{position:relative;display:flex;justify-content:center;min-height:430px}
 .phone{margin:0;width:min(250px,62vw);border:9px solid var(--ink);border-radius:34px;overflow:hidden;background:var(--ink);box-shadow:0 18px 40px rgba(42,34,56,.22)}
 .phone img{width:100%;aspect-ratio:500/1082;object-fit:cover}
@@ -516,12 +523,16 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
     <div class="wrap hero-in">
       <div class="hero-txt">
         <p class="eyebrow">לגן ולכיתות א׳–ד׳</p>
-        <h1>לומדים <span class="hl">בקצב שלי</span></h1>
+        <h1>אפליקציה אחת <span class="hl">לכל מה שהילד לומד</span></h1>
         <div class="essence">
-          <p class="ess-1">האפליקציה לומדת להכיר את הילד</p>
-          <p class="ess-2"><b>ונבנתה במיוחד לילדים שקשה להם להתרכז</b>, ולכל ילד שלומד טוב יותר בצעדים קטנים, עם תנועה ובקצב שלו. היא שמה לב מתי קל ומתי קשה, ומתאימה את הקצב, את השלב ואת העזרה.</p>
+          <p class="ess-1">קריאה, חשבון, אנגלית ומדעים, בפרקים של 5 דקות</p>
+          <p class="ess-2">כל שאלה נקראת בקול, והרמה מתאימה את עצמה לילד. <b>נבנתה במיוחד לילדים שקשה להם להתרכז.</b></p>
         </div>
-        <p class="lead">קריאה, שפה, חשבון ומבחנים לבית הספר, ועוד אנגלית ומדעים. פרקים קצרים, כל שאלה נקראת בקול, רמז לפני תשובה, והפסקת תנועה אחרי כ־10 דקות.</p>
+        <ul class="three" aria-label="למי זה טוב">
+          <li><span class="ic" aria-hidden="true">🧒</span><span><b>לילד:</b> לומד כמו במשחק</span></li>
+          <li><span class="ic" aria-hidden="true">👩</span><span><b>להורה:</b> רואים התקדמות וזמן מסך</span></li>
+          <li><span class="ic" aria-hidden="true">🎁</span><span><b>בלי סיכון:</b> שבוע חינם, בלי אשראי</span></li>
+        </ul>
         <div class="cta-row">
           <a class="btn primary" href="#register" data-plan="n">🎁 שבוע ניסיון חינם</a>
           <a class="btn" href="#try">לנסות שאלה עכשיו</a>
@@ -536,8 +547,8 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
         </ul>
       </div>
       <div class="hero-phones">
-        <figure class="phone p1"><img src="img/home.webp" width="500" height="1082" alt="דף הבית של האפליקציה: ברכה לילד, דמות, ואריחים של קריאה, שפה, חשבון, הנדסה, אנגלית ולוח הכפל"></figure>
-        <figure class="phone p2"><img src="img/q-seq.webp" width="500" height="1082" alt="שאלה בחשבון: איזה מספר חסר בסדרה 20, 30, ?, 50, 60, ומקלדת מספרים גדולה"></figure>
+        <figure class="phone p1 vid"><video src="img/kid.mp4" poster="img/kid.jpg" autoplay muted loop playsinline preload="metadata" aria-label="ילד לומד באפליקציה ושמח כשהוא מצליח"></video></figure>
+        <figure class="phone p2"><img src="img/home.webp" width="500" height="1082" alt="שאלה בחשבון: איזה מספר חסר בסדרה 20, 30, ?, 50, 60, ומקלדת מספרים גדולה"></figure>
       </div>
     </div>
   </section>
