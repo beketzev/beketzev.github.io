@@ -1624,9 +1624,13 @@ function kidRows(){ const box = $('#kid-rows'); box.textContent = ''; REG.kids =
 $('#kid-add').addEventListener('click', () => { KIDS.push(['', '1']); kidRows(); const last = $('#k-n' + (KIDS.length - 1)); if(last) last.focus(); });
 kidRows();
 function regShow(){ $('#plan-' + REG.plan).checked = true; $('#r-board').checked = REG.board; boardAvail(); regStep(REG.step); }
-function regStep(n){ REG.step = n; $$('#reg fieldset').forEach(f => { f.hidden = +f.dataset.step !== n; });
+const TRIAL = () => REG.plan === 'n' && !EARLY_ON() && !(REG.code && REG.code.t === 'g');   // a free trial week: one short screen after the plan
+function regStep(n){ REG.step = n; const T = TRIAL() && n === 2; $$('#reg fieldset').forEach(f => { const s = +f.dataset.step; f.hidden = T ? !(s === 2 || s === 3) : s !== n; });
+  { const ck = $('#r-terms').closest('label'), nw = $('#r-news').closest('label'), to = $('#reg fieldset[data-step="' + (T ? 3 : 4) + '"]'); if(ck.parentNode !== to){ to.appendChild(ck); to.appendChild(nw); } }
+  $$('#stepper li').forEach(li => { li.hidden = TRIAL() && +li.dataset.s > 2; });
+  $('#r-city').closest('label').hidden = TRIAL();
   $$('#stepper li').forEach(li => { const s = +li.dataset.s; li.className = s === n ? 'on' : s < n ? 'done' : ''; if(s === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
-  $('#r-prev').hidden = n === 1; $('#r-next').textContent = n === 4 ? (EARLY_ON() ? 'להרשמה המוקדמת' : REG.plan === 'n' && !(REG.code && REG.code.t === 'g') ? 'להתחלת שבוע הניסיון ▶' : 'סיום ההרשמה') : 'הבא'; $('#reg-err').hidden = true;
+  $('#r-prev').hidden = n === 1; $('#r-next').textContent = T ? 'להתחלת שבוע הניסיון ▶' : n === 4 ? (EARLY_ON() ? 'להרשמה המוקדמת' : REG.plan === 'n' && !(REG.code && REG.code.t === 'g') ? 'להתחלת שבוע הניסיון ▶' : 'סיום ההרשמה') : 'הבא'; $('#reg-err').hidden = true;
   if(n === 4){ friendNote(); regSum(); }
   const f = $('#reg fieldset[data-step="' + n + '"] input, #reg fieldset[data-step="' + n + '"] select'); if(f && n > 1) f.focus(); }
 function bad(msg, el){ const e = $('#reg-err'); e.textContent = msg; e.hidden = false; if(el){ el.classList.add('bad'); el.focus(); el.addEventListener('input', () => el.classList.remove('bad'), {once:true}); } return false; }
@@ -1635,8 +1639,10 @@ function regCheck(n){
   if(n === 1){ REG.plan = planOf(); REG.board = $('#r-board').checked && boardOk(); kidPrice(); return true; }
   if(n === 2){ if($('#r-name').value.trim().length < 2) return bad('כותבים שם מלא.', $('#r-name'));
     if(!PHONE($('#r-phone').value)) return bad('מספר טלפון נייד, למשל 050-1234567.', $('#r-phone'));
-    if($('#r-city').value.trim().length < 2) return bad('כותבים את שם העיר.', $('#r-city'));
-    if(!EMAIL($('#r-email').value)) return bad('כתובת מייל מלאה, למשל name@gmail.com.', $('#r-email')); return true; }
+    if(!TRIAL() && $('#r-city').value.trim().length < 2) return bad('כותבים את שם העיר.', $('#r-city'));
+    if(!EMAIL($('#r-email').value)) return bad('כתובת מייל מלאה, למשל name@gmail.com.', $('#r-email'));
+    if(TRIAL()){ if(!regCheck(3)) return false; if(!$('#r-terms').checked) return bad('כדי להתחיל צריך לאשר את התקנון ואת מדיניות הפרטיות.', $('#r-terms')); }
+    return true; }
   if(n === 3){ for(let i = 0; i < REG.kids; i++){ const el = $('#k-n' + i); if(!el.value.trim()) return bad('כותבים שם פרטי או כינוי לכל ילד.', el); } return true; }
   if(!REG.heard) return bad('בוחרים איך הגעתם אלינו.', $('#heard .chip'));
   if(REG.heard === 'חבר או חברה' && $('#r-ref').value.trim() && !PHONE($('#r-ref').value)) return bad('מספר הטלפון של מי שהמליץ לא שלם.', $('#r-ref'));
@@ -1668,7 +1674,7 @@ function regSum(){ const kids = []; for(let i = 0; i < REG.kids; i++){ const n =
 $('#r-prev').addEventListener('click', () => regStep(REG.step - 1));
 $('#reg').addEventListener('submit', async e => { e.preventDefault();
   if(REG.step === 1 && codeNorm($('#r-code').value) && !REG.code){ await codeTry(); if(!REG.code){ $('#code-box').open = true; bad('קוד הקופון לא תקין. אפשר לתקן אותו, או למחוק אותו ולהמשיך בלי קופון.', $('#r-code')); return; } }
-  if(!regCheck(REG.step)) return; if(REG.step < 4){ regStep(REG.step + 1); return; } regDone(); });
+  if(!regCheck(REG.step)) return; if(REG.step === 2 && TRIAL()){ regDone(); return; } if(REG.step < 4){ regStep(REG.step + 1); return; } regDone(); });
 // the registration as text: sent to the owner in WhatsApp or by mail, or copied
 function regText(C){ const kids = []; for(let i = 0; i < REG.kids; i++){ const n = (($('#k-n' + i) || {}).value || '').trim(), g = ($('#k-g' + i) || {}).value; kids.push((n || 'ילד ' + (i + 1)) + ' (' + GRADES[+g || 0][1] + ')'); }
   const ref = $('#r-ref').value.trim(), L = ['הרשמה ל"בקצב שלי לומדים"', 'שם: ' + $('#r-name').value.trim(), 'טלפון: ' + $('#r-phone').value.trim(), 'עיר: ' + $('#r-city').value.trim(), 'מייל: ' + $('#r-email').value.trim(),
