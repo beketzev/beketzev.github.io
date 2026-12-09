@@ -1628,7 +1628,7 @@ const TRIAL = () => REG.plan === 'n' && !EARLY_ON() && !(REG.code && REG.code.t 
 function regStep(n){ REG.step = n; const T = TRIAL() && n === 2; $$('#reg fieldset').forEach(f => { const s = +f.dataset.step; f.hidden = T ? !(s === 2 || s === 3) : s !== n; });
   { const ck = $('#r-terms').closest('label'), nw = $('#r-news').closest('label'), to = $('#reg fieldset[data-step="' + (T ? 3 : 4) + '"]'); if(ck.parentNode !== to){ to.appendChild(ck); to.appendChild(nw); } }
   $$('#stepper li').forEach(li => { li.hidden = TRIAL() && +li.dataset.s > 2; });
-  $('#r-city').closest('label').hidden = TRIAL();
+  { const hd = $('#heard-l'), fb = $('#friend-box'), ck = $('#r-terms').closest('label'), to = T ? $('#reg fieldset[data-step="3"]') : $('#reg fieldset[data-step="4"]'); if(hd.parentNode !== to){ to.insertBefore(hd, ck); to.insertBefore(fb, ck); } }
   $$('#stepper li').forEach(li => { const s = +li.dataset.s; li.className = s === n ? 'on' : s < n ? 'done' : ''; if(s === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
   $('#r-prev').hidden = n === 1; $('#r-next').textContent = T ? 'להתחלת שבוע הניסיון ▶' : n === 4 ? (EARLY_ON() ? 'להרשמה המוקדמת' : REG.plan === 'n' && !(REG.code && REG.code.t === 'g') ? 'להתחלת שבוע הניסיון ▶' : 'סיום ההרשמה') : 'הבא'; $('#reg-err').hidden = true;
   if(n === 4){ friendNote(); regSum(); }
@@ -1639,9 +1639,11 @@ function regCheck(n){
   if(n === 1){ REG.plan = planOf(); REG.board = $('#r-board').checked && boardOk(); kidPrice(); return true; }
   if(n === 2){ if($('#r-name').value.trim().length < 2) return bad('כותבים שם מלא.', $('#r-name'));
     if(!PHONE($('#r-phone').value)) return bad('מספר טלפון נייד, למשל 050-1234567.', $('#r-phone'));
-    if(!TRIAL() && $('#r-city').value.trim().length < 2) return bad('כותבים את שם העיר.', $('#r-city'));
+    if($('#r-city').value.trim().length < 2) return bad('כותבים את שם העיר.', $('#r-city'));
     if(!EMAIL($('#r-email').value)) return bad('כתובת מייל מלאה, למשל name@gmail.com.', $('#r-email'));
-    if(TRIAL()){ if(!regCheck(3)) return false; if(!$('#r-terms').checked) return bad('כדי להתחיל צריך לאשר את התקנון ואת מדיניות הפרטיות.', $('#r-terms')); }
+    if(TRIAL()){ if(!regCheck(3)) return false; if(!REG.heard) return bad('בוחרים איך הגעתם אלינו.', $('#heard .chip'));
+      if(REG.heard === 'חבר או חברה' && $('#r-ref').value.trim() && !PHONE($('#r-ref').value)) return bad('מספר הטלפון של מי שהמליץ לא שלם.', $('#r-ref'));
+      if(!$('#r-terms').checked) return bad('כדי להתחיל צריך לאשר את התקנון ואת מדיניות הפרטיות.', $('#r-terms')); }
     return true; }
   if(n === 3){ for(let i = 0; i < REG.kids; i++){ const el = $('#k-n' + i); if(!el.value.trim()) return bad('כותבים שם פרטי או כינוי לכל ילד.', el); } return true; }
   if(!REG.heard) return bad('בוחרים איך הגעתם אלינו.', $('#heard .chip'));
