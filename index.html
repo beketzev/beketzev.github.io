@@ -1473,7 +1473,7 @@ function route(){
   const wf = document.getElementById('wa-float'); if(wf) wf.hidden = v === 'register' || v === 'contact';
   if(t && VIEWS.indexOf(h) < 0) requestAnimationFrame(() => t.scrollIntoView({behavior:REDUCE ? 'auto' : 'smooth', block:'start'}));
   else window.scrollTo(0, 0);
-  if(v === 'register') regShow();
+  if(v === 'register'){ regShow(); if(window.BKV) BKV('r'); }
 }
 window.addEventListener('hashchange', route);
 window.addEventListener('popstate', () => { if(PAYWAIT && location.hash === '#register' && !(history.state && history.state.bkpay)){ try{ history.pushState({bkpay:1}, '', '#register'); }catch(e){} leaveAsk(''); } });
@@ -1622,16 +1622,19 @@ function kidRows(){ const box = $('#kid-rows'); box.textContent = ''; REG.kids =
 $('#kid-add').addEventListener('click', () => { KIDS.push(['', '1']); kidRows(); const last = $('#k-n' + (KIDS.length - 1)); if(last) last.focus(); });
 kidRows();
 function regShow(){ $('#plan-' + REG.plan).checked = true; $('#r-board').checked = REG.board; boardAvail(); regStep(REG.step); }
+const regPl = () => TRIAL() ? 'n' : REG.code && REG.code.t === 'g' ? 'g' : String(REG.plan || '');   // the plan, for the silent step count
 const TRIAL = () => REG.plan === 'n' && !EARLY_ON() && !(REG.code && REG.code.t === 'g');   // a free trial week: one short screen after the plan
 function regStep(n){ REG.step = n; const T = TRIAL() && n === 2; $$('#reg fieldset').forEach(f => { const s = +f.dataset.step; f.hidden = T ? !(s === 2 || s === 3) : s !== n; });
   { const ck = $('#r-terms').closest('label'), nw = $('#r-news').closest('label'), to = $('#reg fieldset[data-step="' + (T ? 3 : 4) + '"]'); if(ck.parentNode !== to){ to.appendChild(ck); to.appendChild(nw); } }
   $$('#stepper li').forEach(li => { li.hidden = TRIAL() && +li.dataset.s > 2; });
   { const hd = $('#heard-l'), fb = $('#friend-box'), ck = $('#r-terms').closest('label'), to = T ? $('#reg fieldset[data-step="3"]') : $('#reg fieldset[data-step="4"]'); if(hd.parentNode !== to){ to.insertBefore(hd, ck); to.insertBefore(fb, ck); } }
   $$('#stepper li').forEach(li => { const s = +li.dataset.s; li.className = s === n ? 'on' : s < n ? 'done' : ''; if(s === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  if(n > 1 && window.BKV) BKV(String(n), {pl: regPl()});
   $('#r-prev').hidden = n === 1; $('#r-next').textContent = T ? 'להתחלת שבוע הניסיון ▶' : n === 4 ? (EARLY_ON() ? 'להרשמה המוקדמת' : REG.plan === 'n' && !(REG.code && REG.code.t === 'g') ? 'להתחלת שבוע הניסיון ▶' : 'סיום ההרשמה') : 'הבא'; $('#reg-err').hidden = true;
   if(n === 4){ friendNote(); regSum(); }
   const f = $('#reg fieldset[data-step="' + n + '"] input, #reg fieldset[data-step="' + n + '"] select'); if(f && n > 1) f.focus(); }
-function bad(msg, el){ const e = $('#reg-err'); e.textContent = msg; e.hidden = false; if(el){ el.classList.add('bad'); el.focus(); el.addEventListener('input', () => el.classList.remove('bad'), {once:true}); } return false; }
+function bad(msg, el){ if(window.BKV) BKV('e', {pl: REG.step > 1 ? regPl() : '', er: 's' + REG.step + ' ' + msg});
+  const e = $('#reg-err'); e.textContent = msg; e.hidden = false; if(el){ el.classList.add('bad'); el.focus(); el.addEventListener('input', () => el.classList.remove('bad'), {once:true}); } return false; }
 const PHONE = s => /^0\d{8,9}$/.test(String(s).replace(/[\s-]/g, '')), EMAIL = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s).trim());
 function regCheck(n){
   if(n === 1){ REG.plan = planOf(); REG.board = $('#r-board').checked && boardOk(); kidPrice(); return true; }
@@ -1757,6 +1760,7 @@ async function trialDone(C){
   act.hidden = false;
 }
 function regDone(){
+  if(window.BKV) BKV('d', {pl: regPl()});
   $('#reg').hidden = true; $('#stepper').hidden = true; const d = $('#reg-done'); d.hidden = false;
   if(charge().trial) return trialDone(charge());
   $('#trial-done').hidden = true; $('#trial-act').hidden = true;
@@ -1766,7 +1770,7 @@ function regDone(){
   const PL = payLinks(C), box = $('#link-pay'), btns = $('#link-btns'); btns.textContent = '';
   if(PL) PL.forEach(p => { const a = document.createElement('a'); a.className = 'btn primary'; a.href = p.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '💳 לתשלום' + (PL.length > 1 ? ' על ' + p.t : '') + ': ' + p.a; btns.appendChild(a); });
   box.hidden = !PL; $('#link-two').hidden = !(PL && PL.length > 1);
-  PAYWAIT = PL && C.total && !EARLY_ON() ? (PL.length === 1 ? PL[0].u : '#') : null; btns.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { PAYWAIT = null; }));
+  PAYWAIT = PL && C.total && !EARLY_ON() ? (PL.length === 1 ? PL[0].u : '#') : null; btns.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { PAYWAIT = null; if(window.BKV) BKV('pc', {pl: regPl()}); }));
   if(PAYWAIT) try{ history.pushState({bkpay:1}, '', '#register'); }catch(e){}   // so the phone's back button stays here first, even for a family that came straight to #register
   $('#done-txt').textContent = !C.total ? 'הקופון תקין, ואין מה לשלם.' : PL ? 'נשאר לשלם: ' + payTxt(C) + '.' : bit ? 'נשאר להעביר בביט ' + C.total + ' ₪.' : 'תוך יום נשלח לכם קישור לתשלום מאובטח, על סך ' + C.total + ' ₪.';
   $('#pay-box').hidden = !(C.total && bit); $('#pay-amt').textContent = C.total + ' ₪'; $('#pay-num').textContent = bit; $('#pay-or').hidden = !PL;
@@ -1848,13 +1852,18 @@ route();
   // where they came from is kept for the day, so the form's note says the same
   if(g || q.get('src') || !ls('bk.vsrc.' + day)) ls('bk.vsrc.' + day, JSON.stringify({src, g, ref: ref.slice(0, 60)}));
   let from = {src, g, ref: ref.slice(0, 60)}; try{ from = JSON.parse(ls('bk.vsrc.' + day)) || from; }catch(e){}
-  const note = k => {
-    if(ls('bk.v.' + k + '.' + day)) return; ls('bk.v.' + k + '.' + day, '1');
+  // v81: a silent count of the sign-up steps too (opened the page, each step, the message that stopped them, finished, went to pay).
+  // Once a day per browser for each; nothing the family typed is kept, only which step and which of the site's own messages.
+  const note = (k, x) => { x = x || {}; const er = String(x.er || '').slice(0, 40), pl = String(x.pl || '').slice(0, 2), key = 'bk.v.' + k + (pl ? '.' + pl : '') + (er ? '.' + er : '') + '.' + day;
+    if(ls(key)) return; ls(key, '1');
     const str = (v, n) => ({stringValue: String(v || '').slice(0, n)});
     const fields = {d: str(day, 10), k: str(k, 2), src: str(from.src, 10), g: str(from.g, 30), ref: str(from.ref, 60), dev: str(/Mobi|Android|iPhone|iPad/.test(ua) ? 'm' : 'd', 2), created: {integerValue: String(Date.now())}};
+    if(pl) fields.pl = str(pl, 2); if(er) fields.er = str(er, 40);
     fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(F.projectId) + '/databases/(default)/documents/visits?key=' + encodeURIComponent(F.apiKey),
       {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({fields}), keepalive: true}).catch(() => {});
   };
+  window.BKV = note;
+  if(location.hash === '#register') note('r');
   setTimeout(() => note('v'), 1200);
   const reg = document.getElementById('reg');
   if(reg){ const f = () => note('f'); reg.addEventListener('focusin', f, {once: true}); reg.addEventListener('click', f, {once: true}); }
