@@ -1608,7 +1608,9 @@ const GRADES = [['0', 'גן, גיל 4–6'], ['1', 'כיתה א׳'], ['2', 'כי
 $$('[data-plan]').forEach(a => a.addEventListener('click', () => { REG.plan = a.dataset.plan;
   // v81: a new choice after a finished sign-up (say, a paid one and then the trial) opens a fresh form, not the old "almost done" screen
   if(!$('#reg-done').hidden){ PAYWAIT = null; $('#reg-done').hidden = true; $('#reg').hidden = false; $('#stepper').hidden = false; $('#reg-err').hidden = true; REG.step = 1;
-    if(location.hash === '#register') setTimeout(route, 0); } }));
+    if(location.hash === '#register') setTimeout(route, 0); }
+  // v82: "free trial week" opens the details screen straight away (the plan is already chosen; "הקודם" still goes back to the plans)
+  if(REG.plan === 'n' && REG.step !== 2){ REG.step = 2; if(location.hash === '#register') setTimeout(route, 0); } }));
 $$('[data-board]').forEach(a => a.addEventListener('click', () => { REG.board = true; REG.plan = 'y'; }));
 $('#r-board').addEventListener('change', e => { REG.board = e.target.checked; });
 // the board is sold with the yearly plan only: with the monthly plan (or a gift code without it) the box is off, with a line saying why
