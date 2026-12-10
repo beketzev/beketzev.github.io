@@ -1591,7 +1591,10 @@ function kidPrice(){ const el = $('#kid-price'); if(!el) return; const n = KIDS.
   el.textContent = ex ? n + ' ילדים: ' + planPrice(REG.plan, n) + ' ₪ ' + (REG.plan === 'y' ? 'לשנה' : 'לחודש') + ' (המנוי ועוד ' + ex + ' ' + (ex === 1 ? 'ילד נוסף' : 'ילדים נוספים') + ').' : 'המנוי כולל שני ילדים. מהילד השלישי: 5 ₪ לחודש לכל ילד, או 50 ₪ לשנה.'; }
 const HEARD = ['פייסבוק', 'אינסטגרם', 'חבר או חברה', 'גן או בית ספר', 'מטפלת או קלינאית', 'חיפוש בגוגל', 'אחר'];
 const GRADES = [['0', 'גן, גיל 4–6'], ['1', 'כיתה א׳'], ['2', 'כיתה ב׳'], ['3', 'כיתה ג׳'], ['4', 'כיתה ד׳']];
-$$('[data-plan]').forEach(a => a.addEventListener('click', () => { REG.plan = a.dataset.plan; }));
+$$('[data-plan]').forEach(a => a.addEventListener('click', () => { REG.plan = a.dataset.plan;
+  // v81: a new choice after a finished sign-up (say, a paid one and then the trial) opens a fresh form, not the old "almost done" screen
+  if(!$('#reg-done').hidden){ PAYWAIT = null; $('#reg-done').hidden = true; $('#reg').hidden = false; $('#stepper').hidden = false; $('#reg-err').hidden = true; REG.step = 1;
+    if(location.hash === '#register') setTimeout(route, 0); } }));
 $$('[data-board]').forEach(a => a.addEventListener('click', () => { REG.board = true; REG.plan = 'y'; }));
 $('#r-board').addEventListener('change', e => { REG.board = e.target.checked; });
 // the board is sold with the yearly plan only: with the monthly plan (or a gift code without it) the box is off, with a line saying why
