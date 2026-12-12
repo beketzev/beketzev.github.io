@@ -307,7 +307,7 @@ p.refer{margin:16px 0 0}
 .plan .tag{position:absolute;top:-14px;right:20px;background:var(--sun);color:var(--ink);font-weight:800;border-radius:999px;padding:2px 14px;font-size:.9rem;border:2px solid var(--ink)}
 .amt{font-size:1.1rem;color:var(--muted)}
 .amt b{font-family:var(--f-display);font-weight:400;font-size:3rem;color:var(--ink);font-variant-numeric:tabular-nums}
-.per{font-weight:600;color:var(--mint)}
+.per{font-weight:600;color:var(--muted)}.per-end{font-size:.9em;margin:4px 0 12px}
 .plan .after{margin:4px 0 0;font-size:.9rem;font-weight:700;color:var(--grape-ink)}
 .plan ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
 .plan .btn{margin-top:auto}
@@ -640,18 +640,17 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <div class="plans">
         <article class="plan">
           <h3>חודשי</h3>
-          <p class="amt"><b>39</b> ₪ לחודש</p>
-          <p class="per">עד 2 ילדים</p>
+          <p class="amt"><b>פחות מ־1.5 ₪</b> ליום</p>
           <ul><li>בלי התחייבות</li><li>כל ילד נוסף: 5 ₪ לחודש</li><li data-card="חיוב חודשי באשראי, וביטול בכל עת">חיוב חודשי באשראי, וביטול בכל עת</li></ul>
+          <p class="per per-end">39 ₪ לחודש, עד 2 ילדים</p>
           <a class="btn" href="#register" data-plan="m">לבחור חודשי</a>
         </article>
         <article class="plan best">
           <span class="tag">משתלם</span>
           <h3>שנתי</h3>
-          <p class="amt" data-reg="&lt;b&gt;379&lt;/b&gt; ₪ לשנה"><b>299</b> ₪ לשנה</p>
-          <p class="per" data-reg="עד 2 ילדים. בערך שקל ליום, וחוסכים 89 ₪ בשנה">עד 2 ילדים: פחות מ־25 ₪ לחודש, וחוסכים 169 ₪ בשנה</p>
-          <p class="after launch-only">מחיר השקה לשנה הראשונה, למצטרפים עד 31.12.26. מחיר מלא: <s style="text-decoration-thickness:2px">379 ₪</s> לשנה.</p>
+          <p class="amt" data-reg="&lt;b&gt;בערך 1 ₪&lt;/b&gt; ליום"><b>פחות מ־1 ₪</b> ליום</p>
           <ul><li data-card="תשלום אחד לכל השנה, או עד 3 תשלומים באשראי">תשלום אחד לכל השנה</li><li>כל ילד נוסף: 50 ₪ לשנה</li><li>ביטול עד 14 יום: החזר כספי מלא</li></ul>
+          <p class="per per-end" data-reg="379 ₪ לשנה, עד 2 ילדים. חוסכים 89 ₪ בשנה">299 ₪ לשנה, עד 2 ילדים. חוסכים 169 ₪ בשנה</p>
           <a class="btn primary" href="#register" data-plan="y">לבחור שנתי</a>
         </article>
       </div>
