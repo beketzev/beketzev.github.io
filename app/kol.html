@@ -1,0 +1,16 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>בדיקת הקול: פתח</title>
+<style>body{margin:0;font:18px/1.45 system-ui,sans-serif;background:#f6f2ff;color:#241a52;padding:16px}h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:18px 0 6px}p{margin:0 0 10px}.v{font-size:14px;color:#6a5aa8;margin:0 0 8px}button{display:block;width:100%;margin:0 0 10px;padding:12px 14px;border:2px solid #cbbcf7;border-radius:14px;background:#fff;font:inherit;font-size:20px;color:inherit;text-align:right}button.main{background:#5b3fd6;color:#fff;border-color:#5b3fd6}.box{background:#fff;border-radius:16px;padding:10px 12px;margin:0 0 12px;border:2px solid #e3dafb}</style></head><body>
+<h1>🔊 בדיקת הקול: פתח</h1><p>הכפתור הסגול משמיע בדיוק את מה שהאפליקציה אומרת בכניסה לשלב קמץ ופתח, באותו קול.</p>
+<div class="v" id="appv"></div>
+<button class="main" id="appbtn">▶ כמו באפליקציה</button>
+<h2>כל הקולות בעברית שיש בטלפון</h2><p>אם יש כמה קולות, אפשר לשמוע כל אחד ולכתוב לי איזה הכי טוב.</p><div id="list"></div>
+<script>
+var S=window.speechSynthesis,SENT="קָמָץ. פַּתָּח. שְׁנֵיהֶם אוֹמְרִים אַ. הַצֵּרוּפִים שֶׁל בֵּית: לוֹחֲצִים עַל כָּל צֵרוּף, וְשׁוֹמְעִים.",WORD="פַּתָּח.";
+var A=/enhanced|premium|natural|neural|wavenet|משופר|פרימיום|איכות גבוהה/i,O=function(t){return(A.test(t.name||"")?2:0)+(t.localService?1:0)};
+function he(){var vs=S?S.getVoices():[],t=vs.filter(function(x){return /^(he|iw)([-_]|$)/i.test(x.lang||"")});if(!t.length)t=vs.filter(function(x){return /hebrew|עברית/i.test(x.name||"")});return t.slice().sort(function(a,b){return O(b)-O(a)})}
+function appVoice(){var q=null;try{q=JSON.parse(localStorage.getItem("tts-pick-he")||"null")}catch(e){}var h=he();if(q&&q.kind==="voice"){var m=h.filter(function(v){return v.name===q.name})[0];if(m)return m}return h[0]||null}
+function say(t,v){if(!S)return;S.cancel();var parts=t.match(/[^.!?:]+[.!?:]*\s*/g)||[t];parts.forEach(function(p){var u=new SpeechSynthesisUtterance(p.trim());if(v){u.voice=v;u.lang=v.lang}else u.lang="he-IL";u.rate=.9;u.pitch=1.05;S.speak(u)})}
+function draw(){var av=appVoice();document.getElementById("appv").textContent=av?"הקול של האפליקציה: "+av.name:"לא נמצא קול בעברית";var L=document.getElementById("list");L.innerHTML="";he().forEach(function(v,i){var d=document.createElement("div");d.className="box";var n=document.createElement("div");n.className="v";n.textContent=(i+1)+". "+v.name+(v.localService?" (בטלפון)":" (מהרשת)");d.appendChild(n);[["פַּתָּח",WORD],["המשפט מהשיעור",SENT]].forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent="▶ "+x[0];b.onclick=function(){say(x[1],v)};d.appendChild(b)});L.appendChild(d)})}
+document.getElementById("appbtn").onclick=function(){say(SENT,appVoice())};
+if(S){draw();S.onvoiceschanged=draw;setTimeout(draw,800)}
+</script></body></html>
