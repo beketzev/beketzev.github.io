@@ -1,0 +1,15 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>עדכון האפליקציה</title>
+<style>body{margin:0;font:19px/1.5 system-ui,sans-serif;background:#f6f2ff;color:#241a52;padding:20px}h1{font-size:24px;margin:0 0 10px}.box{background:#fff;border:2px solid #e3dafb;border-radius:16px;padding:14px;margin:0 0 14px}.ok{color:#1d7a3a;font-weight:800}.no{color:#b3261e;font-weight:800}button{width:100%;padding:16px;border:0;border-radius:16px;background:#5b3fd6;color:#fff;font:inherit;font-weight:800;font-size:21px}</style></head><body>
+<h1>🔄 עדכון האפליקציה</h1>
+<div class="box" id="st">בודקים…</div>
+<button id="go" type="button">לעדכן עכשיו ולפתוח את האפליקציה</button>
+<script>
+var st=document.getElementById("st");
+function ask(){return new Promise(function(res){try{var c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c)return res(null);var ch=new MessageChannel();ch.port1.onmessage=function(e){res(e.data&&e.data.version||null)};c.postMessage({type:"status"},[ch.port2]);setTimeout(function(){res(null)},2500)}catch(e){res(null)}})}
+Promise.all([ask(),fetch("sw.js?x="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/VERSION = '([^']+)'/);return m?m[1]:null}).catch(function(){return null})]).then(function(v){var mine=v[0],last=v[1];
+ if(mine&&last&&mine===last)st.innerHTML='<span class="ok">✓ בטלפון יש את הגרסה העדכנית.</span>';
+ else st.innerHTML='<span class="no">בטלפון יש גרסה ישנה.</span><br>לוחצים על הכפתור, והאפליקציה תתעדכן.';});
+document.getElementById("go").onclick=function(){st.textContent="מעדכנים…";var p=[];try{p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}
+ try{p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.update().catch(function(){})}))}))}catch(e){}
+ Promise.all(p).catch(function(){}).then(function(){setTimeout(function(){location.href="index.html?u="+Date.now()},700)})};
+</script></body></html>
