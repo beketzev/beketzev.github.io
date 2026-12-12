@@ -144,7 +144,6 @@ p.refer{margin:16px 0 0}
 .wa-float{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#25d366;color:#073b1f;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .wa-float span:first-child{font-size:1.3rem}
 @media (max-width:520px){.wa-float .wa-t{display:none}.wa-float{padding:12px}}
-.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--grape-ink);text-decoration:underline;cursor:pointer;font-weight:700}
 /* v82: the free trial week, always one tap away (a bar at the bottom of a phone, a pill on a computer); hidden on the sign-up and contact pages */
 .trial-bar{position:fixed;z-index:26;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;color:#fff;background:var(--grape);border:2px solid var(--grape-ink);box-shadow:0 -4px 18px rgba(74,48,196,.22);font-family:var(--f-body)}
 .trial-bar b{font-size:1.08rem;font-weight:800}
@@ -639,22 +638,22 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
 
   <section id="price">
     <div class="wrap">
-      <div class="sec-head"><h2>מחיר למשפחה</h2><p class="launch launch-only">✨ מחיר השקה למצטרפים עד 31.12.26</p><p class="sub"><b>🎁 מתחילים בשבוע ניסיון חינם, בלי כרטיס אשראי.</b> המנוי כולל שני ילדים. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה. תשלום באשראי, ואפשר לבטל בכל עת.</p></div>
+      <div class="sec-head"><h2>מחיר למשפחה</h2><p class="sub"><b>🎁 מתחילים בשבוע ניסיון חינם, בלי כרטיס אשראי.</b> המנוי כולל שני ילדים. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה. תשלום באשראי, ואפשר לבטל בכל עת.</p></div>
       <p class="guarantee"><span aria-hidden="true">🤝</span><span><b>ביטול והחזר מלא עד 14 יום מהתשלום הראשון.</b> פרטים בתנאי השימוש.</span></p>
       <div class="plans">
         <article class="plan">
           <h3>חודשי</h3>
-          <p class="amt"><b>פחות מ־1.5 ₪</b> ליום</p>
+          <p class="amt"><b>1.5 ₪</b> ליום</p>
           <ul><li>בלי התחייבות</li><li>כל ילד נוסף: 5 ₪ לחודש</li><li data-card="חיוב חודשי באשראי, וביטול בכל עת">חיוב חודשי באשראי, וביטול בכל עת</li></ul>
-          <p class="per per-end">39 ₪ לחודש, עד 2 ילדים</p>
+          <p class="per per-end">45 ₪ לחודש, עד 2 ילדים</p>
           <a class="btn" href="#register" data-plan="m">לבחור חודשי</a>
         </article>
         <article class="plan best">
           <span class="tag">משתלם</span>
           <h3>שנתי</h3>
-          <p class="amt" data-reg="&lt;b&gt;בערך 1 ₪&lt;/b&gt; ליום"><b>פחות מ־1 ₪</b> ליום</p>
+          <p class="amt"><b>1 ₪</b> ליום</p>
           <ul><li data-card="תשלום אחד לכל השנה, או עד 3 תשלומים באשראי">תשלום אחד לכל השנה</li><li>כל ילד נוסף: 50 ₪ לשנה</li><li>ביטול עד 14 יום: החזר כספי מלא</li></ul>
-          <p class="per per-end" data-reg="379 ₪ לשנה, עד 2 ילדים. חוסכים 89 ₪ בשנה">299 ₪ לשנה, עד 2 ילדים. חוסכים 169 ₪ בשנה</p>
+          <p class="per per-end">365 ₪ לשנה, עד 2 ילדים. חוסכים 175 ₪ בשנה</p>
           <a class="btn primary" href="#register" data-plan="y">לבחור שנתי</a>
         </article>
       </div>
@@ -758,6 +757,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
           <p>במהלך הלמידה באפליקציה יש עידוד אחרי כל תשובה, גם אחרי טעות, ופינת לב לשיחה על רגשות. וזמן מסך איכותי: פרקים קצרים ולמידה מכוונת. ככה הם מגלים <strong>כמה הם מסוגלים</strong>.</p>
           <p class="closing">לא צריך למהר, לא צריך להשוות. כל ילד יכול ללמוד, להתקדם ולהצליח, בקצב שלו.</p>
           <p class="sign"><span class="warm">תודה שאתם כאן,</span><span class="sig">אסנת</span></p>
+        </div>
         </div>
       </article>
     </div>
@@ -1094,12 +1094,11 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
 <main data-view="register" class="page" hidden>
   <div class="wrap narrow">
     <a class="back" href="#top">→ לדף הראשי</a>
-    <h1 id="reg-h1">הרשמה</h1>
+    <h1>הרשמה</h1>
     <p class="sub" id="reg-sub">מתחילים בשבוע ניסיון חינם, בלי כרטיס אשראי. או בוחרים מנוי, עם תשלום באשראי בסוף ההרשמה.</p>
     <ol class="stepper" id="stepper" aria-label="שלבי ההרשמה">
       <li data-s="1">1. מסלול</li><li data-s="2">2. ההורה</li><li data-s="3">3. הילדים</li><li data-s="4">4. סיום</li>
     </ol>
-    <p class="sub" id="reg-other" hidden>רוצים מנוי בתשלום במקום? <button type="button" class="linkbtn" id="reg-plans">לבחירת מסלול</button></p>
     <form class="form" id="reg" novalidate>
       <p class="test-pay early-pay" id="early-pay" hidden>⭐ הרשמה מוקדמת: ממלאים את הפרטים, ועכשיו לא משלמים כלום. ניצור איתכם קשר עם קישור להצטרפות, והמחיר שרואים כאן נשמר לכם.</p>
       <p class="test-pay" id="test-pay" role="status" hidden>🧪 מצב בדיקה: נרשמים כרגיל, ומשלמים רק 1 ₪ כדי לבדוק שהתשלום, המסמך והקישורים עובדים. זאת לא הרשמה אמיתית.</p>
@@ -1107,8 +1106,8 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
         <legend>איזה מסלול?</legend>
         <div class="choice" id="plan-choice">
           <label for="plan-n" class="trial-opt"><input type="radio" name="plan" id="plan-n" value="n" checked><b>🎁 שבוע ניסיון חינם</b><span>7 ימים עם כל האפליקציה, בלי כרטיס אשראי. בסוף השבוע בוחרים אם להמשיך.</span></label>
-          <label for="plan-m"><input type="radio" name="plan" id="plan-m" value="m"><b>חודשי</b><span>39 ₪ לחודש, עד 2 ילדים, בלי התחייבות</span></label>
-          <label for="plan-y"><input type="radio" name="plan" id="plan-y" value="y"><b>שנתי</b><span data-reg="379 ₪ לשנה, עד 2 ילדים: חוסכים 89 ₪">299 ₪ לשנה הראשונה (מחיר השקה), עד 2 ילדים: חוסכים 169 ₪</span></label>
+          <label for="plan-m"><input type="radio" name="plan" id="plan-m" value="m"><b>חודשי</b><span>45 ₪ לחודש (1.5 ₪ ליום), עד 2 ילדים, בלי התחייבות</span></label>
+          <label for="plan-y"><input type="radio" name="plan" id="plan-y" value="y"><b>שנתי</b><span>365 ₪ לשנה (1 ₪ ליום), עד 2 ילדים: חוסכים 175 ₪</span></label>
           <label for="plan-b"><input type="radio" name="plan" id="plan-b" value="b"><b>לוח התארגנות בלבד</b><span>150 ₪, תשלום חד־פעמי, בלי מנוי</span></label>
         </div>
         <label class="addon" for="r-board"><input type="checkbox" id="r-board"><span><b>להוסיף לוח התארגנות</b><small id="board-txt">75 ₪ במקום 150 ₪ עם המנוי השנתי, תשלום חד־פעמי.</small></span></label>
@@ -1276,7 +1275,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
     <h2>3. הרשמה, חשבון והגבלת גיל</h2>
     <ul><li>ההרשמה והרכישה מותרות רק לבני 18 ומעלה: הורה או אפוטרופוס. ילדים לא נרשמים ולא קונים בעצמם.</li><li>הפרטים שנמסרים צריכים להיות נכונים ומעודכנים.</li><li>הילדים משתמשים בשירות דרך החשבון של ההורה ובאחריותו.</li><li>המנוי לשימוש של משפחה אחת, וכולל עד שני ילדים. כל ילד נוסף בתוספת תשלום (סעיף 4). אין להעביר או לשתף את החשבון מחוץ למשפחה.</li></ul>
     <h2>4. מנוי ותשלום</h2>
-    <ul><li>מנוי חודשי: 39 ₪ לחודש, עד שני ילדים, בתשלום בתחילת כל חודש. כל ילד נוסף: 5 ₪ לחודש.</li><li>מנוי שנתי: 379 ₪ לשנה, עד שני ילדים. כל ילד נוסף: 50 ₪ לשנה. שבועיים לפני סוף השנה נשלחת תזכורת לחידוש.</li><li>מחיר השקה: מי שמצטרף למנוי השנתי עד 31.12.2026 משלם על השנה הראשונה 299 ₪, עד שני ילדים (כל ילד נוסף: 50 ₪). החידוש לשנה הבאה במחיר הרגיל, ותמיד אחרי תזכורת.</li><li>לוח ההתארגנות: 75 ₪, תשלום חד־פעמי, יחד עם מנוי שנתי. עם מנוי חודשי או בלי מנוי: 150 ₪, תשלום חד־פעמי. זאת רכישה אחת: הלוח נשאר שלכם בלי הגבלת זמן, בלי חידוש ובלי תשלום נוסף, גם אם המנוי מבוטל או נגמר.</li><li>כל הסכומים משולמים בתשלום אחד: המנוי, ילדים נוספים ולוח ההתארגנות, אם נבחר.</li><li>המחירים כוללים מע״מ, ככל שחל.</li><li>התשלום בכרטיס אשראי, בדף תשלום מאובטח של חברת הסליקה. על כל תשלום ניתנת קבלה. פרטי האשראי מוזנים רק בדף התשלום המאובטח, ואנחנו לא רואים ולא שומרים אותם.</li></ul>
+    <ul><li>מנוי חודשי: 45 ₪ לחודש, עד שני ילדים, בתשלום בתחילת כל חודש. כל ילד נוסף: 5 ₪ לחודש.</li><li>מנוי שנתי: 365 ₪ לשנה, עד שני ילדים. כל ילד נוסף: 50 ₪ לשנה. שבועיים לפני סוף השנה נשלחת תזכורת לחידוש.</li><li>לוח ההתארגנות: 75 ₪, תשלום חד־פעמי, יחד עם מנוי שנתי. עם מנוי חודשי או בלי מנוי: 150 ₪, תשלום חד־פעמי. זאת רכישה אחת: הלוח נשאר שלכם בלי הגבלת זמן, בלי חידוש ובלי תשלום נוסף, גם אם המנוי מבוטל או נגמר.</li><li>כל הסכומים משולמים בתשלום אחד: המנוי, ילדים נוספים ולוח ההתארגנות, אם נבחר.</li><li>המחירים כוללים מע״מ, ככל שחל.</li><li>התשלום בכרטיס אשראי, בדף תשלום מאובטח של חברת הסליקה. על כל תשלום ניתנת קבלה. פרטי האשראי מוזנים רק בדף התשלום המאובטח, ואנחנו לא רואים ולא שומרים אותם.</li></ul>
     <h2>5. אספקת השירות והפעלת המנוי</h2>
     <p>המחירים המפורסמים עשויים להשתנות. שינוי מחיר יחול רק על מי שנרשם אחרי מועד השינוי. מנוי פעיל ישלם את המחיר שאושר לו בהרשמה, לכל תקופת המנוי הנוכחית, אלא אם הסכים לשינוי מראש.</p><p>השירות דיגיטלי, ואין בו משלוח פיזי או דמי משלוח. אין תקופת ניסיון. אחרי שהתשלום מאושר, נשלחים אליכם בוואטסאפ או במייל קישור לאפליקציה וקוד הפעלה, תוך יום עסקים אחד לכל היותר. הקוד אישי למשפחה, ופועל במספר המכשירים המתאים למספר הילדים במשפחה. בסוף התקופה ששולמה, אם המנוי לא חודש, האפליקציה מבקשת לחדש, וההתקדמות של הילדים נשמרת.</p>
     <h2>6. חבר מביא חבר</h2>
@@ -1326,7 +1325,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
     <h2>מנוי חודשי</h2>
     <p>אפשר לבטל בכל עת. החיוב של החודש הבא מבוטל, והגישה נשארת עד סוף החודש ששולם.</p>
     <h2>מנוי שנתי</h2>
-    <p>אפשר לבטל בכל עת, ומקבלים החזר יחסי מהסכום ששולם בפועל על המנוי: על כל חודש שנשאר עד סוף השנה מוחזר חלק אחד מתוך 12 (כל חודש שהתחיל נחשב מלא). בלי דמי ביטול, ובלי לחשב מחדש את ההנחה. למשל: מנוי שנתי ששולם עליו 299 ₪ ובוטל בחודש הרביעי, כשנשארו 8 חודשים, מזכה ב־299 ÷ 12 × 8 = 199 ₪ (בעיגול לשקל). לוח ההתארגנות הוא רכישה נפרדת, והוא נשאר שלכם גם אחרי ביטול המנוי.</p>
+    <p>אפשר לבטל בכל עת, ומקבלים החזר יחסי מהסכום ששולם בפועל על המנוי: על כל חודש שנשאר עד סוף השנה מוחזר חלק אחד מתוך 12 (כל חודש שהתחיל נחשב מלא). בלי דמי ביטול, ובלי לחשב מחדש את ההנחה. למשל: מנוי שנתי ששולם עליו 365 ₪ ובוטל בחודש הרביעי, כשנשארו 8 חודשים, מזכה ב־365 ÷ 12 × 8 = 243 ₪ (בעיגול לשקל). לוח ההתארגנות הוא רכישה נפרדת, והוא נשאר שלכם גם אחרי ביטול המנוי.</p>
     <h2>חבר מביא חבר</h2>
     <p>חודשי מתנה שלא נוצלו לא מוחזרים בכסף.</p>
     <h2>מתי מקבלים את הכסף</h2>
@@ -1427,7 +1426,7 @@ const SITE = {
   notify: 'https://formsubmit.co/ajax/osnatgag@gmail.com',          // a short mail to the owner on every new registration (no names, phones or mails in it), through FormSubmit
   form: {url: '', name: '', back: '', kind: '', text: ''},           // the Google Form for messages (entry.NNN of each field)
   // codes: a fingerprint of each code (SHA-256 of "bkz:" + the code in capitals, without spaces or dashes), never the code itself
-  codes: [{"h": "8514009ba424d48eae104099e1e092eafdae0fc957bacc3fe9cb8a1ae545463c", "t": "g", "m": 1, "b": 1, "u": "2026-12-31"}, {"h": "7941fb58757e4ece00d1563883569e62237f9a39d7493abec88b5220e8836e75", "t": "c", "p": 10, "u": "2026-12-31"}, {"h": "56fab7be28f6347cbe5d7b9f89f97aa216a86c1af2f3453efde1d4f8c4c2aa45", "t": "c", "p": 10, "u": "2026-12-06"}, {"h": "9201828da306038fd520a53d13fad0c2cb48b130479ea8afd585299e9ce551e3", "t": "g", "m": 12, "b": 1, "u": "2027-12-31"}, {"h": "8c69e933eefc63e971f825800bea48554916e2dc170cb36e67ed9b8517de672f", "t": "e", "p": 10, "u": "2026-12-12"}]
+  codes: [{"h": "8514009ba424d48eae104099e1e092eafdae0fc957bacc3fe9cb8a1ae545463c", "t": "g", "m": 1, "b": 1, "u": "2026-12-31"}, {"h": "7941fb58757e4ece00d1563883569e62237f9a39d7493abec88b5220e8836e75", "t": "c", "p": 10, "u": "2026-12-12"}, {"h": "56fab7be28f6347cbe5d7b9f89f97aa216a86c1af2f3453efde1d4f8c4c2aa45", "t": "c", "p": 10, "u": "2026-12-06"}, {"h": "9201828da306038fd520a53d13fad0c2cb48b130479ea8afd585299e9ce551e3", "t": "g", "m": 12, "b": 1, "u": "2027-12-31"}, {"h": "8c69e933eefc63e971f825800bea48554916e2dc170cb36e67ed9b8517de672f", "t": "e", "p": 10, "u": "2026-12-12"}]
 };
 const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
 const REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1551,7 +1550,7 @@ const EARLY_ON = () => !TEST && !!SITE.early;
 if(TEST) $('#test-pay').hidden = false;
 if(EARLY_ON()){ $('#early-pay').hidden = false; $('#reg-sub').textContent = 'הרשמה מוקדמת: משאירים פרטים, ובינתיים בלי תשלום.'; }
 const LAUNCH = Date.now() < Date.parse('2027-01-01T00:00:00+02:00');                  // the launch price: the first year of the yearly plan, for families joining until 31.12.2026
-const PRICE = {m:39, y:LAUNCH ? 299 : 379, b:0, n:0}, PRICE_REG = {m:39, y:379, b:0, n:0}, EXTRA = {m:5, y:50, b:0, n:0}, BOARD = 75, BOARD_SOLO = 150;   // the board: 75 with the yearly plan, 150 on its own (plan b), never with the monthly plan
+const PRICE = {m:45, y:365, b:0, n:0}, PRICE_REG = {m:45, y:365, b:0, n:0}, EXTRA = {m:5, y:50, b:0, n:0}, BOARD = 75, BOARD_SOLO = 150;   // the board: 75 with the yearly plan, 150 on its own (plan b), never with the monthly plan
 const planPrice = (plan, kids, base) => (base || PRICE)[plan] + Math.max(0, kids - 2) * EXTRA[plan];
 // a discount coupon and the launch price never add up: the coupon is taken off the regular price, and the lower of the two is charged
 const couponPrice = (c, kids) => Math.round(planPrice('y', kids, PRICE_REG) * (100 - c.p) / 100);
@@ -1641,8 +1640,6 @@ function kidRows(){ const box = $('#kid-rows'); box.textContent = ''; REG.kids =
 $('#kid-add').addEventListener('click', () => { KIDS.push(['', '1']); kidRows(); const last = $('#k-n' + (KIDS.length - 1)); if(last) last.focus(); });
 kidRows();
 function regShow(){ $('#plan-' + REG.plan).checked = true; $('#r-board').checked = REG.board; boardAvail(); regStep(REG.step); }
-let REG_SUB = null;
-$('#reg-plans').addEventListener('click', () => { regStep(1); $('#reg').scrollIntoView({block:'start'}); });
 const regPl = () => TRIAL() ? 'n' : REG.code && REG.code.t === 'g' ? 'g' : String(REG.plan || '');   // the plan, for the silent step count
 const TRIAL = () => REG.plan === 'n' && !EARLY_ON() && !(REG.code && REG.code.t === 'g');   // a free trial week: one short screen after the plan
 function regStep(n){ REG.step = n; const T = TRIAL() && n === 2; $$('#reg fieldset').forEach(f => { const s = +f.dataset.step; f.hidden = T ? !(s === 2 || s === 3) : s !== n; });
@@ -1650,11 +1647,6 @@ function regStep(n){ REG.step = n; const T = TRIAL() && n === 2; $$('#reg fields
   $$('#stepper li').forEach(li => { li.hidden = TRIAL() && +li.dataset.s > 2; });
   { const hd = $('#heard-l'), fb = $('#friend-box'), ck = $('#r-terms').closest('label'), to = T ? $('#reg fieldset[data-step="3"]') : $('#reg fieldset[data-step="4"]'); if(hd.parentNode !== to){ to.insertBefore(hd, ck); to.insertBefore(fb, ck); } }
   $$('#stepper li').forEach(li => { const s = +li.dataset.s; li.className = s === n ? 'on' : s < n ? 'done' : ''; if(s === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
-  // v82: the trial's one screen says plainly what it is: a free week, no card, the code at once
-  if(REG_SUB === null) REG_SUB = $('#reg-sub').textContent;
-  $('#reg-h1').textContent = T ? '🎁 שבוע ניסיון חינם' : 'הרשמה';
-  $('#reg-sub').textContent = T ? '7 ימים עם כל האפליקציה, בלי כרטיס אשראי ובלי התחייבות. ממלאים את הפרטים, ומקבלים מיד קוד כניסה לאפליקציה.' : REG_SUB;
-  $('#stepper').hidden = T; $('#reg-other').hidden = !T;
   if(n > 1 && window.BKV) BKV(String(n), {pl: regPl()});
   $('#r-prev').hidden = n === 1; $('#r-next').textContent = T ? 'להתחלת שבוע הניסיון ▶' : n === 4 ? (EARLY_ON() ? 'להרשמה המוקדמת' : REG.plan === 'n' && !(REG.code && REG.code.t === 'g') ? 'להתחלת שבוע הניסיון ▶' : 'סיום ההרשמה') : 'הבא'; $('#reg-err').hidden = true;
   if(n === 4){ friendNote(); regSum(); }
