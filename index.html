@@ -307,7 +307,7 @@ p.refer{margin:16px 0 0}
 .plan .tag{position:absolute;top:-14px;right:20px;background:var(--sun);color:var(--ink);font-weight:800;border-radius:999px;padding:2px 14px;font-size:.9rem;border:2px solid var(--ink)}
 .amt{font-size:1.1rem;color:var(--muted)}
 .amt b{font-family:var(--f-display);font-weight:400;font-size:3rem;color:var(--ink);font-variant-numeric:tabular-nums}
-.per{font-weight:600;color:var(--muted)}.per-end{font-size:.9em;margin:4px 0 12px}
+.per{font-weight:600;color:var(--mint)}
 .plan .after{margin:4px 0 0;font-size:.9rem;font-weight:700;color:var(--grape-ink)}
 .plan ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:4px}
 .plan .btn{margin-top:auto}
@@ -640,17 +640,18 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <div class="plans">
         <article class="plan">
           <h3>חודשי</h3>
-          <p class="amt"><b>פחות מ־1.5 ₪</b> ליום</p>
+          <p class="amt"><b>39</b> ₪ לחודש</p>
+          <p class="per">עד 2 ילדים</p>
           <ul><li>בלי התחייבות</li><li>כל ילד נוסף: 5 ₪ לחודש</li><li data-card="חיוב חודשי באשראי, וביטול בכל עת">חיוב חודשי באשראי, וביטול בכל עת</li></ul>
-          <p class="per per-end">39 ₪ לחודש, עד 2 ילדים</p>
           <a class="btn" href="#register" data-plan="m">לבחור חודשי</a>
         </article>
         <article class="plan best">
           <span class="tag">משתלם</span>
           <h3>שנתי</h3>
-          <p class="amt" data-reg="&lt;b&gt;בערך 1 ₪&lt;/b&gt; ליום"><b>פחות מ־1 ₪</b> ליום</p>
+          <p class="amt" data-reg="&lt;b&gt;379&lt;/b&gt; ₪ לשנה"><b>299</b> ₪ לשנה</p>
+          <p class="per" data-reg="עד 2 ילדים. בערך שקל ליום, וחוסכים 89 ₪ בשנה">עד 2 ילדים: פחות מ־25 ₪ לחודש, וחוסכים 169 ₪ בשנה</p>
+          <p class="after launch-only">מחיר השקה לשנה הראשונה, למצטרפים עד 31.12.26. מחיר מלא: <s style="text-decoration-thickness:2px">379 ₪</s> לשנה.</p>
           <ul><li data-card="תשלום אחד לכל השנה, או עד 3 תשלומים באשראי">תשלום אחד לכל השנה</li><li>כל ילד נוסף: 50 ₪ לשנה</li><li>ביטול עד 14 יום: החזר כספי מלא</li></ul>
-          <p class="per per-end" data-reg="379 ₪ לשנה, עד 2 ילדים. חוסכים 89 ₪ בשנה">299 ₪ לשנה, עד 2 ילדים. חוסכים 169 ₪ בשנה</p>
           <a class="btn primary" href="#register" data-plan="y">לבחור שנתי</a>
         </article>
       </div>
@@ -668,6 +669,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       </article>
       <p class="one-charge" data-card="💳 תשלום באשראי בדף מאובטח.">💳 הכול בתשלום אחד: המנוי, ילדים נוספים ולוח ההתארגנות, באשראי.</p>
       <p class="refer" id="refer">🎁 <b>חבר מביא חבר:</b> כשחברים נרשמים למנוי שנתי עם מספר הטלפון שלכם, מקבלים חודש מתנה על כל אחד, עד חודשיים.</p>
+      <p class="codes-note after-launch">🏷️ יש לכם קוד קופון? אם יש, מזינים אותו בשלב הראשון של ההרשמה. הקופון חל על המנוי השנתי, ולא תמיד יהיה קופון פעיל.</p>
     </div>
   </section>
 
@@ -710,7 +712,7 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
           <details><summary>מה עם הפרטיות של הילדים?</summary><p>מבקשים רק את הפרטים להרשמה: שם, טלפון ומייל להורה, ושם פרטי או כינוי וכיתה לכל ילד. לא שואלים על בריאות, אין פרסומות, ולא מוכרים מידע לאף אחד. <a href="#privacy">מדיניות הפרטיות</a></p></details>
           <details><summary>יש כמה ילדים בבית. צריך כמה מנויים?</summary><p>לא. מנוי אחד כולל שני ילדים, וכל אחד עם הדמות וההתקדמות שלו. כל ילד נוסף: 5 ₪ לחודש, או 50 ₪ לשנה, באותה העברה.</p></details>
           <details><summary>מה זה לוח ההתארגנות, וכמה הוא עולה?</summary><p>אפליקציה נפרדת לבוקר, לצהריים ולערב: הילדים רואים את המשימות שלהם, מסמנים לבד וצוברים כוכבים. עם מנוי שנתי הוא עולה 75 ₪ במקום 150 ₪, תשלום חד־פעמי שמתווסף לתשלום של המנוי. אפשר לקנות אותו גם לבד, ב־150 ₪. בכל מקרה הוא נשאר שלכם. <a href="#board-deal">לפרטים</a></p></details>
-          <details><summary>יש לי את קוד ההטבה של חנוכה. איפה מזינים?</summary><p>את הקוד <b>חנוכה10</b> מזינים בשלב הראשון של ההרשמה, ב"יש לכם קוד קופון?". הוא נותן 10% הנחה על המנוי השנתי, רק עד מוצאי שבת, 12.12.</p></details>
+          <details><summary>יש לי קוד קופון. איפה מזינים?</summary><p>אם יש לכם קוד קופון, מזינים אותו בשלב הראשון של ההרשמה, ב"יש לכם קוד קופון?". הקופון חל על המנוי השנתי, ולא תמיד יהיה קופון פעיל. הקופון נותן הנחה בתשלום הראשון של המנוי השנתי, עד התאריך שכתוב בו. קופון אחד בכל הרשמה. קופון הנחה לא מצטרף למחיר ההשקה: משלמים את הנמוך מביניהם.</p></details>
           <details><summary>כמה שאלות יש באפליקציה?</summary><p>בחשבון, בהנדסה ובשפה יש יותר מ־200,000 שאלות שונות, והאפליקציה מתאימה את הרמה לכל ילד. במדעים יש מאות שאלות כתובות, ובאנגלית כ־240 מילים, 193 משפטים, 13 סיפורים קטנים ו־14 קומיקסים. <a href="#bank">הפירוט המלא</a></p></details>
           <details><summary>מה זה קוד ההפעלה?</summary><p>קוד ההפעלה הוא החשבון של המשפחה. הוא מגיע אחרי ההרשמה, וכל הילדים וכל ההתקדמות שמורים עליו. נכנסים באמצעותו פעם אחת בכל מכשיר, ומשם האפליקציה זוכרת אתכם. אין סיסמה לזכור, ולא צריך מייל או חשבון גוגל.</p></details>
           <details><summary>איך מקבלים את האפליקציה? ואם הקישור נאבד?</summary><p>אחרי שהתשלום מאושר נשלחים אליכם בוואטסאפ או במייל קישור לאפליקציה וקוד הפעלה. פותחים את הקישור בטלפון ולוחצים "התקנה". הקישור או הקוד נאבדו? כותבים לנו, ונשלח שוב. <a href="#get">כל השלבים</a></p></details>
