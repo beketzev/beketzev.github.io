@@ -1,0 +1,24 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>فحص الصوت العربي</title>
+<style>body{margin:0;font:18px/1.5 system-ui,sans-serif;background:#f6f2ff;color:#241a52;padding:16px}h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:18px 0 6px}p{margin:0 0 10px}.he{direction:rtl;font-size:15px;color:#4a3d86;background:#fff;border:2px solid #e3dafb;border-radius:14px;padding:8px 12px;margin:0 0 12px}button{display:block;width:100%;margin:0 0 10px;padding:12px 14px;border:2px solid #cbbcf7;border-radius:14px;background:#fff;font:inherit;font-size:19px;color:inherit;text-align:right}button.main{background:#5b3fd6;color:#fff;border-color:#5b3fd6}button.on{border-color:#22c55e;background:#dcfce7}.v{font-size:14px;color:#6a5aa8}.bad{background:#fee2e2;border:2px solid #fca5a5;border-radius:14px;padding:10px 12px}</style></head><body>
+<h1>🔊 فحص الصوت العربي</h1>
+<div class="he" lang="he">בדיקה לאסנת: הכפתור הסגול משמיע משפט בערבית ואחריו מילה בעברית, כמו שיהיה באפליקציה. למטה כל הקולות בערבית שיש בטלפון. אפשר ללחוץ על כל אחד, ולבחור את הטוב ביותר (הבחירה נשמרת לאפליקציה).</div>
+<div class="v" id="cur"></div>
+<button class="main" id="mix">▶ عربي ثم عبري</button>
+<h2>الأصوات العربية في الهاتف</h2><div id="list"></div>
+<script>
+var S=window.speechSynthesis,AR="مرحبًا! أيّ كلمة تبدأ بالصوت",HE="בַּיִת";
+function sc(v){return(/enhanced|premium|natural|neural|wavenet/i.test(v.name||"")?2:0)+(v.localService?1:0)}
+function ar(){var vs=S?S.getVoices():[];return vs.filter(function(v){return/^ar([-_]|$)/i.test(v.lang||"")}).sort(function(a,b){return sc(b)-sc(a)})}
+function he(){var vs=S?S.getVoices():[];var t=vs.filter(function(v){return/^(he|iw)([-_]|$)/i.test(v.lang||"")});var q=null;try{q=JSON.parse(localStorage.getItem("tts-pick-he")||"null")}catch(e){}if(q&&q.name){var m=t.filter(function(v){return v.name===q.name})[0];if(m)return m}return t.sort(function(a,b){return sc(b)-sc(a)})[0]||null}
+function pick(){var p=null;try{p=localStorage.getItem("tts-pick-ar")}catch(e){}var a=ar();return(p&&a.filter(function(v){return v.name===p})[0])||a[0]||null}
+function u(t,v,l){var x=new SpeechSynthesisUtterance(t);if(v){x.voice=v;x.lang=v.lang}else x.lang=l;x.rate=.9;x.pitch=1.05;return x}
+function mix(){if(!S)return;S.cancel();S.speak(u(AR,pick(),"ar"));S.speak(u(HE,he(),"he-IL"))}
+function draw(){var a=ar(),p=pick(),L=document.getElementById("list"),c=document.getElementById("cur");L.innerHTML="";
+ if(!S){c.innerHTML='<div class="bad" lang="he">הדפדפן הזה לא תומך בהקראה. פותחים בכרום או בספארי.</div>';return}
+ if(!a.length){c.innerHTML='<div class="bad" lang="he">לא נמצא קול בערבית בטלפון. בהגדרות הטלפון, תחת "המרת טקסט לדיבור" (או "תוכן מדובר" באייפון), מורידים קול בערבית, ופותחים שוב את הדף.</div>';return}
+ c.textContent="الصوت المختار: "+(p?p.name+" · "+p.lang:"");
+ a.forEach(function(v){var b=document.createElement("button");b.textContent="▶ "+v.name+" · "+v.lang+(v.localService?"":" · عبر الإنترنت");if(p&&p.name===v.name)b.className="on";
+  b.onclick=function(){try{localStorage.setItem("tts-pick-ar",v.name)}catch(e){}S.cancel();S.speak(u("هذا هو الصوت رقم "+(a.indexOf(v)+1)+". مرحبًا!",v,"ar"));draw()};L.appendChild(b)})}
+document.getElementById("mix").onclick=mix;
+if(S){S.onvoiceschanged=draw;setTimeout(draw,300);setTimeout(draw,1500)}draw();
+</script></body></html>
