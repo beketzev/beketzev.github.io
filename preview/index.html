@@ -1124,9 +1124,9 @@ dialog.leave{border:0;border-radius:20px;padding:22px;max-width:min(360px,calc(1
       <fieldset data-step="2" hidden>
         <legend>פרטי ההורה</legend>
         <label class="fl" for="r-name">שם מלא<input class="in" id="r-name" autocomplete="name" maxlength="60"></label>
-        <label class="fl" for="r-phone">טלפון נייד<input class="in" id="r-phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" maxlength="20"><small>לשירות, ולחבר מביא חבר.</small></label>
+        <label class="fl" for="r-phone">טלפון נייד<input class="in" id="r-phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel-national" maxlength="20"><small>לשירות, ולחבר מביא חבר.</small></label>
         <label class="fl" for="r-email">מייל<input class="in" id="r-email" type="email" dir="ltr" autocomplete="email" maxlength="80"><small>לשם נשלחים הקבלה, הקישור לאפליקציה וקוד ההפעלה.</small></label>
-        <label class="fl" for="r-city">עיר<input class="in" id="r-city" autocomplete="address-level2" maxlength="40"><small>רק העיר, בלי רחוב. כך נדע איפה יש משפחות.</small></label>
+        <label class="fl" for="r-city">עיר (לא חובה)<input class="in" id="r-city" autocomplete="address-level2" maxlength="40"><small>רק העיר, בלי רחוב. כך נדע איפה יש משפחות.</small></label>
       </fieldset>
       <fieldset data-step="3" hidden>
         <legend>הילדים</legend>
@@ -1653,12 +1653,12 @@ function regStep(n){ REG.step = n; const T = TRIAL() && n === 2; $$('#reg fields
   const f = $('#reg fieldset[data-step="' + n + '"] input, #reg fieldset[data-step="' + n + '"] select'); if(f && n > 1) f.focus(); }
 function bad(msg, el){ if(window.BKV) BKV('e', {pl: REG.step > 1 ? regPl() : '', er: 's' + REG.step + ' ' + msg});
   const e = $('#reg-err'); e.textContent = msg; e.hidden = false; if(el){ el.classList.add('bad'); el.focus(); el.addEventListener('input', () => el.classList.remove('bad'), {once:true}); } return false; }
-const PHONE = s => /^0\d{8,9}$/.test(String(s).replace(/[\s-]/g, '')), EMAIL = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s).trim());
+const PHONEN = s => { let d = String(s).replace(/\D/g, ''); if(d.startsWith('00972')) d = '0' + d.slice(5); else if(d.startsWith('972')) d = '0' + d.slice(3); else if(d.length === 9 && d[0] === '5') d = '0' + d; return d; }, PHONE = s => /^0\d{8,9}$/.test(PHONEN(s)), EMAIL = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s).trim());
 function regCheck(n){
   if(n === 1){ REG.plan = planOf(); REG.board = $('#r-board').checked && boardOk(); kidPrice(); return true; }
   if(n === 2){ if($('#r-name').value.trim().length < 2) return bad('כותבים שם מלא.', $('#r-name'));
-    if(!PHONE($('#r-phone').value)) return bad('מספר טלפון נייד, למשל 050-1234567.', $('#r-phone'));
-    if($('#r-city').value.trim().length < 2) return bad('כותבים את שם העיר.', $('#r-city'));
+    if(!PHONE($('#r-phone').value)) return bad('מספר טלפון נייד, למשל 050-1234567.', $('#r-phone')); $('#r-phone').value = PHONEN($('#r-phone').value);
+    
     if(!EMAIL($('#r-email').value)) return bad('כתובת מייל מלאה, למשל name@gmail.com.', $('#r-email'));
     if(TRIAL()){ if(!regCheck(3)) return false; if(!REG.heard) return bad('בוחרים איך הגעתם אלינו.', $('#heard .chip'));
       if(REG.heard === 'חבר או חברה' && $('#r-ref').value.trim() && !PHONE($('#r-ref').value)) return bad('מספר הטלפון של מי שהמליץ לא שלם.', $('#r-ref'));
