@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//beketzevsheli//reminder//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bk-rem-w-1700-he@beketzevsheli.co.il
+DTSTAMP:20261221T000000Z
+DTSTART:20261220T170000
+DTEND:20261220T171500
+RRULE:FREQ=WEEKLY;BYDAY=SU,MO,TU,WE,TH
+SUMMARY:⏰ בקצב שלי לומדים: זמן ללמוד
+DESCRIPTION:כמה דקות של למידה בקצב שלי: קצר\, קב
+ וע\, ובלי לחץ. כדאי לפתוח את האפליקציה יחד
+ . https://beketzevsheli.co.il/app/
+URL:https://beketzevsheli.co.il/app/
+BEGIN:VALARM
+TRIGGER:PT0S
+ACTION:DISPLAY
+DESCRIPTION:⏰ בקצב שלי לומדים: זמן ללמוד
+END:VALARM
+END:VEVENT
+END:VCALENDAR

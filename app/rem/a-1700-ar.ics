@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//beketzevsheli//reminder//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bk-rem-a-1700-ar@beketzevsheli.co.il
+DTSTAMP:20261221T000000Z
+DTSTART:20261220T170000
+DTEND:20261220T171500
+RRULE:FREQ=WEEKLY;BYDAY=SU,MO,TU,WE,TH,FR,SA
+SUMMARY:⏰ بإيقاعي أتعلّم: وقت التعلّم
+DESCRIPTION:بضع دقائق من التعلّم بإيقاعي: قصير
+ ، ثابت، وبلا ضغط. من الأفضل فتح التطبيق م
+ عًا. https://beketzevsheli.co.il/app/
+URL:https://beketzevsheli.co.il/app/
+BEGIN:VALARM
+TRIGGER:PT0S
+ACTION:DISPLAY
+DESCRIPTION:⏰ بإيقاعي أتعلّم: وقت التعلّم
+END:VALARM
+END:VEVENT
+END:VCALENDAR

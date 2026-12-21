@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//beketzevsheli//reminder//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bk-rem-w-1730-ru@beketzevsheli.co.il
+DTSTAMP:20261221T000000Z
+DTSTART:20261220T173000
+DTEND:20261220T174500
+RRULE:FREQ=WEEKLY;BYDAY=SU,MO,TU,WE,TH
+SUMMARY:⏰ Учимся в своём темпе: время учитьс
+ я
+DESCRIPTION:Несколько минут учёбы в своём темп
+ е: коротко\, регулярно и без давления. Луч
+ ше открыть приложение вместе. https://beketzevshe
+ li.co.il/app/
+URL:https://beketzevsheli.co.il/app/
+BEGIN:VALARM
+TRIGGER:PT0S
+ACTION:DISPLAY
+DESCRIPTION:⏰ Учимся в своём темпе: время учит
+ ься
+END:VALARM
+END:VEVENT
+END:VCALENDAR
